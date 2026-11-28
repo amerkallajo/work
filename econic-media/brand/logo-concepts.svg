@@ -1,0 +1,37 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Econic Media logo concept sheet">
+  <rect width="1200" height="720" fill="#050914"/>
+  <rect x="620" width="580" height="720" fill="#F8FAFC"/>
+  <text x="80" y="70" fill="#F6FAFF" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">Econic Media logo concepts</text>
+  <text x="700" y="70" fill="#07111F" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">Chosen direction: precision E</text>
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6EE7FF"/>
+      <stop offset="0.52" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(100 150)">
+    <path d="M0 0H92L112 20H20V40H76L94 58H20V112H112L92 132H0V0Z" fill="url(#c)"/>
+    <path d="M48 92L68 72L126 132H96L48 92Z" fill="#BFF7FF"/>
+    <text x="0" y="185" fill="#F6FAFF" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">A. Precision E</text>
+    <text x="0" y="214" fill="#8FA3BA" font-family="Inter, Arial, sans-serif" font-size="14">Best favicon readability and strongest site fit.</text>
+  </g>
+  <g transform="translate(100 410)">
+    <path d="M10 66C10 28 38 0 76 0H126L106 20H76C50 20 32 40 32 66C32 92 50 112 76 112H106L126 132H76C38 132 10 104 10 66Z" fill="url(#c)"/>
+    <path d="M54 38H120L104 56H72V76H104L120 94H54V38Z" fill="#BFF7FF"/>
+    <text x="0" y="185" fill="#F6FAFF" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">B. Orbit E</text>
+    <text x="0" y="214" fill="#8FA3BA" font-family="Inter, Arial, sans-serif" font-size="14">Softer and less distinctive at small size.</text>
+  </g>
+  <g transform="translate(700 150)">
+    <path d="M0 0H92L112 20H20V40H76L94 58H20V112H112L92 132H0V0Z" fill="url(#c)"/>
+    <path d="M48 92L68 72L126 132H96L48 92Z" fill="#0F172A" opacity="0.85"/>
+    <text x="0" y="185" fill="#07111F" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">24px / header / large</text>
+    <text x="0" y="214" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="14">Readable on light backgrounds and scalable without fine details.</text>
+  </g>
+  <g transform="translate(700 410)">
+    <path d="M0 0H40L70 40L100 0H140V132H116V34L75 88H65L24 34V132H0V0Z" fill="url(#c)"/>
+    <path d="M36 38H68L78 54H36V38ZM36 76H84L96 94H36V76Z" fill="#0F172A" opacity="0.8"/>
+    <text x="0" y="185" fill="#07111F" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">C. EM Mass</text>
+    <text x="0" y="214" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="14">Memorable large, too dense at favicon size.</text>
+  </g>
+</svg>

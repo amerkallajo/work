@@ -1,0 +1,1 @@
+import{i as e}from"./motion-xZLXPkOC.js";var t=e();function n({title:e,description:n,className:r=``,children:i}){return(0,t.jsx)(`section`,{className:`studio-page-hero ${r}`,children:(0,t.jsxs)(`div`,{className:`studio-shell`,children:[(0,t.jsx)(`h1`,{children:e}),(0,t.jsx)(`p`,{children:n}),i]})})}export{n as t};

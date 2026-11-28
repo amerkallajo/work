@@ -1,0 +1,15 @@
+<svg width="286" height="72" viewBox="0 0 286 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Econic Media dark logo</title>
+  <desc id="desc">Dark Econic Media wordmark with a geometric E monogram for light backgrounds.</desc>
+  <defs>
+    <linearGradient id="mark" x1="8" y1="8" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0284C7"/>
+      <stop offset="0.55" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 10H42.4L51 18.6H18.4V27.2H40L47.2 34.4H18.4V53.4H51L42.4 62H8V10Z" fill="url(#mark)"/>
+  <path d="M27.6 47.8L36 39.4L58.8 62H45.2L27.6 47.8Z" fill="#0F172A" opacity="0.84"/>
+  <text x="76" y="34" fill="#07111F" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="0">Econic</text>
+  <text x="76" y="54" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2.2">MEDIA</text>
+</svg>
