@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[4368,[],"ViewportBoundary"]
+3:I[4368,[],"MetadataBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L2",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111827"}]]}],["$","div",null,{"hidden":true,"children":["$","$L3",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"CARSYR | سوق موثوق لصيانة وفحص السيارات في دمشق"}],["$","meta","1",{"name":"description","content":"واجهة عربية RTL لطلب صيانة أو فحص سيارة في دمشق ومقارنة عروض موثقة قبل كشف التواصل."}],["$","meta","2",{"name":"application-name","content":"CARSYR"}]]}]}]}],null]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"QSzPyt1cNMMypN3OusdTC"}

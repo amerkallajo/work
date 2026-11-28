@@ -1,0 +1,27 @@
+<svg width="960" height="640" viewBox="0 0 960 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">CARSYR request journey</title>
+  <desc id="desc">A car service request turns into structured provider quotes, a locked contact reveal, and a completed review.</desc>
+  <rect width="960" height="640" rx="36" fill="#101827"/>
+  <path d="M85 108C85 88.1177 101.118 72 121 72H332C351.882 72 368 88.1177 368 108V274C368 293.882 351.882 310 332 310H121C101.118 310 85 293.882 85 274V108Z" fill="#152437" stroke="#36C7B4" stroke-width="4"/>
+  <path d="M592 108C592 88.1177 608.118 72 628 72H839C858.882 72 875 88.1177 875 108V274C875 293.882 858.882 310 839 310H628C608.118 310 592 293.882 592 274V108Z" fill="#152437" stroke="#F4B63E" stroke-width="4"/>
+  <path d="M85 380C85 360.118 101.118 344 121 344H839C858.882 344 875 360.118 875 380V532C875 551.882 858.882 568 839 568H121C101.118 568 85 551.882 85 532V380Z" fill="#132E32" stroke="#36C7B4" stroke-width="4"/>
+  <path d="M165 168H286" stroke="#EAF7F3" stroke-width="18" stroke-linecap="round"/>
+  <path d="M165 218H308" stroke="#8FA8A0" stroke-width="14" stroke-linecap="round"/>
+  <path d="M165 253H266" stroke="#8FA8A0" stroke-width="14" stroke-linecap="round"/>
+  <path d="M167 138C178.598 138 188 128.598 188 117C188 105.402 178.598 96 167 96C155.402 96 146 105.402 146 117C146 128.598 155.402 138 167 138Z" fill="#36C7B4"/>
+  <path d="M659 148H807" stroke="#EAF7F3" stroke-width="16" stroke-linecap="round"/>
+  <path d="M659 196H771" stroke="#8FA8A0" stroke-width="12" stroke-linecap="round"/>
+  <path d="M659 238H818" stroke="#8FA8A0" stroke-width="12" stroke-linecap="round"/>
+  <path d="M646 126H825" stroke="#F4B63E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M405 174H540" stroke="#F4B63E" stroke-width="12" stroke-linecap="round"/>
+  <path d="M515 141L559 180L515 219" stroke="#F4B63E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 455C250 423.52 275.52 398 307 398H654C685.48 398 711 423.52 711 455V489C711 520.48 685.48 546 654 546H307C275.52 546 250 520.48 250 489V455Z" fill="#0F1E2C" stroke="#EAF7F3" stroke-width="4"/>
+  <path d="M338 452L385 499L480 404" stroke="#36C7B4" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M632 466C652.435 466 669 449.435 669 429C669 408.565 652.435 392 632 392C611.565 392 595 408.565 595 429C595 449.435 611.565 466 632 466Z" fill="#F4B63E"/>
+  <path d="M618 428V416C618 408.268 624.268 402 632 402V402C639.732 402 646 408.268 646 416V428" stroke="#101827" stroke-width="8" stroke-linecap="round"/>
+  <rect x="611" y="424" width="42" height="37" rx="8" fill="#101827"/>
+  <path d="M632 441V448" stroke="#F4B63E" stroke-width="6" stroke-linecap="round"/>
+  <path d="M170 484H232" stroke="#F4B63E" stroke-width="16" stroke-linecap="round"/>
+  <path d="M728 484H790" stroke="#F4B63E" stroke-width="16" stroke-linecap="round"/>
+  <path d="M120 610H840" stroke="#203242" stroke-width="4" stroke-linecap="round"/>
+</svg>
