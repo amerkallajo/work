@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002F[locale]","\u002F[locale]\u002F[legal]","\u002F[locale]\u002Fcancel","\u002F[locale]\u002Fcheckout-demo","\u002F[locale]\u002Fsuccess"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

@@ -1,0 +1,18 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#050505"/>
+  <path d="M0 0H1200V630H0V0Z" fill="url(#g)"/>
+  <rect x="70" y="70" width="1060" height="490" rx="8" stroke="#B9782D" stroke-opacity=".55"/>
+  <text x="90" y="155" fill="#F09A2D" font-family="Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="8">EYAD ALCHAER</text>
+  <text x="90" y="280" fill="#FFF7EB" font-family="Arial, sans-serif" font-size="78" font-weight="900">READ THIS BEFORE</text>
+  <text x="90" y="365" fill="#FFF7EB" font-family="Arial, sans-serif" font-size="78" font-weight="900">JOINING THE GYM</text>
+  <text x="90" y="445" fill="#A9A29A" font-family="Arial, sans-serif" font-size="32" font-weight="700">Mindset. Discipline. Lifestyle. €10 Digital Ebook.</text>
+  <circle cx="1018" cy="154" r="72" fill="#F09A2D"/>
+  <text x="976" y="170" fill="#050505" font-family="Arial, sans-serif" font-size="38" font-weight="900">€10</text>
+  <defs>
+    <radialGradient id="g" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(950 120) rotate(142) scale(760 540)">
+      <stop stop-color="#7D2B16" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#B9782D" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#050505" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
