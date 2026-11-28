@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800px" height="600px" viewBox="0 0 800 600" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Mosque Arch</title>
+    <g id="Mosque-Arch" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M400,50 C550,50 650,150 650,300 C650,450 550,550 400,550 C250,550 150,450 150,300 C150,150 250,50 400,50 Z" id="Arch" stroke="#C6A870" stroke-width="2" opacity="0.5"></path>
+        <path d="M400,100 C520,100 600,180 600,300 C600,420 520,500 400,500 C280,500 200,420 200,300 C200,180 280,100 400,100 Z" id="Inner-Arch" stroke="#C6A870" stroke-width="1.5" opacity="0.4"></path>
+        <path d="M400,150 C490,150 550,210 550,300 C550,390 490,450 400,450 C310,450 250,390 250,300 C250,210 310,150 400,150 Z" id="Inner-Arch-2" stroke="#C6A870" stroke-width="1" opacity="0.3"></path>
+        
+        <!-- Decorative elements -->
+        <path d="M400,50 L400,150" id="Center-Line" stroke="#C6A870" stroke-width="1" opacity="0.3"></path>
+        <path d="M300,75 L500,75" id="Horizontal-Line-1" stroke="#C6A870" stroke-width="1" opacity="0.3"></path>
+        <path d="M250,125 L550,125" id="Horizontal-Line-2" stroke="#C6A870" stroke-width="1" opacity="0.3"></path>
+        
+        <!-- Arabesque pattern elements -->
+        <circle cx="400" cy="75" r="10" stroke="#C6A870" stroke-width="1" opacity="0.4"></circle>
+        <circle cx="350" cy="100" r="8" stroke="#C6A870" stroke-width="1" opacity="0.4"></circle>
+        <circle cx="450" cy="100" r="8" stroke="#C6A870" stroke-width="1" opacity="0.4"></circle>
+        
+        <!-- Calligraphy-inspired elements -->
+        <path d="M350,200 C370,180 430,180 450,200" id="Calligraphy-1" stroke="#C6A870" stroke-width="1.5" opacity="0.4"></path>
+        <path d="M300,250 C350,220 450,220 500,250" id="Calligraphy-2" stroke="#C6A870" stroke-width="1.5" opacity="0.4"></path>
+    </g>
+</svg>

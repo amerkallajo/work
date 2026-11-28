@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200px" height="800px" viewBox="0 0 1200 800" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Smoke Overlay</title>
+    <defs>
+        <radialGradient id="smokeGradient1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+            <stop offset="0%" stop-color="#C6A870" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#C6A870" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="smokeGradient2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+            <stop offset="0%" stop-color="#C6A870" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#C6A870" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="smokeGradient3" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+            <stop offset="0%" stop-color="#C6A870" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#C6A870" stop-opacity="0"/>
+        </radialGradient>
+        
+        <filter id="blur1" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="30" />
+        </filter>
+        <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="40" />
+        </filter>
+        <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="50" />
+        </filter>
+    </defs>
+    
+    <g id="Smoke-Elements" fill="none" fill-rule="evenodd">
+        <!-- Smoke cloud 1 -->
+        <circle cx="300" cy="200" r="100" fill="url(#smokeGradient1)" filter="url(#blur1)" opacity="0.7">
+            <animate attributeName="cy" from="200" to="150" dur="15s" repeatCount="indefinite" />
+            <animate attributeName="cx" from="300" to="320" dur="20s" repeatCount="indefinite" />
+            <animate attributeName="r" from="100" to="120" dur="10s" repeatCount="indefinite" />
+        </circle>
+        
+        <!-- Smoke cloud 2 -->
+        <circle cx="700" cy="300" r="150" fill="url(#smokeGradient2)" filter="url(#blur2)" opacity="0.5">
+            <animate attributeName="cy" from="300" to="250" dur="18s" repeatCount="indefinite" />
+            <animate attributeName="cx" from="700" to="680" dur="25s" repeatCount="indefinite" />
+            <animate attributeName="r" from="150" to="170" dur="12s" repeatCount="indefinite" />
+        </circle>
+        
+        <!-- Smoke cloud 3 -->
+        <circle cx="1000" cy="400" r="120" fill="url(#smokeGradient1)" filter="url(#blur1)" opacity="0.6">
+            <animate attributeName="cy" from="400" to="350" dur="20s" repeatCount="indefinite" />
+            <animate attributeName="cx" from="1000" to="1030" dur="22s" repeatCount="indefinite" />
+            <animate attributeName="r" from="120" to="140" dur="15s" repeatCount="indefinite" />
+        </circle>
+        
+        <!-- Smoke cloud 4 -->
+        <circle cx="500" cy="600" r="180" fill="url(#smokeGradient3)" filter="url(#blur3)" opacity="0.4">
+            <animate attributeName="cy" from="600" to="550" dur="22s" repeatCount="indefinite" />
+            <animate attributeName="cx" from="500" to="520" dur="28s" repeatCount="indefinite" />
+            <animate attributeName="r" from="180" to="200" dur="18s" repeatCount="indefinite" />
+        </circle>
+        
+        <!-- Smoke cloud 5 -->
+        <circle cx="200" cy="500" r="130" fill="url(#smokeGradient2)" filter="url(#blur2)" opacity="0.5">
+            <animate attributeName="cy" from="500" to="470" dur="19s" repeatCount="indefinite" />
+            <animate attributeName="cx" from="200" to="220" dur="24s" repeatCount="indefinite" />
+            <animate attributeName="r" from="130" to="150" dur="14s" repeatCount="indefinite" />
+        </circle>
+        
+        <!-- Smoke cloud 6 -->
+        <circle cx="900" cy="150" r="110" fill="url(#smokeGradient1)" filter="url(#blur1)" opacity="0.6">
+            <animate attributeName="cy" from="150" to="120" dur="17s" repeatCount="indefinite" />
+            <animate attributeName="cx" from="900" to="880" dur="23s" repeatCount="indefinite" />
+            <animate attributeName="r" from="110" to="130" dur="13s" repeatCount="indefinite" />
+        </circle>
+    </g>
+</svg>
