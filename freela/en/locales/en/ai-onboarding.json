@@ -1,0 +1,186 @@
+{
+  "title": "AI Onboarding - Freela Syria",
+  "description": "Complete your registration on Freela Syria platform using the AI assistant",
+  "welcome": {
+    "title": "Welcome to Freela Syria",
+    "subtitle": "Let's start your journey with us! Choose your role on the platform so we can customize your experience in the best possible way",
+    "continue": "Continue"
+  },
+  "roles": {
+    "expert": {
+      "title": "I'm an Expert",
+      "description": "I provide professional services and look for projects that match my skills and experience",
+      "icon": "👨‍💼"
+    },
+    "client": {
+      "title": "I'm a Client", 
+      "description": "I'm looking for professional experts to execute my projects and achieve my business goals",
+      "icon": "🏢"
+    }
+  },
+  "features": {
+    "ai_assistant": {
+      "title": "AI Assistant",
+      "description": "Artificial intelligence will help you set up your personal profile"
+    },
+    "fast_easy": {
+      "title": "Fast & Easy",
+      "description": "Quick registration process that takes no more than 5 minutes"
+    },
+    "personalized": {
+      "title": "Personalized",
+      "description": "Experience designed specifically for your needs and goals"
+    }
+  },
+  "ai_introduction": {
+    "expert": {
+      "title": "Expert AI Assistant",
+      "description": "I'll help you set up your professional profile and identify your skills and services interactively and intelligently"
+    },
+    "client": {
+      "title": "Client AI Assistant",
+      "description": "I'll help you identify your needs and project requirements to find the best experts"
+    },
+    "expectations": {
+      "title": "What to expect from this conversation?",
+      "expert": [
+        {
+          "text": "Questions about your skills and professional experience",
+          "icon": "💼"
+        },
+        {
+          "text": "Analysis of your previous work and projects",
+          "icon": "📊"
+        },
+        {
+          "text": "Suggestions to improve your personal profile",
+          "icon": "✨"
+        },
+        {
+          "text": "Determine your appropriate market pricing",
+          "icon": "💰"
+        },
+        {
+          "text": "Tips to attract the right clients",
+          "icon": "🎯"
+        }
+      ],
+      "client": [
+        {
+          "text": "Questions about your projects and needs",
+          "icon": "📋"
+        },
+        {
+          "text": "Identify the type of experts required",
+          "icon": "👥"
+        },
+        {
+          "text": "Suggestions for your budget and timeline",
+          "icon": "⏰"
+        },
+        {
+          "text": "Tips for dealing with experts",
+          "icon": "🤝"
+        },
+        {
+          "text": "Guidelines for writing effective projects",
+          "icon": "📝"
+        }
+      ]
+    },
+    "time_estimate": "Estimated time: 5-10 minutes",
+    "start_conversation": "Start Conversation Now",
+    "back": "Back",
+    "privacy_notice": "🔒 All information you share with us is protected and encrypted. We respect your privacy and will not share your data with third parties."
+  },
+  "progress": {
+    "steps": {
+      "role_selection": "Role Selection",
+      "ai_introduction": "AI Introduction", 
+      "chat_conversation": "Interactive Conversation",
+      "completion": "Registration Completion"
+    },
+    "descriptions": {
+      "role_selection": "Choose your role on the platform so we can customize your experience",
+      "ai_introduction": "Learn about the AI assistant and what it can do for you",
+      "chat_conversation": "Interact with the AI assistant to set up your personal profile",
+      "completion": "Congratulations! Registration process completed successfully"
+    }
+  },
+  "chat": {
+    "expert_assistant": "Expert AI Assistant",
+    "client_assistant": "Client AI Assistant",
+    "online_now": "Online now",
+    "progress": "Progress",
+    "placeholder": "Type your message here...",
+    "sending": "Sending...",
+    "typing": "Typing..."
+  },
+  "completion": {
+    "title": "🎉 Congratulations! 🎉",
+    "expert": {
+      "message": "Your professional profile has been successfully set up! You are now ready to start your journey as an expert on Freela Syria platform",
+      "redirecting": "Redirecting you to the expert dashboard..."
+    },
+    "client": {
+      "message": "Your account has been successfully set up! You are now ready to explore experts and start your projects",
+      "redirecting": "Redirecting you to the homepage..."
+    },
+    "summary": {
+      "expert_profile": {
+        "title": "Complete Professional Profile",
+        "description": "Your professional profile was created based on your experience and skills"
+      },
+      "client_goals": {
+        "title": "Clear Goals",
+        "description": "Your needs and project requirements have been identified"
+      },
+      "ai_assistant": {
+        "title": "AI Assistant",
+        "description": "The AI assistant will continue to support you and provide appropriate recommendations"
+      },
+      "ready_to_go": {
+        "title": "Ready to Go",
+        "expert_description": "You can now create your services and receive client requests",
+        "client_description": "You can now browse experts and create your projects"
+      }
+    },
+    "next_steps": {
+      "title": "Next Steps:",
+      "expert": [
+        {
+          "title": "Complete Your Profile",
+          "description": "Add more details and previous work"
+        },
+        {
+          "title": "Create Your Services",
+          "description": "Create your first services to attract clients"
+        }
+      ],
+      "client": [
+        {
+          "title": "Explore Experts",
+          "description": "Browse experts and find the right one for your project"
+        },
+        {
+          "title": "Post Your Project",
+          "description": "Create your first project and receive proposals"
+        }
+      ]
+    }
+  },
+  "loading": {
+    "starting": "Starting...",
+    "processing": "Processing...",
+    "completing": "Completing...",
+    "redirecting": "Redirecting..."
+  },
+  "errors": {
+    "generic": "An unexpected error occurred",
+    "network": "Network connection error",
+    "session_expired": "Session expired",
+    "unauthorized": "Unauthorized access",
+    "retry": "Retry",
+    "logout": "Logout"
+  }
+}

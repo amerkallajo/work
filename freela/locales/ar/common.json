@@ -1,0 +1,145 @@
+{
+  "actions": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "submit": "إرسال",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "confirm": "تأكيد",
+    "retry": "إعادة المحاولة",
+    "close": "إغلاق",
+    "open": "فتح",
+    "view": "عرض",
+    "download": "تحميل",
+    "upload": "رفع",
+    "share": "مشاركة",
+    "copy": "نسخ",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "refresh": "تحديث",
+    "learnMore": "تعرف على المزيد",
+    "getStarted": "ابدأ الآن",
+    "readMore": "اقرأ المزيد",
+    "showMore": "عرض المزيد",
+    "showLess": "عرض أقل"
+  },
+  "status": {
+    "loading": "جاري التحميل...",
+    "success": "تم بنجاح",
+    "error": "حدث خطأ",
+    "pending": "في الانتظار",
+    "completed": "مكتمل",
+    "cancelled": "ملغي",
+    "active": "نشط",
+    "inactive": "غير نشط"
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "email": "يرجى إدخال بريد إلكتروني صحيح",
+    "phone": "يرجى إدخال رقم هاتف صحيح",
+    "minLength": "يجب أن يكون {{min}} أحرف على الأقل",
+    "maxLength": "يجب أن يكون {{max}} أحرف كحد أقصى"
+  },
+  "errors": {
+    "general": "حدث خطأ غير متوقع",
+    "network": "خطأ في الاتصال بالشبكة",
+    "tryAgain": "يرجى المحاولة مرة أخرى"
+  },
+  "currency": {
+    "syp": "ليرة سورية",
+    "usd": "دولار أمريكي",
+    "symbol": {
+      "syp": "ل.س",
+      "usd": "$"
+    }
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "about": "حول فريلا سوريا",
+    "experts": "الخبراء",
+    "services": "الخدمات",
+    "pricing": "الأسعار",
+    "contact": "تواصل معنا",
+    "howItWorks": "كيف يعمل",
+    "features": "المميزات",
+    "testimonials": "آراء العملاء",
+    "faq": "الأسئلة الشائعة",
+    "blog": "المدونة",
+    "support": "الدعم",
+    "login": "تسجيل الدخول",
+    "signup": "إنشاء حساب",
+    "dashboard": "لوحة التحكم",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج"
+  },
+  "footer": {
+    "description": "منصة فريلا سوريا - اربط مع أفضل الخبراء والمستقلين في سوريا لتنفيذ مشاريعك بجودة عالية وأسعار تنافسية",
+    "quickLinks": "روابط سريعة",
+    "services": {
+      "title": "خدماتنا",
+      "items": {
+        "0": {
+          "label": "تطوير المواقع"
+        },
+        "1": {
+          "label": "التصميم الجرافيكي"
+        },
+        "2": {
+          "label": "التسويق الرقمي"
+        },
+        "3": {
+          "label": "الكتابة والترجمة"
+        }
+      }
+    },
+    "company": {
+      "title": "الشركة",
+      "items": {
+        "0": {
+          "label": "حول فريلا سوريا"
+        },
+        "1": {
+          "label": "فريق العمل"
+        },
+        "2": {
+          "label": "الوظائف"
+        },
+        "3": {
+          "label": "الأخبار"
+        }
+      }
+    },
+    "legal": {
+      "title": "الشروط القانونية",
+      "items": {
+        "0": {
+          "label": "شروط الاستخدام"
+        },
+        "1": {
+          "label": "سياسة الخصوصية"
+        },
+        "2": {
+          "label": "سياسة الاسترداد"
+        },
+        "3": {
+          "label": "اتفاقية المستخدم"
+        }
+      }
+    },
+    "copyright": "© 2024 فريلا سوريا. جميع الحقوق محفوظة.",
+    "madeWith": "صُنع بـ",
+    "in": "في",
+    "syria": "سوريا",
+    "social": {
+      "facebook": "https://facebook.com/freelasyria",
+      "twitter": "https://twitter.com/freelasyria",
+      "linkedin": "https://linkedin.com/company/freelasyria",
+      "instagram": "https://instagram.com/freelasyria"
+    }
+  }
+}

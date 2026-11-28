@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "title": "Freela Syria - Freelance Platform for Syrian Experts",
+    "description": "Leading freelance platform in Syria. Discover trusted local experts or join as an expert and start your professional journey. Smart technology, high-quality services, and guaranteed trust.",
+    "keywords": "freelance, syria, experts, services, platform, technology, smart"
+  },
+  "navigation": {
+    "home": "Home",
+    "experts": "Experts",
+    "features": "Features",
+    "howItWorks": "How It Works",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "joinAsExpert": "Join as Expert",
+    "findExpert": "Find Expert",
+    "login": "Login",
+    "signup": "Sign Up"
+  },
+  "hero": {
+    "title": "Leading Freelance Platform in Syria",
+    "subtitle": "Discover trusted local experts or join as an expert and start your professional journey",
+    "description": "Freela Syria connects project owners with local experts using smart technology that ensures service quality and mutual trust",
+    "cta": {
+      "primary": "Get Started Free",
+      "secondary": "Learn More"
+    },
+    "stats": {
+      "experts": "Trusted Experts",
+      "projects": "Completed Projects",
+      "clients": "Satisfied Clients",
+      "rating": "Platform Rating"
+    }
+  },
+  "features": {
+    "title": "Why Choose Freela Syria?",
+    "subtitle": "We provide comprehensive solutions that meet Syrian market needs",
+    "items": [
+      {
+        "title": "Trusted Local Experts",
+        "description": "Network of certified Syrian experts in various fields",
+        "icon": "users"
+      },
+      {
+        "title": "Advanced Smart Technology",
+        "description": "Smart system for matching projects with suitable experts",
+        "icon": "cpu"
+      },
+      {
+        "title": "Secure and Guaranteed Payment",
+        "description": "Protected payment system with money-back guarantee",
+        "icon": "shield"
+      },
+      {
+        "title": "Continuous Technical Support",
+        "description": "Specialized support team available 24/7 to help you",
+        "icon": "support"
+      },
+      {
+        "title": "Competitive Prices",
+        "description": "Fair prices suitable for the local market",
+        "icon": "currency"
+      },
+      {
+        "title": "Quality Guarantee",
+        "description": "We guarantee work quality or your money back",
+        "icon": "badge"
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "How Does the Platform Work?",
+    "subtitle": "Simple steps to start your journey",
+    "forClients": {
+      "title": "For Clients",
+      "steps": [
+        {
+          "title": "Post Your Project",
+          "description": "Write your project details and required skills"
+        },
+        {
+          "title": "Receive Proposals",
+          "description": "Get proposals from qualified experts"
+        },
+        {
+          "title": "Choose Expert",
+          "description": "Review profiles and choose the best fit"
+        },
+        {
+          "title": "Start Work",
+          "description": "Communicate with expert and track project progress"
+        }
+      ]
+    },
+    "forExperts": {
+      "title": "For Experts",
+      "steps": [
+        {
+          "title": "Create Your Profile",
+          "description": "Showcase your skills and previous experience"
+        },
+        {
+          "title": "Browse Projects",
+          "description": "Search for projects that match your expertise"
+        },
+        {
+          "title": "Submit Proposal",
+          "description": "Write a compelling proposal with competitive price"
+        },
+        {
+          "title": "Complete and Get Paid",
+          "description": "Finish the project and receive your payment"
+        }
+      ]
+    }
+  },
+  "testimonials": {
+    "title": "What Our Clients Say?",
+    "subtitle": "Real success stories from our community",
+    "items": [
+      {
+        "name": "Ahmed Mohammed",
+        "role": "Web Developer",
+        "location": "Damascus",
+        "content": "Freela Syria changed my professional life. I found great projects and clients who appreciate my work.",
+        "rating": 5
+      },
+      {
+        "name": "Fatima Ahmed",
+        "role": "Graphic Designer",
+        "location": "Aleppo",
+        "content": "The platform is easy to use and technical support is excellent. I recommend it to all designers.",
+        "rating": 5
+      },
+      {
+        "name": "Mohammed Ali",
+        "role": "Company Owner",
+        "location": "Latakia",
+        "content": "I found the best developers for my project. High quality and reasonable prices.",
+        "rating": 5
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Pricing Plans",
+    "subtitle": "Choose the plan that suits your needs",
+    "note": "All prices include tax",
+    "plans": [
+      {
+        "name": "Free",
+        "price": "0",
+        "currency": "SYP",
+        "period": "monthly",
+        "description": "For beginners",
+        "features": [
+          "Up to 3 projects monthly",
+          "10% commission",
+          "Basic technical support",
+          "Simple profile",
+          "Basic notifications"
+        ],
+        "cta": "Start Free",
+        "popular": false
+      },
+      {
+        "name": "Professional",
+        "price": "50,000",
+        "currency": "SYP",
+        "period": "monthly",
+        "description": "For active experts",
+        "features": [
+          "Unlimited projects",
+          "5% commission",
+          "Advanced technical support",
+          "Advanced profile",
+          "Priority in results"
+        ],
+        "cta": "Subscribe Now",
+        "popular": true
+      },
+      {
+        "name": "Enterprise",
+        "price": "150,000",
+        "currency": "SYP",
+        "period": "monthly",
+        "description": "For companies and teams",
+        "features": [
+          "All professional features",
+          "No commission",
+          "Dedicated account manager",
+          "Detailed reports",
+          "24/7 technical support"
+        ],
+        "cta": "Contact Us",
+        "popular": false
+      }
+    ]
+  },
+  "about": {
+    "title": "About Us",
+    "subtitle": "Our vision for the future of freelancing in Syria",
+    "content": "Freela Syria is a leading platform aimed at empowering Syrian experts and connecting them with real work opportunities. We believe in the capabilities of Syrian youth and strive to provide a safe and reliable work environment.",
+    "mission": "Our mission is to build a bridge between Syrian talents and project owners, and provide fair and sustainable work opportunities.",
+    "vision": "Our vision is to be the leading freelance platform in the region and contribute to Syria's economic development.",
+    "values": [
+      {
+        "title": "Trust",
+        "description": "We build relationships based on trust and transparency"
+      },
+      {
+        "title": "Quality",
+        "description": "We guarantee the highest quality standards in every service"
+      },
+      {
+        "title": "Innovation",
+        "description": "We use the latest technologies to improve the experience"
+      },
+      {
+        "title": "Community",
+        "description": "We contribute to building a strong community of professionals"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We're here to help you",
+    "form": {
+      "name": "Full Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send Message",
+      "success": "Your message has been sent successfully. We'll contact you soon.",
+      "error": "An error occurred while sending the message. Please try again."
+    },
+    "info": {
+      "address": "Damascus, Syria",
+      "phone": "+963 11 123 4567",
+      "email": "info@freela-syria.com",
+      "hours": "Sunday - Thursday: 9:00 - 18:00"
+    }
+  },
+  "newsletter": {
+    "title": "Subscribe to Our Newsletter",
+    "subtitle": "Get the latest news and opportunities",
+    "placeholder": "Enter your email",
+    "submit": "Subscribe",
+    "success": "Successfully subscribed!",
+    "error": "An error occurred. Please try again."
+  },
+  "footer": {
+    "description": "Leading freelance platform in Syria",
+    "links": {
+      "company": {
+        "title": "Company",
+        "items": [
+          { "label": "About Us", "href": "/about" },
+          { "label": "Team", "href": "/team" },
+          { "label": "Careers", "href": "/careers" },
+          { "label": "News", "href": "/news" }
+        ]
+      },
+      "services": {
+        "title": "Services",
+        "items": [
+          { "label": "For Clients", "href": "/clients" },
+          { "label": "For Experts", "href": "/experts" },
+          { "label": "Pricing", "href": "/pricing" },
+          { "label": "Support", "href": "/support" }
+        ]
+      },
+      "legal": {
+        "title": "Legal",
+        "items": [
+          { "label": "Terms of Service", "href": "/terms" },
+          { "label": "Privacy Policy", "href": "/privacy" },
+          { "label": "Refund Policy", "href": "/refund" },
+          { "label": "User Agreement", "href": "/agreement" }
+        ]
+      }
+    },
+    "social": {
+      "facebook": "https://facebook.com/freela-syria",
+      "twitter": "https://twitter.com/freela_syria",
+      "linkedin": "https://linkedin.com/company/freela-syria",
+      "instagram": "https://instagram.com/freela_syria"
+    },
+    "copyright": "© 2024 Freela Syria. All rights reserved."
+  }
+}

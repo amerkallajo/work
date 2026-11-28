@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="180" height="180" rx="34" fill="#3B82F6"/>
+  
+  <!-- Icon -->
+  <rect x="45" y="45" width="90" height="90" rx="11" fill="white"/>
+  <rect x="56" y="67" width="22" height="11" fill="#3B82F6"/>
+  <rect x="56" y="90" width="34" height="11" fill="#3B82F6"/>
+  <rect x="101" y="67" width="22" height="34" fill="#3B82F6"/>
+</svg>

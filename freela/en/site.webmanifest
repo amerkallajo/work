@@ -1,0 +1,25 @@
+{
+  "name": "Freela Syria - منصة العمل الحر",
+  "short_name": "Freela Syria",
+  "description": "منصة العمل الحر الرائدة في سوريا - Leading freelance platform in Syria",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0ea5e9",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/work/freela/en/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/work/freela/en/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "productivity", "social"],
+  "lang": "ar",
+  "dir": "rtl"
+}

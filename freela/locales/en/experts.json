@@ -1,0 +1,36 @@
+{
+  "title": "Discover Experts",
+  "description": "Browse a collection of the best Syrian experts in various technical and creative fields",
+  "searchPlaceholder": "Search for an expert or skill...",
+  "categories": {
+    "all": "All Specializations",
+    "development": "Programming & Development",
+    "design": "Design",
+    "marketing": "Marketing",
+    "writing": "Writing & Translation",
+    "business": "Business & Consulting",
+    "education": "Education & Training"
+  },
+  "expertCard": {
+    "completedProjects": "completed projects",
+    "hourlyRate": "/ hour",
+    "viewProfile": "View Profile",
+    "sendMessage": "Send Message",
+    "online": "Online now",
+    "responseTime": "Response time"
+  },
+  "noResults": {
+    "title": "No experts found",
+    "description": "Try changing your search or filter criteria"
+  },
+  "welcome": {
+    "client": "Discover the best experts for your projects",
+    "expert": "Meet your colleagues on the platform"
+  },
+  "cta": {
+    "title": "Join Freela Syria",
+    "description": "Sign up now to access thousands of professional experts or offer your services",
+    "signup": "Create New Account",
+    "signin": "Sign In"
+  }
+}
