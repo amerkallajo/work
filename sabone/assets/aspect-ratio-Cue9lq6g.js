@@ -1,0 +1,2 @@
+import{r as t,j as a,P as o}from"./index-Buo5HeFr.js";var i=t.forwardRef(((t,i)=>{const{ratio:r=1,style:s,...e}=t;return a.jsx("div",{style:{position:"relative",width:"100%",paddingBottom:100/r+"%"},"data-radix-aspect-ratio-wrapper":"",children:a.jsx(o.div,{...e,ref:i,style:{...s,position:"absolute",top:0,right:0,bottom:0,left:0}})})}));i.displayName="AspectRatio";const r=i;export{r as A};
+//# sourceMappingURL=aspect-ratio-Cue9lq6g.js.map

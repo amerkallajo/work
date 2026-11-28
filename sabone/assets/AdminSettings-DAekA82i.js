@@ -1,0 +1,2 @@
+import{j as e,H as n,m as s}from"./index-Buo5HeFr.js";const t=()=>e.jsxs(n,{children:[e.jsxs(s,{children:[e.jsx("title",{children:"Sabone | Admin - Settings"}),e.jsx("meta",{name:"description",content:"Admin settings page for Sabone."})]}),e.jsxs("div",{className:"min-h-screen bg-sabone-charcoal text-sabone-gold p-8",children:[e.jsx("h1",{className:"text-3xl font-bold mb-8",children:"Admin Settings"}),e.jsx("p",{children:"Admin settings functionality will be implemented here."})]})]});export{t as default};
+//# sourceMappingURL=AdminSettings-DAekA82i.js.map

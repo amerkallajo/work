@@ -1,0 +1,8 @@
+import{b as o}from"./index-Buo5HeFr.js";
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const e=o("chevron-up",[["path",{d:"m18 15-6-6-6 6",key:"153udz"}]]);export{e as C};
+//# sourceMappingURL=chevron-up-Be1pTW55.js.map
