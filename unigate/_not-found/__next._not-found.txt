@@ -1,0 +1,4 @@
+1:"$Sreact.fragment"
+2:I[432,[],""]
+3:I[3942,[],""]
+0:{"buildId":"jGg0tyXCMkf0NNOhTOjcz","rsc":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"loading":null,"isPartial":false}

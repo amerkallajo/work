@@ -1,0 +1,8 @@
+1:"$Sreact.fragment"
+2:I[9341,[],"ViewportBoundary"]
+4:I[9341,[],"MetadataBoundary"]
+5:"$Sreact.suspense"
+7:I[328,[],"IconMark"]
+0:{"buildId":"jGg0tyXCMkf0NNOhTOjcz","rsc":["$","$1","h",{"children":[null,["$","$L2",null,{"children":"$@3"}],["$","div",null,{"hidden":true,"children":["$","$L4",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":"$@6"}]}]}],null]}],"loading":null,"isPartial":false}
+3:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+6:[["$","title","0",{"children":"UniGate Education | يوني جيت للتعليم"}],["$","meta","1",{"name":"description","content":"استشارات تعليمية متخصصة لمساعدة طلاب الشرق الأوسط على الدراسة في الخارج. اكتشف الجامعات وقارن التخصصات واحصل على إرشاد شخصي للدراسة في تركيا وقبرص وجورجيا."}],["$","meta","2",{"name":"keywords","content":"الدراسة في الخارج,جامعات تركيا,جامعات قبرص,جامعات جورجيا,طلاب الشرق الأوسط,استشارات تعليمية,study abroad"}],["$","meta","3",{"property":"og:title","content":"UniGate Education | يوني جيت للتعليم"}],["$","meta","4",{"property":"og:description","content":"استشارات تعليمية متخصصة لمساعدة طلاب الشرق الأوسط على الدراسة في الخارج"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"UniGate Education | يوني جيت للتعليم"}],["$","meta","8",{"name":"twitter:description","content":"استشارات تعليمية متخصصة لمساعدة طلاب الشرق الأوسط على الدراسة في الخارج"}],["$","link","9",{"rel":"icon","href":"/work/unigate/favicon.ico?603d046c9a6fdfbb","type":"image/x-icon","sizes":"16x16"}],["$","$L7","10",{}]]

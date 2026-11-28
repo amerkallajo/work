@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[5240,["177","static/chunks/app/layout-2f5a89d8620c25a9.js"],"LanguageProvider"]
+3:I[432,[],""]
+4:I[3942,[],""]
+:HL["/work/unigate/_next/static/css/b5880940633b2266.css","style"]
+0:{"buildId":"jGg0tyXCMkf0NNOhTOjcz","rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/work/unigate/_next/static/css/b5880940633b2266.css","precedence":"next"}]],["$","html",null,{"lang":"ar","dir":"rtl","className":"dark","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://images.unsplash.com"}],["$","link",null,{"rel":"dns-prefetch","href":"https://images.unsplash.com"}]]}],["$","body",null,{"className":"__variable_b582b8 __variable_254091 antialiased bg-dark-base text-white font-arabic","children":["$","$L2",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]}]]}]]}],"loading":null,"isPartial":false}

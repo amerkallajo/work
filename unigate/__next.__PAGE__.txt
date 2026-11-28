@@ -1,0 +1,15 @@
+1:"$Sreact.fragment"
+2:I[757,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"Header"]
+3:I[4606,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"HeroSection"]
+4:I[1352,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"TrustBadgesSection"]
+5:"$Sreact.suspense"
+6:I[3162,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"PreloadChunks"]
+7:I[7624,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"ServicesSection"]
+8:I[7068,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"CountriesSection"]
+9:I[345,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"StatsSection"]
+a:I[24,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"UniversitiesSection"]
+b:I[4904,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"CTASection"]
+c:I[3359,["973","static/chunks/973-10c6f31caca76932.js","974","static/chunks/app/page-70bad1c226fb320f.js"],"Footer"]
+d:I[9341,[],"OutletBoundary"]
+0:{"buildId":"jGg0tyXCMkf0NNOhTOjcz","rsc":["$","$1","c",{"children":[[["$","$L2",null,{}],["$","main",null,{"children":[["$","$L3",null,{}],["$","$L4",null,{}],["$","$5",null,{"fallback":["$","div",null,{"className":"min-h-screen"}],"children":[["$","$L6",null,{"moduleIds":["app\\page.tsx -> @/components/home/ServicesSection"]}],["$","$L7",null,{}]]}],["$","$5",null,{"fallback":["$","div",null,{"className":"min-h-screen"}],"children":[["$","$L6",null,{"moduleIds":["app\\page.tsx -> @/components/home/CountriesSection"]}],["$","$L8",null,{}]]}],["$","$5",null,{"fallback":["$","div",null,{"className":"min-h-[400px]"}],"children":[["$","$L6",null,{"moduleIds":["app\\page.tsx -> @/components/home/StatsSection"]}],["$","$L9",null,{}]]}],["$","$5",null,{"fallback":["$","div",null,{"className":"min-h-screen"}],"children":[["$","$L6",null,{"moduleIds":["app\\page.tsx -> @/components/home/UniversitiesSection"]}],["$","$La",null,{}]]}],["$","$5",null,{"fallback":["$","div",null,{"className":"min-h-screen"}],"children":[["$","$L6",null,{"moduleIds":["app\\page.tsx -> @/components/home/CTASection"]}],["$","$Lb",null,{}]]}]]}],["$","$Lc",null,{}]],null,["$","$Ld",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"loading":null,"isPartial":false}
+e:null
