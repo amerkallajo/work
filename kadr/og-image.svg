@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F7F3EC"/>
+  <path d="M0 508h1200" stroke="#D8D0C4"/>
+  <g opacity=".36" stroke="#D8D0C4">
+    <path d="M90 0v630M180 0v630M270 0v630M360 0v630M450 0v630M540 0v630M630 0v630M720 0v630M810 0v630M900 0v630M990 0v630M1080 0v630"/>
+  </g>
+  <rect x="895" y="80" width="170" height="170" rx="44" fill="#15171B"/>
+  <path d="M947 115v101M947 165h23l42-50M970 165l45 51" fill="none" stroke="#FFFDF8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M925 224h110" stroke="#F05A3B" stroke-width="9" stroke-linecap="round"/>
+  <text x="1090" y="350" text-anchor="end" fill="#15171B" font-family="Arial, sans-serif" font-size="84" font-weight="700">كَادِر</text>
+  <text x="1090" y="410" text-anchor="end" fill="#6F6A62" font-family="Arial, sans-serif" font-size="31">اختر المحرر من أثره، لا من وعوده.</text>
+  <rect x="90" y="510" width="1020" height="8" rx="4" fill="#15171B"/>
+  <rect x="760" y="494" width="5" height="40" rx="2.5" fill="#F05A3B"/>
+  <circle cx="762.5" cy="494" r="8" fill="#F05A3B"/>
+  <text x="90" y="570" fill="#6F6A62" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4">KADR · ARABIC-FIRST VIDEO TALENT MARKETPLACE</text>
+</svg>

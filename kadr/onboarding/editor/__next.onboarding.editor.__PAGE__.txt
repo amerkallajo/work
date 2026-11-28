@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[5248,["926","static/chunks/926-99eff7dd7de9cc2f.js","703","static/chunks/703-248b2a6ddd57408d.js","806","static/chunks/806-b660976b2113acfe.js","783","static/chunks/783-8f9c5ebf431f7623.js","486","static/chunks/app/onboarding/editor/page-b719abb9b629f926.js"],"EditorOnboarding"]
+3:I[9253,[],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[[["$","header",null,{"className":"border-b border-line bg-paper","children":["$","div",null,{"className":"container-shell py-10 sm:py-14","children":[["$","h1",null,{"className":"max-w-4xl text-balance text-4xl font-black tracking-[-0.04em] sm:text-6xl","children":"ابنِ ملفًا يوضح قيمة عملك"}],["$","p",null,{"className":"mt-4 max-w-2xl text-lg leading-8 text-muted","children":"تجربة تسجيل متعددة الخطوات للمحررين. لا حسابات أو ملفات حقيقية في هذا النموذج."}]]}]}],["$","$L2",null,{}]],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"DjNhu-ofZJeC5PH5p0yb1"}
+5:null
