@@ -1,0 +1,291 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/work/tatiana-garder/fonts/cormorant-garamond-500.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/work/tatiana-garder/fonts/cormorant-garamond-600.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/work/tatiana-garder/fonts/inter-400.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/work/tatiana-garder/fonts/inter-600.ttf") format("truetype");
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #151719;
+  --muted: #505963;
+  --subtle: #747b83;
+  --surface: #f4f5f5;
+  --card: #ffffff;
+  --accent: #a47a38;
+  --accent-strong: #765426;
+  --accent-muted: rgba(164, 122, 56, 0.12);
+  --border: rgba(21, 23, 25, 0.12);
+  --border-strong: rgba(21, 23, 25, 0.24);
+  --button-primary: linear-gradient(135deg, #2d3844, #17212b);
+  --button-primary-hover: linear-gradient(135deg, #3a4856, #202d39);
+  --button-secondary: rgba(255, 255, 255, 0.72);
+  --shadow: 0 24px 64px rgba(17, 20, 24, 0.11);
+  --radius: 8px;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #050505;
+    --foreground: #fffaf0;
+    --muted: #d2cabd;
+    --subtle: #9c9488;
+    --surface: #0b0b0a;
+    --card: #10100f;
+    --accent: #d8b76a;
+    --accent-strong: #f0d58f;
+    --accent-muted: rgba(216, 183, 106, 0.15);
+    --border: rgba(216, 183, 106, 0.19);
+    --border-strong: rgba(216, 183, 106, 0.4);
+    --button-primary: linear-gradient(135deg, #f0d58f, #c0944a);
+    --button-primary-hover: linear-gradient(135deg, #f6df9f, #d8b76a);
+    --button-secondary: rgba(255, 255, 255, 0.05);
+    --shadow: 0 28px 76px rgba(0, 0, 0, 0.46);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  background:
+    linear-gradient(135deg, var(--accent-muted), transparent 34%),
+    linear-gradient(180deg, var(--surface), var(--background) 48%);
+}
+
+body,
+button,
+a {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+.error-shell {
+  display: grid;
+  align-content: center;
+  width: min(100% - 40px, 980px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.error-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-bottom: 48px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.error-brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.error-hero {
+  max-width: 760px;
+}
+
+.error-kicker {
+  margin: 0 0 10px;
+  color: var(--accent-strong);
+  font-family: var(--font-serif);
+  font-size: clamp(5.5rem, 18vw, 9rem);
+  font-weight: 500;
+  line-height: 0.8;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+.error-lead {
+  max-width: 620px;
+  margin-bottom: 42px;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.16rem);
+  line-height: 1.7;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.language-panel {
+  min-height: 194px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.language-panel span {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.language-panel h2 {
+  margin-bottom: 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.language-panel p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.button-primary {
+  border: 1px solid transparent;
+  background: var(--button-primary);
+  color: #ffffff;
+  box-shadow: 0 16px 38px rgba(23, 33, 43, 0.18);
+}
+
+.button-primary:hover {
+  background: var(--button-primary-hover);
+}
+
+.button-secondary {
+  border: 1px solid var(--border-strong);
+  background: var(--button-secondary);
+  color: var(--foreground);
+}
+
+.button-secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+}
+
+@media (max-width: 720px) {
+  .error-shell {
+    width: min(100% - 32px, 980px);
+    padding: 32px 0;
+  }
+
+  .error-brand {
+    margin-bottom: 36px;
+  }
+
+  .language-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .language-panel {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .error-actions {
+    display: grid;
+  }
+}

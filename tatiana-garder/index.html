@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://cdn.tailwindcss.com; connect-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://cdn.tailwindcss.com; form-action 'none'; object-src 'none'; base-uri 'self'"><meta name="robots" content="noindex,nofollow"><script src="/work/_portfolio/demo.js" data-base="/work/tatiana-garder/"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        const storageKey = "tatiana-garder-theme";
+        const themes = {
+          classic: "#ffffff",
+          digital: "#050505",
+        };
+        const legacyThemes = {
+          dark: "digital",
+          light: "classic",
+          premium: "classic",
+        };
+        const colorSchemes = {
+          classic: "light",
+          digital: "dark",
+        };
+
+        try {
+          const storedTheme = window.localStorage.getItem(storageKey);
+          const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "digital"
+            : "classic";
+          const normalizedStoredTheme = Object.prototype.hasOwnProperty.call(themes, storedTheme)
+            ? storedTheme
+            : legacyThemes[storedTheme] || null;
+          const theme = normalizedStoredTheme || systemTheme;
+
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = colorSchemes[theme];
+
+          const themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) {
+            themeColor.setAttribute("content", themes[theme]);
+          }
+        } catch {
+          document.documentElement.dataset.theme = "classic";
+          document.documentElement.style.colorScheme = "light";
+        }
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Steuerberaterin Tatiana Garder in Köln: digitale Steuerberatung, Finanzbuchhaltung, Lohnbuchhaltung, Jahresabschlüsse und persönliche Betreuung."
+    />
+    
+    <meta name="author" content="Tatiana Garder Steuerberatung" />
+    <meta name="geo.region" content="DE-NW" />
+    <meta name="geo.placename" content="Köln" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://digitalekanzlei-steuer.de/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="Tatiana Garder Steuerberatung" />
+    <meta property="og:title" content="Tatiana Garder Steuerberaterin Köln | Digitale Kanzlei" />
+    <meta
+      property="og:description"
+      content="Steuerberaterin Tatiana Garder in Köln: digitale Steuerberatung, Finanzbuchhaltung, Lohnbuchhaltung, Jahresabschlüsse und persönliche Betreuung."
+    />
+    <meta property="og:url" content="https://digitalekanzlei-steuer.de/" />
+    <meta property="og:image" content="https://digitalekanzlei-steuer.de/og-tatiana-garder-steuerberatung.webp" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="Tatiana Garder Steuerberatung in Köln" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tatiana Garder Steuerberaterin Köln | Digitale Kanzlei" />
+    <meta
+      name="twitter:description"
+      content="Steuerberaterin Tatiana Garder in Köln: digitale Steuerberatung, Finanzbuchhaltung, Lohnbuchhaltung, Jahresabschlüsse und persönliche Betreuung."
+    />
+    <meta name="twitter:image" content="https://digitalekanzlei-steuer.de/og-tatiana-garder-steuerberatung.webp" />
+    <meta name="twitter:image:alt" content="Tatiana Garder Steuerberatung in Köln" />
+    <link rel="alternate" hreflang="de" href="https://digitalekanzlei-steuer.de/" />
+    <link rel="alternate" hreflang="ru" href="https://digitalekanzlei-steuer.de/ru" />
+    <link rel="alternate" hreflang="x-default" href="https://digitalekanzlei-steuer.de/" />
+    <link rel="alternate" type="text/plain" title="LLM-readable site summary" href="/work/tatiana-garder/llms.txt" />
+    <link rel="alternate" type="text/plain" title="Detailed LLM-readable site summary" href="/work/tatiana-garder/llms-full.txt" />
+    <link rel="icon" type="image/png" sizes="128x128" href="/work/tatiana-garder/favicon.png" />
+    <link rel="apple-touch-icon" sizes="128x128" href="/work/tatiana-garder/favicon.png" />
+    <link rel="sitemap" type="application/xml" href="/work/tatiana-garder/sitemap.xml" />
+    <script id="jsonld-localbusiness-schema" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://digitalekanzlei-steuer.de/#website",
+            "url": "https://digitalekanzlei-steuer.de/",
+            "name": "Tatiana Garder Steuerberatung",
+            "inLanguage": ["de-DE", "ru-DE"],
+            "publisher": { "@id": "https://digitalekanzlei-steuer.de/#accounting-service" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://digitalekanzlei-steuer.de/#tatiana-garder",
+            "name": "Tatiana Garder",
+            "jobTitle": "Steuerberaterin",
+            "description": "Tatiana Garder ist Steuerberaterin und Inhaberin der Tatiana Garder Steuerberatung in Köln.",
+            "worksFor": { "@id": "https://digitalekanzlei-steuer.de/#accounting-service" },
+            "knowsLanguage": ["de", "ru"],
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "credentialCategory": "Steuerberaterin",
+              "recognizedBy": { "@type": "Organization", "name": "Steuerberaterkammer Köln" }
+            }
+          },
+          {
+            "@type": "AccountingService",
+            "@id": "https://digitalekanzlei-steuer.de/#accounting-service",
+            "name": "Tatiana Garder Steuerberatung",
+            "legalName": "Tatiana Garder Steuerberatung",
+            "alternateName": "Digitale Kanzlei Steuer",
+            "description": "Steuerberaterin Tatiana Garder in Köln: digitale Steuerberatung, Finanzbuchhaltung, Lohnbuchhaltung, Jahresabschlüsse und persönliche Betreuung.",
+            "url": "https://digitalekanzlei-steuer.de/",
+            "logo": "https://digitalekanzlei-steuer.de/tatiana-garder-logo.png",
+            "image": "https://digitalekanzlei-steuer.de/og-tatiana-garder-steuerberatung.webp",
+            "telephone": "+49 173 6048748",
+            "email": "info@digitalekanzlei-steuer.de",
+            "vatID": "DE413560561",
+            "priceRange": "Nach Vereinbarung",
+            "currenciesAccepted": "EUR",
+            "identifier": [
+              {
+                "@type": "PropertyValue",
+                "name": "Offizielle Telefonnummer",
+                "value": "+49 173 6048748"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Umsatzsteuer-Identifikationsnummer",
+                "value": "DE413560561"
+              }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Trakehner Str. 25",
+              "postalCode": "50735",
+              "addressLocality": "Köln",
+              "addressRegion": "Nordrhein-Westfalen",
+              "addressCountry": "DE"
+            },
+            "areaServed": [
+              { "@type": "City", "name": "Köln" },
+              { "@type": "AdministrativeArea", "name": "Nordrhein-Westfalen" },
+              { "@type": "Country", "name": "Deutschland" }
+            ],
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "09:00",
+                "closes": "17:00"
+              }
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "Mandantenkontakt",
+              "telephone": "+49 173 6048748",
+              "email": "info@digitalekanzlei-steuer.de",
+              "availableLanguage": ["de-DE", "ru-DE"]
+            },
+            "founder": { "@id": "https://digitalekanzlei-steuer.de/#tatiana-garder" },
+            "memberOf": [
+              { "@type": "Organization", "name": "Steuerberaterkammer Köln" },
+              { "@type": "Organization", "name": "Steuerberater-Verband e.V. Köln" }
+            ],
+            "knowsAbout": [
+              "Steuerberatung",
+              "Finanzbuchhaltung",
+              "Lohnbuchhaltung",
+              "Jahresabschlüsse",
+              "Steuererklärungen",
+              "Digitale Buchhaltungsprozesse",
+              "Online Steuerberatung",
+              "Russischsprachige Steuerberatung"
+            ]
+          }
+        ]
+      }
+    </script>
+    <title>Tatiana Garder Steuerberaterin Köln | Digitale Kanzlei</title>
+    <script type="module" crossorigin src="/work/tatiana-garder/assets/index-fb7XKR6z.js"></script>
+    <link rel="stylesheet" crossorigin href="/work/tatiana-garder/assets/index-DMiv69-Q.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
