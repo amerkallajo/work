@@ -1,0 +1,16 @@
+{
+  "name": "ميزان | Mizan Paper Research",
+  "short_name": "ميزان",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f2",
+  "theme_color": "#123c36",
+  "icons": [
+    {
+      "src": "/work/mizan/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
