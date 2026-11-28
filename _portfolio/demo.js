@@ -27,7 +27,7 @@
     var host = document.createElement('div');
     host.id = 'ak-ribbon'; host.setAttribute("dir", "rtl"); host.setAttribute("lang", "ar");
     var r = host.attachShadow({ mode: 'open' });
-    r.innerHTML = '<style>:host{all:initial;position:fixed;left:12px;bottom:12px;z-index:2147483000}div{display:flex;align-items:stretch;font:600 13px/1.2 Tahoma,Arial,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.35)}a,button{all:unset;box-sizing:border-box;cursor:pointer;padding:11px 12px;background:#11120f;color:#f1efe8}a:hover,button:hover{background:#ed5b35;color:#11120f}a:focus-visible,button:focus-visible{outline:3px solid #ed5b35;outline-offset:2px}button{border-right:1px solid #44463e}</style><div><a href="https://amerkallajo.github.io/#work">\u2190 Amer Kallajo \u00b7 demo</a><button type="button" aria-label="إخفاء الشريط">\u00d7</button></div>';
+    r.innerHTML = '<style>:host{all:initial;position:fixed;left:12px;bottom:12px;z-index:2147483000}div{display:flex;align-items:stretch;font:600 13px/1.2 Tahoma,Arial,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.35)}a,button{all:unset;box-sizing:border-box;cursor:pointer;padding:11px 12px;background:#11120f;color:#f1efe8}a:hover,button:hover{background:#ed5b35;color:#11120f}a:focus-visible,button:focus-visible{outline:3px solid #ed5b35;outline-offset:2px}button{border-right:1px solid #44463e}</style><div><a href="https://amerkallajo.github.io/#work">→ أعمال عامر قلاجو · نسخة تجريبية</a><button type="button" aria-label="إخفاء الشريط">\u00d7</button></div>';
     r.querySelector('button').onclick = function () { host.remove(); try { sessionStorage.setItem('work:ribbon', 'off'); } catch (e) {} };
     document.documentElement.appendChild(host);
   }
