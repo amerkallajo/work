@@ -1,0 +1,230 @@
+/* Freela · marketplace console. Existing data, forms and chart layout are kept. */
+:root {
+  --bg: #f3f5fa; --panel: #fff; --edge: #e0e3ef;
+  --ink: #171d36; --muted: #59617e; --action: #5642d1; --teal: #008477;
+  --hover: #efedff; --accent: #5943d4; --positive: #007454;
+}
+:root.dark {
+  --bg: #0c0e18; --panel: #171a29; --edge: #2a2e42;
+  --ink: #f5f6ff; --muted: #abb2cc; --action: #ae9bff; --teal: #48dfc1;
+  --hover: #272341; --accent: #9781ff; --positive: #6de6ba;
+}
+body.font-arabic {
+  font-family: var(--font-inter, __Inter_7c1b2a), "Noto Sans Arabic", Tahoma, sans-serif;
+  color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased;
+}
+:root body .min-h-screen { background: var(--bg) }
+body :is(button,input,select,textarea,a):focus-visible {
+  outline: 3px solid var(--action); outline-offset: 3px;
+}
+body :is(button,a) { transition: color .18s, background .18s, border-color .18s }
+body .sticky.top-0 {
+  border-color: var(--edge); background: var(--panel); height: 72px; box-shadow: none;
+}
+body .sticky .relative.flex-1 { min-width: 0 }
+body .sticky .rounded-full {
+  background: #6f54ea; color: white; margin-inline-end: 10px;
+}
+body .sticky .rounded-full span { color: white }
+body .sticky .hidden > span { margin: 0; color: var(--ink); font-weight: 550; font-size: 13px }
+body .sticky [role=menu] { inset-inline: auto 0 }
+body .sticky button svg { width: 21px; height: 21px; color: var(--muted) }
+body .sticky button:hover svg { color: var(--action) }
+.console-tools { display: flex; align-items: center; gap: 12px; width: 100% }
+.console-jump, .console-language {
+  height: 38px; padding: 0 12px; color: var(--ink); font-size: 13px; font-weight: 520;
+  background: var(--bg); border: 1px solid var(--edge); border-radius: 10px;
+}
+.console-jump {
+  display: flex; align-items: center; justify-content: space-between;
+  min-width: min(230px, 42%); gap: 18px; color: var(--muted);
+}
+.console-jump::after {
+  content: "Ctrl K"; direction: ltr; border-radius: 5px; border: 1px solid var(--edge);
+  padding: 2px 6px; background: var(--panel); font-size: 11px; line-height: 1.3;
+}
+.console-language { margin-inline-start: auto; color: var(--action); background: var(--hover) }
+.console-demo { display: flex; gap: 7px; align-items: center; font-size: 12px; color: var(--muted) }
+.console-demo::before { content: ""; height: 7px; width: 7px; border-radius: 50%; background: var(--teal) }
+.console-jump:hover, .console-language:hover { border-color: var(--action) }
+.console-menu {
+  background: var(--panel); color: var(--ink); border: 1px solid var(--edge); position: fixed;
+  inset: 0; margin: auto; padding: 24px; border-radius: 20px; box-shadow: 0 24px 60px #06061666;
+  max-height: 78dvh; width: min(430px, 94vw);
+}
+.console-menu::backdrop { background: #080e2188; backdrop-filter: blur(7px) }
+.console-menu h2 { font-size: 20px; font-weight: 660; margin-bottom: 16px }
+.console-close { float: inline-end; width: 36px; border-radius: 50%; background: var(--bg); font-size: 24px }
+.console-menu .console-find {
+  background: var(--bg); color: var(--ink); width: 100%; padding: 10px;
+  border-radius: 8px; border: 1px solid var(--edge); margin-bottom: 14px;
+}
+.console-menu a:not([hidden]) { display: block; font-size: 14px; padding: 12px 10px; border-radius: 8px }
+.console-menu a:hover { background: var(--hover); color: var(--action) }
+
+/* Keep the rail on the reading side and leave room for the toolbar on mobile. */
+body .grow:has(> nav) {
+  background: #121523; color: white; border: 0; gap: 20px; padding: 0 23px 65px;
+}
+body .grow:has(> nav) h1 {
+  display: flex; align-items: center; gap: 10px; color: #fff; font-size: 19px;
+  font-weight: 660; letter-spacing: -.5px; margin-block-start: 10px;
+}
+html[dir=rtl] body .grow:has(> nav) h1 { letter-spacing: normal }
+body .grow:has(> nav) h1::before {
+  content: ""; width: 34px; height: 34px; border-radius: 10px;
+  background: #8468ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='white' d='M9 10a2 2 0 0 1 2-2h17l-3 5H9zm0 6h14l-3 5h-6v7H9z'/%3E%3C/svg%3E") center/contain;
+}
+body nav ul ul li:nth-child(6), body nav ul ul li:nth-child(9) {
+  border-top: 1px solid #2a2e42; padding-top: 17px; margin-top: 17px;
+}
+body nav a.group {
+  align-items: center; color: #bec4dd; font-weight: 480; font-size: 14px;
+  border-radius: 10px; padding: 10px 14px; gap: 13px;
+}
+body nav a.group svg { width: 20px; height: 20px; color: #8d97b9 }
+body nav a.group:hover { color: white; background: #202537 }
+body nav a.group[aria-current] { background: #302956; color: #e6e1ff; font-weight: 620 }
+body nav a.group[aria-current] svg { color: #c1b5ff }
+body nav a.group[aria-current]::after {
+  content: ""; height: 6px; width: 6px; border-radius: 50%; margin-inline-start: auto; background: #a68eff;
+}
+@media(min-width:1024px) {
+  html[dir] body .min-h-screen > .hidden:has(nav) { inset-inline: 0 auto; width: 228px }
+  html[dir] body .min-h-screen > div:has(> main) { padding-inline: 228px 0 }
+}
+body main { padding-block: 30px 80px }
+body main > div > .space-y-6 > * + * { margin-top: 20px }
+body main h1 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; color: var(--ink); font-weight: 660 }
+html[lang=en] main :is(h1,h3) { letter-spacing: -.036em }
+body main h1 + p, body main h3 + p { color: var(--muted); line-height: 1.5; margin-top: 5px; font-size: 13px }
+body main h3 { font-size: 18px; line-height: 1.4; color: var(--ink); font-weight: 610 }
+body main .rounded-lg.shadow {
+  border-radius: 17px; box-shadow: 0 4px 12px -8px #08134d16; background: var(--panel); border: 1px solid var(--edge);
+}
+body main .grid { gap: 16px }
+body main .grid > * { min-width: 0 }
+body main .grid > div:has(> dt) { padding: clamp(15px,1.35vw,22px); --tone: var(--teal) }
+body main .grid > div:has(> dt):nth-child(2) { --tone: var(--action) }
+body main .grid > div:has(> dt):nth-child(3) { --tone: #d78a28 }
+body main .grid > div:has(> dt):nth-child(4) { --tone: #5898fb }
+body main .grid:has(dd .inset-x-0) > div:first-child {
+  background: linear-gradient(120deg,#6949db,#5336cb); --tone: white; border-color: #7754ff;
+}
+body main dt { display: flex; align-items: center; gap: 6px; justify-content: space-between }
+html[dir] main dt p.truncate {
+  order: -1; margin: 0; color: var(--muted); white-space: normal; font-size: 13px; line-height: 1.45;
+}
+body main dt .absolute {
+  position: static; padding: 8px; background: color-mix(in srgb,var(--tone) 12%,transparent); border-radius: 10px;
+}
+body main dt svg { width: 19px; height: 19px; color: var(--tone) }
+html[dir] main .grid dd {
+  margin: 11px 0 0; padding: 0; gap: 2px 8px; flex-wrap: wrap; align-items: center;
+}
+html[dir] main dd p { margin: 0; direction: ltr; font-variant-numeric: tabular-nums }
+html[dir] main dd p:first-child {
+  font-size: clamp(25px,2.1vw,36px); font-weight: 640; letter-spacing: -.05em; line-height: 1.25; color: var(--ink);
+}
+html[dir] main dd p:nth-child(2) {
+  color: var(--positive); font-size: 12px; border-radius: 6px; line-height: 1.6;
+  padding: 1px 5px; background: color-mix(in srgb,currentColor 10%,transparent);
+}
+html[dir] main dd p:nth-child(2).text-red-600 { color: #ea636a }
+html[dir] main dd .absolute { position: static; padding: 0; flex-basis: 100%; background: none }
+html[dir] main dd .absolute span { font-size: 12px; color: var(--muted); font-weight: 430 }
+html[dir] main .grid:has(dd .inset-x-0) > div:first-child :is(dt p.truncate,dd p,dd .absolute span) { color: #fff }
+body main .h-80 { height: 232px }
+body main .rounded-lg.shadow:has(.recharts-wrapper) { padding: 22px 22px 18px }
+.console-legend { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap }
+.console-legend button {
+  display: flex; align-items: center; gap: 7px; min-height: 28px; padding: 4px 9px;
+  border-radius: 8px; color: var(--ink); background: var(--bg); font-size: 12px;
+}
+.console-legend button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent) }
+.console-legend button + button::before { background: var(--teal) }
+.console-legend button[aria-pressed=false] { text-decoration: line-through; color: var(--muted) }
+.console-legend button:hover { color: var(--action) }
+.recharts-responsive-container { direction: ltr }
+.recharts-cartesian-grid .recharts-cartesian-grid-vertical,
+.recharts-cartesian-axis-line,.recharts-cartesian-axis-tick-line { display: none }
+body .recharts-cartesian-grid line { stroke: var(--edge); stroke-dasharray: 4 5 }
+body .recharts-cartesian-axis text { font-size: 11px; fill: var(--muted) }
+body .recharts-line path { stroke-width: 3px; stroke-linecap: round }
+body .recharts-wrapper [stroke="#3b82f6"] { stroke: var(--accent) }
+body .recharts-wrapper [stroke="#10b981"] { stroke: var(--teal) }
+body .recharts-wrapper [fill="#3b82f6"] { fill: var(--accent) }
+body .recharts-wrapper [fill="#10b981"] { fill: var(--teal) }
+body .recharts-line-dot { fill: var(--panel); stroke-width: 2px }
+body .recharts-tooltip-cursor { fill: var(--hover) }
+body .recharts-default-tooltip {
+  border-radius: 10px !important; color: var(--ink) !important; background: var(--panel) !important;
+  border: 1px solid var(--edge) !important;
+}
+body .recharts-tooltip-item { color: var(--action) !important }
+body .recharts-tooltip-item + .recharts-tooltip-item { color: var(--teal) !important }
+[data-dim0] .recharts-surface > :nth-child(1 of .recharts-line,.recharts-bar),
+[data-dim1] .recharts-surface > :nth-child(2 of .recharts-line,.recharts-bar) { opacity: .1 }
+body main .divide-y > *, body main .border-b { border-color: var(--edge) }
+body main .shadow > .text-center { border-radius: 0 0 17px 17px; background: var(--hover) }
+body main .shadow > .text-center button { color: var(--action) }
+html[dir=ltr] body main :is(td,th,.text-right) { text-align: start }
+body main :is(table,.overflow-x-auto) { max-width: 100% }
+body main :is(select,input:not([type=checkbox],[type=radio]),textarea) {
+  background: var(--bg); color: var(--ink); border-radius: 9px; min-height: 43px; padding: 9px 14px; border: 1px solid var(--edge);
+}
+body main .relative input.pr-10 { padding-right: 40px }
+body main .bg-primary-600 { border-radius: 10px; background: #6245d9; min-height: 42px }
+body main .bg-primary-600:hover { background: #5138bf }
+html[dir=ltr] body main .mr-4 { margin-right: 0; margin-left: 1rem }
+
+@media (max-width:1160px) {
+  body main .grid:has(> div > dt) { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media (max-width:760px) {
+  body main { padding-top: 22px }
+  body .sticky.top-0 { height: 60px; padding-inline: 16px; gap: 8px }
+  body .sticky.top-0 .gap-x-4 { gap: 12px }
+  body .sticky .rounded-full { margin: 0 }
+  body .sticky > .w-px, .console-demo, .console-jump::after { display: none }
+  .console-jump { padding: 0 8px; min-width: 0; white-space: nowrap; font-size: 12px }
+  .console-tools { gap: 6px }
+  .console-language { margin-inline-start: 0; padding-inline: 9px }
+  body main h1 { font-size: 24px }
+  body main .grid { gap: 10px }
+  body main .grid > div:has(> dt) { padding: 12px }
+  body main dt .absolute { padding: 5px; border-radius: 7px }
+  body main dt svg { width: 16px; height: 16px }
+  html[dir] main dt p.truncate { font-size: 12px }
+  html[dir] main dd p:first-child { font-size: 22px }
+  html[dir] main dd p:nth-child(2) { font-size: 11px; padding: 0 3px }
+  html[dir] main dd .absolute span { font-size: 11px }
+  html[dir] main .grid dd { gap: 3px 5px }
+  body main .rounded-lg.shadow:has(.recharts-wrapper) { padding: 17px 14px 12px }
+  body main .h-80 { height: 190px }
+  body main h3 { font-size: 17px }
+  .console-legend { margin-top: 9px }
+  .console-legend button { min-height: 32px }
+  body main .shadow > .divide-y > div, body main .shadow > .border-b { padding-inline: 15px }
+  body main .flex.items-center.space-x-3 { gap: 9px }
+  body main .flex.items-center.space-x-3 > * { margin: 0 }
+}
+@media (max-width:365px) {
+  body main .grid > div:has(> dt) { padding: 10px }
+  body main dt .absolute { display: none }
+  html[dir] main dd p:first-child { font-size: 20px }
+  html[dir] main dd p:nth-child(2) { font-size: 10px }
+  html[dir] main dt p.truncate { font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
+}
+html[dir] main nav.flex { overflow-x: auto; scrollbar-width: thin; padding-inline: 16px; max-width: 100% }
+html[dir] body main dt .absolute svg { color: var(--tone) }
+html[dir] body main h1.text-2xl { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.28; font-weight: 650 }
+html[dir] .console-jump::after { font-size: 11px; line-height: 1.3 }
+@media (max-width:760px) {
+  html[dir] body main h1.text-2xl { font-size: 24px }
+  html[dir] main dt { min-height: 34px }
+  html[dir] main .grid > div:has(> dt) { padding: 11px }
+}

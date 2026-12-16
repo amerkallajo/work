@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
-    <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://cdn.tailwindcss.com; connect-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://cdn.tailwindcss.com; form-action 'none'; object-src 'none'; base-uri 'self'"><meta name="robots" content="noindex,nofollow"><script src="/work/_portfolio/demo.js" data-base="/work/afandi-group/"></script>
+    <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-7a/xKGEQzsVShJtqrdEamm7D9hZRru7lsOOZupfo+u0='; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'"><meta name="robots" content="noindex,nofollow"><script src="/work/_portfolio/demo.js" data-base="/work/afandi-group/"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Afandi Group | Architecture, Engineering, Interiors &amp; Real Estate Services in Syria</title>
     <meta
@@ -39,12 +39,25 @@
 
     <link rel="icon" type="image/png" href="/work/afandi-group/lovable-uploads/40d73d1b-3962-45e8-9ff2-fcd4ca8ceed4.png" />
     <link rel="apple-touch-icon" href="/work/afandi-group/lovable-uploads/40d73d1b-3962-45e8-9ff2-fcd4ca8ceed4.png" />
+    <link rel="preload" as="image" href="/work/afandi-group/assets/heritage-restoration-Dyuce4h2.jpg" />
+    <script>
+      try {
+        const requested = new URLSearchParams(location.search).get('lang');
+        const lang = ['ar', 'en'].includes(requested) ? requested : localStorage.getItem('afandi-language') || (navigator.language.startsWith('ar') ? 'ar' : 'en');
+        localStorage.setItem('afandi-language', lang);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      } catch { /* Leave the original Arabic default. */ }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <script type="module" crossorigin src="/work/afandi-group/assets/index-Dx3v9JqN.js"></script>
     <link rel="stylesheet" crossorigin href="/work/afandi-group/assets/index-Do9Fyrk-.css">
+    <link rel="stylesheet" href="/work/afandi-group/studio.css">
+    <script defer src="/work/afandi-group/studio.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
+
   </body>
 </html>

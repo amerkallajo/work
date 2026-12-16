@@ -1,0 +1,154 @@
+/* Riwaq clinic · shell and dashboard */
+@media screen {
+  [data-theme="light"] {
+    --bg: #f0f5f5; --surface-alt: #f4f9f8;
+    --sidebar: #fcfefe; --border: #d7e4e4; --text: #113737;
+    --muted: #4a6369; --subtle: #5a7376;
+    --accent: #006a62; --accent-bg: #dcf4eb;
+    --blue: #2f65aa; --amber: #975615; --hover: #e8f4f1;
+  }
+  [data-theme="dark"] {
+    --bg: #0c171c; --sidebar: #102127; --surface: #15292f;
+    --surface-alt: #193237; --border: #2a4349;
+    --muted: #a4bdc4; --subtle: #90b0b6;
+    --accent: #74e6c6; --accent-bg: #1c403d; --hover: #1a353c;
+  }
+}
+:lang(en) body { font-family: "Inter Variable", "IBM Plex Sans Arabic", sans-serif; line-height: 1.5 }
+html[dir=ltr] .sidebar { inset: 0 auto 0 0 }
+html[dir=ltr] .modal.drawer { inset: 0 0 0 auto }
+html[dir=ltr] .timeline > div:not(:last-child)::after { left: 3px; right: auto }
+html[dir=ltr] .selection-check { right: 10px; left: auto }
+html[dir=ltr] .explanation-row > div > span { left: 0; right: auto }
+html[dir=ltr] :is(.row-link,.text-link,.date-navigation .icon-button,.panel-bottom-link,.stock-alert) svg { transform: scaleX(-1) }
+html[dir=ltr] .page-heading h1 { font-weight: 630; letter-spacing: -.04em }
+html[dir=ltr] .sidebar-top .logo > span { font-weight: 680; letter-spacing: -.06em }
+html[dir=ltr] .sidebar-top .logo > small { font-size: 11px; margin-top: -6px }
+.sidebar .center-selector { background: var(--surface-alt); padding: 12px 10px; border-radius: 12px }
+.center-selector strong { font-size: 12px }
+.sidebar .nav-group { font-size: 11px; font-weight: 600; color: var(--subtle) }
+.sidebar nav a.active { background: var(--accent-bg); font-weight: 620 }
+.sidebar nav a { min-height: 40px }
+.sidebar nav a:hover { color: var(--accent) }
+.topbar .command-trigger { border-radius: 12px; min-height: 40px }
+.topbar .command-trigger > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.clinic-language {
+  padding: 6px 9px; font: 600 13px "Inter Variable", "IBM Plex Sans Arabic", sans-serif;
+  border-radius: 9px; min-width: 39px; min-height: 36px;
+  color: var(--accent); background: var(--accent-bg);
+}
+.clinic-language:hover { background: var(--accent); color: var(--accent-ink) }
+.page-heading { margin-bottom: 20px; flex-wrap: wrap }
+.page-heading p, .panel-heading p { font-size: 13px; line-height: 1.6 }
+.heading-actions .button { font-size: 13px; font-weight: 580; min-height: 42px }
+.heading-actions .date-chip { font-size: 12px }
+.clinic-agenda {
+  display: flex; align-items: stretch; margin: 0 0 18px; border-block: 1px solid var(--border);
+}
+.clinic-agenda a {
+  display: inline-flex; gap: 9px; align-items: center; padding: 11px 14px;
+  color: var(--muted); font-size: 13px; font-weight: 500;
+}
+.clinic-agenda a:first-child { padding-inline-start: 0 }
+.clinic-agenda strong { color: var(--text); font: 660 16px "Inter Variable",sans-serif }
+.clinic-agenda a:last-child { color: var(--accent); margin-inline-start: auto; padding-inline-end: 0 }
+.clinic-agenda a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
+.clinic-agenda span { font-size: 16px; color: var(--accent) }
+
+.stat, .panel, .operations-strip { box-shadow: 0 3px 6px -4px #0f423f14 }
+.stat { display: flex; flex-direction: column; min-width: 0 }
+.stat-top { width: 100%; font-size: 14px; font-weight: 550 }
+.stat-note { font-size: 12px; margin-top: auto; line-height: 1.55 }
+.stat .stat-value { font-weight: 570; margin-block: 8px 6px }
+.stat .money { letter-spacing: -.045em }
+.stats-grid .stat:first-child {
+  isolation: isolate; position: relative; overflow: hidden; color: #fff;
+  background: linear-gradient(125deg,#0d4548,#006d61); border-color: #147d70;
+}
+.stats-grid .stat:first-child::before {
+  content: ""; z-index: -1; position: absolute; width: 75%; aspect-ratio: 1;
+  inset-inline-end: -38%; bottom: -65%; border: 1px solid #a8ffdf55; border-radius: 50%;
+  box-shadow: 0 0 0 13px #86f1d00c, 0 0 0 26px #86f1d00c, 0 0 0 39px #86f1d00c, 0 0 0 52px #86f1d00c;
+}
+.stats-grid .stat:first-child :is(.stat-note,.muted,.positive) { color: #cdf6ef }
+.stats-grid .stat:first-child .stat-icon { color: #d0fff2; background: #e0fff224 }
+.stats-grid .stat:hover { border-color: var(--accent); transform: translateY(-2px) }
+.operations-strip { padding-block: 14px; margin-block: 16px 20px }
+.operations-strip strong .money { font-size: inherit; color: var(--text) }
+.operations-strip strong small { font-size: 11px }
+.panel-heading h2 { font-size: 17px }
+.revenue-panel .segmented button { font-size: 12px; white-space: nowrap }
+.specialty-row:hover .money { color: var(--accent) }
+.specialty-row .money { font-weight: 520 }
+.specialty-meter > div { height: 8px }
+.specialty-meter > small, .chart-summary span:not(.money) { font-size: 12px }
+.table-scroll :is(td,th) { line-height: 1.5 }
+.app-footer { font-size: 11px; padding-block-end: 64px }
+@media (min-width:1001px) and (max-width:1220px) {
+  .topbar .demo-label, .command-trigger kbd { display: none }
+  .topbar-actions { gap: 9px }
+  .stats-grid .stat { padding: 15px }
+  .stat-note { font-size: 11px }
+  .stat-top { font-size: 13px }
+  .stat-icon { padding: 7px }
+}
+@media (max-width:1000px) {
+  html[dir=ltr] .sidebar:not(.is-open) { transform: translateX(-100%) }
+  .mobile-bottom-nav :is(a,button) { font-size: 11px; min-width: 0; overflow-wrap: anywhere }
+  .app-footer { padding-block-end: 52px }
+  .mobile-brand .logo > span { font-size: 24px }
+  .topbar-actions { gap: 2px }
+  .topbar .connection span { display: none }
+  .clinic-language { min-height: 40px; margin-inline: 3px }
+}
+@media (max-width:760px) {
+  .page-heading { gap: 12px; margin-bottom: 13px }
+  .heading-actions .date-chip { font-size: 11px }
+  .heading-actions .button { font-size: 12px; padding-inline: 12px }
+  .page-heading p { font-size: 12px; margin-top: 2px }
+  .clinic-agenda { display: grid; grid-template-columns: repeat(3,1fr); column-gap: 6px; margin-bottom: 14px }
+  .clinic-agenda a { flex-direction: column; align-items: start; padding: 9px 2px; gap: 2px; font-size: 11px }
+  .clinic-agenda a:not(:last-child) span { display: none }
+  .clinic-agenda a:last-child { flex-direction: column-reverse; gap: 0; align-items: end; text-align: end }
+  .stats-grid { gap: 10px }
+  .stat-top { font-size: 12px }
+  .stat-note { gap: 2px; font-size: 11px }
+  .stats-grid .stat { padding: 13px }
+  .stat .stat-value { font-size: 26px; margin-block: 6px 4px }
+  .operations-strip strong .money { font-size: 20px }
+  .operations-strip strong small { font-size: 10px }
+  .operations-strip { padding-block: 12px; margin-block: 12px 16px }
+  .operations-strip span:not(.operation-icon) { font-size: 11px }
+  .panel-heading { gap: 8px }
+  .panel-heading h2 { font-size: 15px }
+  .panel-heading p { font-size: 11px }
+  .revenue-panel .segmented button { font-size: 11px; padding-inline: 8px }
+  .booking-topbar { gap: 8px; padding-inline: 12px }
+  .booking-topbar .logo > span { font-size: 22px }
+  .booking-topbar .logo > svg { display: none }
+  .booking-topbar .theme-switch button { min-width: 0; padding-inline: 6px }
+  .booking-topbar > div:not(.logo) > span { display: none }
+}
+@media (max-width:420px) {
+  .topbar { gap: 3px; padding-inline: 7px }
+  .topbar .icon-button, .topbar .command-trigger, .topbar .connection { width: 38px; min-width: 38px; padding: 0; justify-content: center }
+  .mobile-brand .logo > span { font-size: 22px }
+  .mobile-brand .logo svg { width: 19px }
+  .mobile-brand > small { font-size: 9px }
+  .mobile-bottom-nav { padding-inline: 5px }
+  .mobile-bottom-nav :is(a,button) span { font-size: 10px }
+}
+@media (max-width:365px) {
+  .mobile-brand .logo svg, .stat-icon { display: none }
+  .stats-grid .stat { padding: 11px }
+  .stat-top { font-size: 11px }
+  .clinic-agenda a { font-size: 10px }
+  .heading-actions .date-chip { font-size: 10px }
+}
+@media print {
+  .clinic-language, .clinic-agenda { display: none }
+}
+.operations-strip strong span.money { font-size: inherit; color: var(--text) }
+.stats-grid .stat:first-child .muted svg { transform: scaleY(-1) }
+.clinic-agenda span { display: inline-flex; align-items: center; min-height: 20px }
+html[dir=ltr] .sidebar .profile { margin-bottom: 48px }

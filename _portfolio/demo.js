@@ -24,12 +24,54 @@
   function ribbon() {
     if (document.getElementById('ak-ribbon')) return;
     try { if (sessionStorage.getItem('work:ribbon') === 'off') return; } catch (e) {}
+    // Keep visitors in the language of the referring portfolio. Direct visits
+    // use their browser preference. No referrer or contact data is stored.
+    var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    try {
+      if (document.referrer) {
+        var from = new URL(document.referrer);
+        if (from.origin === location.origin) {
+          var match = from.pathname.match(/^\/(?:portfolio\/)?(en|de)(?:\/|$)/);
+          if (match) lang = match[1];
+          else if (/^\/(?:ar\/|product\/|case-studies\/|$)/.test(from.pathname)) lang = 'ar';
+          else if (from.pathname.indexOf(base) === 0) lang = sessionStorage.getItem('work:lang') || lang;
+        }
+      }
+      sessionStorage.setItem('work:lang', lang);
+    } catch (e) {}
+    var labels = {
+      en: ['Portfolio', 'Demo', 'Hide demo link', '/portfolio/en/'],
+      de: ['Portfolio', 'Demo', 'Demo-Link ausblenden', '/portfolio/de/'],
+      ar: ['أعمال عامر', 'تجريبي', 'إخفاء رابط العرض', '/']
+    };
+    if (!Object.hasOwn(labels, lang)) lang = 'en';
+    var copy = labels[lang];
     var host = document.createElement('div');
-    host.id = 'ak-ribbon'; host.setAttribute("dir", "rtl"); host.setAttribute("lang", "ar");
+    host.id = 'ak-ribbon';
     var r = host.attachShadow({ mode: 'open' });
-    r.innerHTML = '<style>:host{all:initial;position:fixed;left:12px;bottom:12px;z-index:2147483000}div{display:flex;align-items:stretch;font:600 13px/1.2 Tahoma,Arial,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.35)}a,button{all:unset;box-sizing:border-box;cursor:pointer;padding:11px 12px;background:#11120f;color:#f1efe8}a:hover,button:hover{background:#ed5b35;color:#11120f}a:focus-visible,button:focus-visible{outline:3px solid #ed5b35;outline-offset:2px}button{border-right:1px solid #44463e}</style><div><a href="https://amerkallajo.github.io/#work">→ أعمال عامر قلاجو · نسخة تجريبية</a><button type="button" aria-label="إخفاء الشريط">\u00d7</button></div>';
-    r.querySelector('button').onclick = function () { host.remove(); try { sessionStorage.setItem('work:ribbon', 'off'); } catch (e) {} };
+    r.innerHTML = '<style>' +
+      ':host{all:initial;position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483000}' +
+      (base === '/work/riwaq-medical/' ? '@media(max-width:1000px){:host{bottom:calc(80px + env(safe-area-inset-bottom))}}' : '') +
+      'div{display:flex;align-items:stretch;background:#141322f5;color:#fdfcff;border:1px solid #ffffff3d;border-radius:22px;font:600 12px/1.1 Tahoma,Arial,sans-serif;box-shadow:0 3px 14px #15142926}' +
+      'a,button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:22px}' +
+      'a{padding:0 9px 0 12px;gap:7px}b{color:#d8ceff;font-size:11px;font-weight:500}button{width:38px;font:18px Arial;border-inline-start:1px solid #ffffff33}' +
+      'a:hover,button:hover{background:#5433bb;color:white}a:focus-visible,button:focus-visible{outline:3px solid #9074ff;outline-offset:2px}' +
+      '@media(max-width:700px){div.small:not(:focus-within) a{padding:0;width:38px}div.small:not(:focus-within) :is(span,b){display:none}}' +
+      '</style><div><a><svg width="15" height="15" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 10H3m6-6-6 6 6 6"/></svg><span></span><b></b></a><button type="button">×</button></div>';
+    var bar = r.querySelector('div');
+    bar.lang = lang;
+    bar.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (lang === 'ar') r.querySelector('svg').style.transform = 'scaleX(-1)';
+    var link = r.querySelector('a');
+    link.href = 'https://amerkallajo.github.io' + copy[3] + '#work';
+    link.setAttribute('aria-label', copy[0] + ' · ' + copy[1]);
+    r.querySelector('span').textContent = copy[0];
+    r.querySelector('b').textContent = copy[1];
+    var button = r.querySelector('button');
+    button.setAttribute('aria-label', copy[2]);
+    button.onclick = function () { host.remove(); try { sessionStorage.setItem('work:ribbon', 'off'); } catch (e) {} };
     document.documentElement.appendChild(host);
+    setTimeout(function () { bar.classList.add('small'); }, 3600);
   }
   if (document.readyState === 'complete') setTimeout(ribbon, 600); else addEventListener('load', function () { setTimeout(ribbon, 600); });
 })();
