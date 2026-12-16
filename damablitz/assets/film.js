@@ -1,58 +1,86 @@
+import { damascus } from './damascus.js';
+import { planning, handover } from './project.js';
+
 // The film is drawn at the requested time, so scrubbing never depends on earlier frames.
-const duration = 22;
 const chapterLength = 4.75;
+const scenes = [damascus, planning, automation, distribution, building, solar, testing, handover];
+const duration = chapterLength * scenes.length + 3;
 const copy = {
   en: {
     narration: [
+      'From Damascus, our engineers serve factories and buildings across Syria.',
+      'We study your equipment and plan upgrades around your production schedule.',
       'At DamaBlitz, we bring your production line into sync.',
       'We build switchboards to power every machine.',
       'Our controls adjust lighting and ventilation, room by room.',
       'And our batteries store solar power for the night shift.',
+      'We design to German electrical standards and test each panel before startup.',
+      'Then we train your operators and plan maintenance together.',
       'DamaBlitz. Engineered in Damascus.'
     ],
-    controls: ['Damablitz in 22 seconds', 'Close', 'Play', 'Pause', 'Replay', 'Seek'],
+    controls: ['Damablitz in 41 seconds', 'Close', 'Play', 'Pause', 'Replay', 'Seek'],
     audio: ['Mute', 'Unmute', 'Captions', 'Loading audio…', 'Audio unavailable'],
     chapters: [
+      ['Damascus, Syria', 'Electrical', 'engineering.'],
+      ['Site assessment', 'Upgrades on', 'your schedule.'],
       ['Industrial automation', 'Every machine.', 'One rhythm.'],
       ['Switchgear', 'Power for', 'every line.'],
       ['Smart buildings', 'Light and air.', 'One system.'],
-      ['Renewable energy', 'Solar power,', 'even at night.']
+      ['Renewable energy', 'Solar power,', 'even at night.'],
+      ['DIN VDE', 'Tested before', 'startup.'],
+      ['Handover', 'Your team', 'in control.']
     ],
     end: 'German standards. Syrian expertise.'
   },
   de: {
     narration: [
+      'Von Damaskus aus betreuen wir Betriebe in ganz Syrien.',
+      'Wir prüfen Ihre Anlagen und planen den Umbau passend zur Produktion.',
       'Bei DamaBlitz bringen wir Ihre Maschinen in Einklang.',
       'Wir bauen Schaltanlagen für jede Produktionslinie.',
       'Wir steuern Licht und Lüftung in jedem Raum.',
       'Unsere Speicher liefern Solarstrom für die Nachtschicht.',
+      'Wir planen nach deutschen Normen und testen jede Schaltanlage vor dem Start.',
+      'Dann schulen wir Ihr Team und planen gemeinsam die Wartung.',
       'DamaBlitz. Technik aus Damaskus.'
     ],
-    controls: ['Damablitz in 22 Sekunden', 'Schließen', 'Abspielen', 'Pause', 'Neu starten', 'Wiedergabeposition'],
+    controls: ['Damablitz in 41 Sekunden', 'Schließen', 'Abspielen', 'Pause', 'Neu starten', 'Wiedergabeposition'],
     audio: ['Stummschalten', 'Ton einschalten', 'Untertitel', 'Ton wird geladen…', 'Ton nicht verfügbar'],
     chapters: [
+      ['Damaskus, Syrien', 'Elektrotechnik', 'aus Syrien.'],
+      ['Vor Ort', 'Umbau nach', 'Ihrem Zeitplan.'],
       ['Industrieautomation', 'Eine Linie.', 'Ein Takt.'],
       ['Schaltanlagenbau', 'Strom für', 'jede Linie.'],
       ['Gebäudeautomation', 'Licht und Luft.', 'Ein System.'],
-      ['Erneuerbare Energien', 'Solarstrom.', 'Auch nachts.']
+      ['Erneuerbare Energien', 'Solarstrom.', 'Auch nachts.'],
+      ['DIN VDE', 'Geprüft vor', 'dem Start.'],
+      ['Übergabe', 'Schulung und', 'Wartung.']
     ],
     end: 'Deutsche Normen. Lokales Know-how.'
   },
   ar: {
     narration: [
+      'من دمشق، منقدّم حلول كهربائية للمصانع والمباني بسوريا.',
+      'مندرس تجهيزاتك، ومنخطّط للتحديث حسب مواعيد الإنتاج.',
       'بدامابليتز، منخلّي آلات مصنعك تشتغل بإيقاع واحد.',
       'ومنصنّع لوحات توزيع تناسب كل خط إنتاج.',
       'ومنتحكّم بالإضاءة والتهوية، غرفة بغرفة.',
       'ومنخزّن طاقة الشمس، حتى يضلّ الشغل ماشي بالليل.',
+      'منصمّم وفق المعايير الألمانية، ومنفحص كل لوحة قبل التشغيل.',
+      'ومندرّب فريقك، ومنحطّ سوا خطّة للصيانة.',
       'دامابليتز. هندسة من دمشق.'
     ],
-    controls: ['دامابليتز في ٢٢ ثانية', 'إغلاق', 'تشغيل', 'إيقاف مؤقت', 'إعادة التشغيل', 'موضع التشغيل'],
+    controls: ['دامابليتز في ٤١ ثانية', 'إغلاق', 'تشغيل', 'إيقاف مؤقت', 'إعادة التشغيل', 'موضع التشغيل'],
     audio: ['كتم الصوت', 'تشغيل الصوت', 'الترجمة النصية', 'جارٍ تحميل الصوت…', 'الصوت غير متاح'],
     chapters: [
+      ['دمشق، سوريا', 'هندسة كهربائية', 'بخبرات سورية'],
+      ['دراسة الموقع', 'تحديث يناسب', 'جدول إنتاجك'],
       ['الأتمتة الصناعية', 'آلات متعدّدة', 'بإيقاع واحد'],
       ['لوحات التوزيع', 'الطاقة لكلّ', 'خطّ إنتاج'],
       ['المباني الذكية', 'الإنارة والتهوية', 'بنظام واحد'],
-      ['الطاقة المتجددة', 'طاقة الشمس', 'حتّى في الليل']
+      ['الطاقة المتجددة', 'طاقة الشمس', 'حتّى في الليل'],
+      ['DIN VDE', 'اختبار دقيق', 'قبل التشغيل'],
+      ['التسليم', 'تدريب فريقك', 'وصيانة دورية']
     ],
     end: 'هندسة كهربائية بمعايير ألمانية'
   }
@@ -236,6 +264,79 @@ function solar(svg) {
   };
 }
 
+// The test instrument plots three phase-shifted traces, then confirms the checks.
+function testing(svg) {
+  const traces = draw(3, phase => {
+    const wave = draw(237, i => {
+      const angle = 4 * Math.PI * i / 236 - phase * 2 * Math.PI / 3;
+      return `${i ? 'L' : 'M'}${98+i} ${(207 - Math.sin(angle)*62).toFixed(2)}`;
+    });
+    return `<g stroke="${['#ff8924', '#91bfd9', '#ffe4ae'][phase]}" data-probe>
+      <path d="${wave}" pathLength="1" stroke-width="2.6" stroke-dasharray="1" stroke-linecap="round"/>
+      <circle r="4" fill="white" stroke-width="2.5"/>
+      <circle r="21" fill="url(#reel-glow)" stroke="none"/>
+    </g>`;
+  });
+  svg.innerHTML = `
+    <path d="M75 132V78Q75 53 99 53H446Q469 53 469 78V126" stroke="#587187" stroke-width="16"/>
+    <path d="M75 132V78Q75 53 99 53H446Q469 53 469 78V126" stroke="#182d42" stroke-width="12"/>
+    <path d="M172 53H372" stroke="url(#reel-steel)" stroke-width="25" stroke-linecap="round"/>
+    <rect x="36" y="95" width="486" height="277" rx="18" fill="url(#reel-steel)"/>
+    <path d="M60 372H146V383H60ZM415 372H500V383H415Z" fill="#192c40"/>
+    <rect x="63" y="116" width="304" height="187" rx="9" stroke="#879bad" fill="#091622"/>
+    ${draw(9,i=>`<path d="M${95+i*30} 127V288" stroke="#263949"/>`)}
+    ${draw(7,i=>`<path d="M76 ${132+i*25}H353" stroke="#263949"/>`)}
+    <path d="M76 207H353M215 127V288" stroke="#5d778b" stroke-dasharray="2 4"/>
+    ${traces}
+    ${draw(8,i=>`<rect x="${72+i*37}" y="320" rx="3" width="26" height="18" stroke="#557184" fill="#122636"/>`)}
+    <circle cx="441" cy="176" r="52" stroke="#718aa2" stroke-width="7" stroke-dasharray="2 8.21"/>
+    <g transform="translate(441 176)">
+      <circle r="38" fill="#0c1a28"/>
+      <circle r="30" fill="url(#reel-steel)" stroke="#486379"/>
+      <path data-dial d="M0 -20V-34" stroke="#ff7821" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    ${draw(3,i=>`<g transform="translate(${408+i*33} 255)">
+      <rect x="-12" y="-10" width="24" height="20" rx="4" fill="#16293a"/>
+      <circle r="5" data-tested stroke="none" fill="#ff8124"/>
+    </g>`)}
+    <path d="M409 320V393Q409 448 344 448H89" stroke="#ff7016" stroke-width="6"/>
+    <path d="M474 320V414Q474 466 407 466H188" stroke="#55738a" stroke-width="6"/>
+    ${draw(2, i=>`<g transform="translate(${409+65*i} 320)">
+      <circle r="19" fill="#0c1a28"/>
+      <circle r="11" fill="${i?'#405b72':'#f56c13'}"/>
+    </g>`)}
+    <g data-pass>
+      <circle cx="336" cy="300" r="67" stroke="none" fill="url(#reel-glow)"/>
+      <circle cx="336" cy="300" r="40" fill="#11212e" stroke="#ff862e" stroke-width="4"/>
+      <path d="M316 300l14 14 26-30" stroke-width="6" stroke="#ff9031" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/>
+    </g>`;
+  const dial = svg.querySelector('[data-dial]');
+  const check = svg.querySelector('[data-pass]');
+  const lights = svg.querySelectorAll('[data-tested]');
+  const probes = [...svg.querySelectorAll('[data-probe]')].map(probe => {
+    const [curve, dot, light] = probe.children;
+    const length = curve.getTotalLength();
+    return progress => {
+      const cursor = curve.getPointAtLength(progress * length);
+      curve.style.strokeDashoffset = 1 - progress;
+      for (const point of [dot, light]) {
+        move(point, cursor.x, cursor.y);
+        point.style.opacity = progress > 0 && progress < 1 ? 1 : 0;
+      }
+    };
+  });
+  return time => {
+    rotate(dial, -2.4 + 3.2 * ease(time / 1.15));
+    probes.forEach((probe, i) => {
+      const fraction = linear((time - .36 - .63*i) / 1.77);
+      probe(fraction);
+      lights[i].style.opacity = .08 + .92 * ease((fraction - .92)/.08);
+    });
+    check.style.opacity = ease((time-3.25)/.35);
+    check.lastElementChild.style.strokeDashoffset = 1 - ease((time-3.48)/.54);
+  };
+}
+
 function makeFilm(dialog, lang) {
   const words = copy[lang];
   const [title, closeLabel, playLabel, pauseLabel, replayLabel, seekLabel] = words.controls;
@@ -305,7 +406,6 @@ function makeFilm(dialog, lang) {
       </div>
     </div>`;
   const find = selector => dialog.querySelector(selector);
-  const scenes = [automation, distribution, building, solar];
   const art = find('[data-art]');
   const top = find('.reel-top');
   const chapter = find('.reel-chapter');
@@ -377,7 +477,7 @@ function makeFilm(dialog, lang) {
       context = new AudioContext();
       output = context.createGain();
       output.connect(context.destination);
-      recording = fetch(`/work/damablitz/audio/${lang}.mp3`, { signal: AbortSignal.timeout?.(7000) })
+      recording = fetch(`/work/damablitz/audio/company-${lang}.mp3`, { signal: AbortSignal.timeout?.(7000) })
         .then(response => {
           if (!response.ok) throw new Error(silentLabel);
           return response.arrayBuffer();
