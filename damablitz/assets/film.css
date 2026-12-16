@@ -1,0 +1,208 @@
+dialog.reel {
+  --signal: #ff791e;
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 155svh, 1152px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 1px solid #ffffff36;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+  background: #070e17;
+  color: #fff;
+  font: 600 16px/1.3 Manrope, Alexandria, sans-serif;
+  container-type: inline-size;
+}
+.reel::backdrop {
+  background: #02060eeb;
+  backdrop-filter: blur(12px);
+}
+.reel-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(ellipse at 60% 48%, #122536, transparent 70%);
+  isolation: isolate;
+  user-select: none;
+}
+.reel-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#e9f4ff11 1px, transparent 1px), linear-gradient(90deg, #e9f4ff11 1px, transparent 1px);
+  background-size: 4cqw 4cqw;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 82%);
+}
+.reel-brand {
+  display: inline-flex;
+  gap: .12em;
+  align-items: center;
+  font: 800 2cqw/1 Manrope, sans-serif;
+  letter-spacing: -.045em;
+}
+.reel-brand span {
+  transform: skew(-6deg);
+  padding-inline-end: .1em;
+  -webkit-text-stroke: .028em;
+}
+.reel-brand svg {
+  fill: var(--signal);
+  width: 1.06em;
+}
+.reel-top {
+  position: absolute;
+  inset-inline-start: 6%;
+  top: 7%;
+}
+.reel-chapter, .reel-end {
+  position: absolute;
+  inset: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reel-copy {
+  flex: 1 0 50%;
+  font-size: 5.35cqw;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.055em;
+}
+.reel-copy div:last-child {color: var(--signal)}
+.reel-copy small {
+  margin-bottom: 1.75em;
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  color: #cfdeed;
+  font-size: 1.37cqw;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.reel-copy b {
+  display: inline-flex;
+  gap: .8em;
+  align-items: center;
+  color: var(--signal);
+}
+.reel-copy b::after {
+  content: "";
+  background: currentColor;
+  width: 2em;
+  height: 2px;
+}
+.reel-copy:lang(ar) {
+  letter-spacing: 0;
+  line-height: 1.53;
+  font-size: 4.77cqw;
+  font-weight: 700;
+}
+.reel-copy:lang(ar) small {
+  font-size: 1.84cqw;
+  letter-spacing: 0;
+  margin-bottom: .85em;
+}
+.reel-scene {
+  display: block;
+  width: 50%;
+  overflow: visible;
+}
+.reel-wipe {
+  position: absolute;
+  inset: 0 -12%;
+  background: linear-gradient(90deg, #ff690f 0 6%, #0b141f 6% 91%, #ff690f 91%);
+  pointer-events: none;
+}
+.reel-end {flex-direction: column; gap: 1.6cqw}
+.reel-end .reel-brand {font-size: 9.5cqw}
+.reel-end path {
+  stroke: var(--signal);
+  stroke-dasharray: 1;
+}
+.reel-end p {
+  margin: 0;
+  color: #bed0da;
+  font: 600 2.2cqw/1.6 Manrope, Alexandria, sans-serif;
+}
+.reel button {
+  width: 44px;
+  min-height: 44px;
+  border: none;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: none;
+  outline-offset: -2px;
+}
+.reel button:is(:hover, :focus-visible) {background: #ffffff20}
+.reel button svg {
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.reel .reel-toggle svg {fill: currentColor; stroke: none}
+.reel-toggle.is-paused path:first-child, .reel-toggle:not(.is-paused) path:last-child {display: none}
+.reel-close {
+  position: absolute;
+  inset-inline-end: 2%;
+  top: 3%;
+  z-index: 1;
+}
+.reel-controls {
+  position: absolute;
+  inset: auto 2% 2%;
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  font: 500 13px/1.3 Manrope, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.reel-controls span {padding-inline-end: .6em; color: #afc0ce}
+.reel-controls b {color: #fff}
+.reel-controls input[type=range] {
+  flex: 1;
+  cursor: pointer;
+  appearance: none;
+  height: 44px;
+  min-width: 20px;
+  margin: 0 1em;
+  border: 0;
+  padding: 0;
+  background: linear-gradient(to right, var(--signal) var(--played), #3b4b5c var(--played)) center / 100% 3px no-repeat;
+  accent-color: var(--signal);
+}
+.reel-controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  background: var(--signal);
+  border-radius: 50%;
+}
+@media (max-aspect-ratio: 1/1) {
+  dialog.reel {width: min(94vw, 60svh, 730px)}
+  .reel-frame {aspect-ratio: 2 / 3}
+  .reel-chapter {flex-direction: column-reverse; gap: 4cqw}
+  .reel-top {top: 4%}
+  .reel-close {top: 1%}
+  .reel-brand {font-size: 4cqw}
+  .reel-scene {width: 84%}
+  .reel-copy, .reel-copy:lang(ar) {
+    flex: none;
+    text-align: center;
+    font-size: 8.6cqw;
+  }
+  .reel-copy:lang(ar) {font-size: 7.6cqw}
+  .reel-copy small, .reel-copy:lang(ar) small {
+    font-size: 3.4cqw;
+    justify-content: center;
+    margin-bottom: .95em;
+  }
+  .reel-end p {font-size: 4.15cqw}
+  .reel-controls {bottom: 1%}
+  .reel-controls input[type=range] {margin-inline: .5em}
+}

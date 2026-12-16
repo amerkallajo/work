@@ -1,0 +1,216 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="520" height="265" viewBox="0 0 520 265" fill="none" stroke="#30485d" stroke-linejoin="round" stroke-width=".95">
+  <style>
+    .guide { stroke: #8c9dad; stroke-width: .8 }
+    .hair { stroke-width: .65 }
+    .outline { stroke-width: 1.3 }
+    .wire { stroke: #ff650e; stroke-width: 1.7 }
+    .pulse { stroke: #fff; stroke-dasharray: 9 166; opacity: 0 }
+    .lamp { fill: #ff650e; stroke: none }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { opacity: .95; animation: current 3s linear infinite }
+      .lamp { animation: var(--lamp-animation, status 2.4s ease-in-out infinite) }
+      .delay { animation-delay: -1.2s }
+    }
+    #still:target .pulse { opacity: 0; animation: none }
+    #still:target { --lamp-animation: none }
+    @keyframes current { to { stroke-dashoffset: -175 } }
+    @keyframes status { 45%, 60% { fill: #ffc386 } }
+  </style>
+  <defs>
+    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .26 1 -.54 173 192)">
+      <path d="M17 0H0V17" stroke="#a2b3c2" stroke-width="1.25" opacity=".8"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".46" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="vignette">
+      <rect width="520" height="265" fill="url(#fade)" stroke="none"/>
+    </mask>
+    <linearGradient id="side">
+      <stop stop-color="#b2c2d0"/>
+      <stop offset="1" stop-color="#dee6eb"/>
+    </linearGradient>
+    <linearGradient id="enamel" x1="0" x2=".6" y1="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#ecf1f5"/>
+    </linearGradient>
+    <g id="mark">
+      <path d="M-4 0H4M0-4V4"/>
+      <circle r="1.4" fill="white"/>
+    </g>
+    <pattern id="vents" width="4" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 1.5H4" stroke-width="1.45"/>
+    </pattern>
+    <pattern id="duct" width="3" height="6" patternUnits="userSpaceOnUse">
+      <rect width="3" height="6" fill="#d2dde6" stroke="none"/>
+      <path d="M2 1V5" stroke="#8195a6"/>
+    </pattern>
+    <g id="rail" class="hair">
+      <rect width="78" height="7" fill="#b4c5d4"/>
+      <path d="M1 2H77M1 5H77"/>
+    </g>
+    <g id="breaker" class="hair">
+      <path d="M0 0L3-2H10L7 0Z" fill="#fff"/>
+      <path d="M7 0L10-2V15L7 17Z" fill="#a2b3c2"/>
+      <rect width="7" height="17" fill="#fff"/>
+      <path d="M0 4H7M0 13H7M1 6H5" stroke="#71889b"/>
+      <path d="M1 8H6V11H1Z" fill="#405368"/>
+      <circle cx="3.5" cy="2" r=".7"/>
+      <circle cx="3.5" cy="15" r=".7"/>
+    </g>
+    <g id="bank">
+      <use xlink:href="#breaker" x="14"/>
+      <use xlink:href="#breaker" x="7"/>
+      <use xlink:href="#breaker"/>
+      <path d="M1 9H20" class="wire"/>
+    </g>
+    <g id="module">
+      <rect width="10" height="24" fill="#536a7d"/>
+      <rect x="1.5" y="7" width="7" height="11" fill="#dbe4eb"/>
+      <path d="M4 9H6M4 12H6M4 15H6M2 21H8" stroke-width="1.5"/>
+      <circle cx="3" cy="3" r="1.1" class="lamp"/>
+    </g>
+    <pattern id="terminals" width="4" height="11" patternUnits="userSpaceOnUse">
+      <rect width="4" height="11" fill="#fff" stroke-width=".6"/>
+      <path d="M1 2H3M1 9H3" stroke-width="1.2"/>
+      <path d="M0 5H4" class="wire"/>
+    </pattern>
+    <g id="inverter" class="hair" fill="white">
+      <path d="M0 0L5-3H33V24L28 27H0Z" fill="#acbecb"/>
+      <path d="M0 0L5-3H33L28 0Z"/>
+      <rect width="28" height="27"/>
+      <rect x="3" y="3" width="15" height="10" fill="#526579"/>
+      <rect x="5" y="5" width="11" height="4" fill="#d6e0e7"/>
+      <path d="M6 11H10M12 11H16" stroke="#fff"/>
+      <circle cx="23" cy="7" r="1.4" class="lamp delay"/>
+      <rect x="3" y="17" width="22" height="7" fill="url(#vents)" stroke="none"/>
+    </g>
+    <path id="feeds" d="M-9 141L48 156 85 136 235 175 321 129 449 162 524 122"/>
+  </defs>
+
+  <!-- Construction grid and dimension lines -->
+  <g transform="translate(9)">
+    <g mask="url(#vignette)">
+      <rect width="520" height="265" fill="url(#grid)" stroke="none"/>
+      <use xlink:href="#feeds" y="-5" class="guide"/>
+      <use xlink:href="#feeds" stroke="#ff650e" stroke-width="2.6"/>
+      <use xlink:href="#feeds" class="pulse" stroke-width="2.7"/>
+      <use xlink:href="#feeds" y="5" class="guide"/>
+    </g>
+    <g class="guide">
+      <path stroke-dasharray="4 4" d="M29 95L174 17M172 47L91 26M173 16V214M271 37V239M403 34V237M352 239L403 252M403 212L454 225M84 218L48 238M172 185L137 205M403 67L449 79"/>
+      <path d="M64 230L152 198M437 76V221M377 245L427 218" stroke="#70889b"/>
+      <use xlink:href="#mark" x="64" y="230"/>
+      <use xlink:href="#mark" x="152" y="198"/>
+      <use xlink:href="#mark" x="437" y="76"/>
+      <use xlink:href="#mark" x="437" y="221"/>
+      <use xlink:href="#mark" x="377" y="245"/>
+      <use xlink:href="#mark" x="427" y="218"/>
+    </g>
+
+    <!-- Floor contact and folded enclosure -->
+    <path d="M172 192L221 165 404 212 354 242 294 248 135 206 85 225 68 220 157 188Z" fill="#71889b" opacity=".2" stroke="none"/>
+    <g transform="matrix(1 -.54 0 1 353 93.8)">
+      <rect width="50" height="145" fill="url(#side)" class="outline"/>
+      <path d="M0 0H50V4H0ZM0 137H50V145H0Z" fill="#a4b8c8"/>
+      <path d="M4 4V137M46 4V137M0 140H50" class="hair"/>
+      <rect x="12" y="15" width="26" height="16" fill="url(#vents)" stroke="none"/>
+      <rect x="12" y="111" width="26" height="16" fill="url(#vents)" stroke="none"/>
+    </g>
+    <g transform="matrix(1 .26 1 -.54 173 47)">
+      <rect width="180" height="50" fill="#fff" class="outline"/>
+      <path d="M98 0V50M2 3H178M2 46H178" stroke="#8296a7" class="hair"/>
+      <rect x="16" y="11" width="66" height="27" fill="#ecf1f5" stroke="#8296a7"/>
+      <rect x="110" y="11" width="58" height="27" fill="#ecf1f5" stroke="#8296a7"/>
+    </g>
+    <g transform="matrix(1 .26 0 1 173 47)">
+      <rect width="180" height="145" fill="url(#enamel)" class="outline"/>
+      <path d="M0 137H180V145H0Z" fill="#c6d3de"/>
+      <path d="M0 4H180M0 140H180M98 0V145"/>
+      <rect x="4" y="7" width="90" height="127" fill="#859dae"/>
+      <path d="M4 134L10 129H94V134Z" fill="#f3f6f7"/>
+      <path d="M10 7H94V129H10Z" fill="#e1e9ee"/>
+
+      <!-- DIN rails, wiring, drives, relays and terminal strips -->
+      <use xlink:href="#rail" x="11" y="22"/>
+      <use xlink:href="#rail" x="11" y="54"/>
+      <use xlink:href="#rail" x="11" y="89"/>
+      <path d="M13 26V9H78V22M11 108H43V93M83 117V71H36V56M79 56V37H21V25" class="wire"/>
+      <path d="M13 26V9H78V22M11 108H43V93M83 117V71H36V56M79 56V37H21V25" class="pulse"/>
+      <path d="M18 27V36M22 27V36M27 27V36M42 27V36M47 27V36M52 27V36M29 48V39M33 48V39M40 48V39M61 48V39M71 48V39M20 64V74M28 64V74M44 64V74M53 64V74M63 64V74M73 64V74M27 100V116M33 100V116M61 100V116M67 100V116M18 122V129M22 122V129M39 122V129M43 122V129M48 122V129M58 122V129M73 122V129M78 122V129" class="hair"/>
+      <g fill="url(#duct)" class="hair">
+        <rect x="10" y="34" width="79" height="6"/>
+        <rect x="10" y="69" width="79" height="6"/>
+        <rect x="10" y="105" width="79" height="6"/>
+        <rect x="85" y="10" width="6" height="117" fill="#c2d0dc"/>
+      </g>
+      <use xlink:href="#bank" x="60" y="15"/>
+      <use xlink:href="#bank" x="36" y="15"/>
+      <use xlink:href="#bank" x="12" y="15"/>
+      <g transform="translate(13 43)">
+        <use xlink:href="#module" x="57"/>
+        <use xlink:href="#module" x="47"/>
+        <use xlink:href="#module" x="37"/>
+        <use xlink:href="#module" x="27"/>
+        <rect width="23" height="24" fill="white"/>
+        <path d="M2 2H21" class="wire"/>
+        <rect x="3" y="5" width="17" height="9" fill="#536a7d"/>
+        <path d="M5 8H17M5 11H12" stroke="white"/>
+        <path d="M4 18H9M4 21H9M13 18H18M13 21H18" stroke-width="1.7"/>
+      </g>
+      <use xlink:href="#inverter" x="13" y="77"/>
+      <use xlink:href="#inverter" x="49" y="77"/>
+      <rect x="13" y="113" width="68" height="11" fill="url(#terminals)"/>
+
+      <!-- Closed bay with operator panel and isolator -->
+      <rect x="101" y="7" width="76" height="127" fill="url(#enamel)"/>
+      <rect x="114" y="22" width="46" height="30" fill="#b1c2cf"/>
+      <rect x="112" y="23" width="46" height="30" fill="#405569"/>
+      <rect x="116" y="27" width="38" height="21" fill="#edf2f6"/>
+      <path d="M119 31H130M119 44H133M146 44H151" stroke="#93a7b6" stroke-width="1.3"/>
+      <path class="wire" d="M119 39H125L128 36 131 40 136 32 139 39H144L147 36 151 36"/>
+      <path class="pulse delay" d="M119 39H125L128 36 131 40 136 32 139 39H144L147 36 151 36"/>
+      <circle cx="117" cy="62" r="3.1" fill="#e1e9ed"/>
+      <circle cx="128" cy="62" r="3.1" fill="#e1e9ed"/>
+      <circle cx="139" cy="62" r="3.1" fill="#e1e9ed"/>
+      <circle cx="117" cy="62" r="1.7" class="lamp"/>
+      <circle cx="128" cy="62" r="1.7" fill="#546b7f"/>
+      <circle cx="139" cy="62" r="1.7" class="lamp delay"/>
+      <circle cx="155" cy="62" r="5.6" fill="#fff"/>
+      <circle cx="153" cy="63" r="3.7" fill="#ff650e"/>
+      <rect x="166" y="67" width="5" height="21" rx="1" fill="#8ea3b3"/>
+      <rect x="165" y="69" width="4" height="18" rx="1" fill="#fff"/>
+      <rect x="119" y="106" width="40" height="16" fill="url(#vents)" stroke="none"/>
+      <path d="M104 15V26M104 114V125" stroke-width="2"/>
+    </g>
+
+    <!-- Open door and flex harness -->
+    <path d="M83 83L79 80V216L83 219ZM79 80L168 47 172 50 83 83Z" fill="#ccd9e2"/>
+    <g transform="matrix(1 -.37 0 1 83 83)">
+      <rect width="89" height="136" fill="url(#enamel)" class="outline"/>
+      <rect x="4" y="4" width="81" height="128" class="hair"/>
+      <rect x="9" y="9" width="71" height="118" fill="#f3f6f9" stroke="#a3b3c0"/>
+      <path d="M1 16H7M1 120H7M87 10V23M87 113V126" stroke-width="2"/>
+      <path d="M12 12V124M76 12V124M12 83H76M12 86H76" stroke="#9eb0bd"/>
+      <path d="M11 55H16V79H11Z" fill="#9eb0bd"/>
+      <path d="M18 69H10" stroke-width="3"/>
+      <path d="M42 30H67V106H88" class="wire"/>
+      <path d="M42 30H67V106H88" class="pulse delay"/>
+      <path d="M42 34H64V111H88M42 38H61V115H88M28 58V73H61M38 58V73M48 58V73"/>
+      <path d="M23 23H53V45H23Z" fill="#bed0dd"/>
+      <path d="M23 23L27 25H57L53 23ZM23 23L27 25V47L23 45Z" fill="#8ba1b4"/>
+      <rect x="27" y="25" width="30" height="22" fill="#fff"/>
+      <rect x="32" y="30" width="20" height="12" fill="url(#vents)" stroke="none"/>
+      <g fill="#e1e9ed">
+        <circle cx="28" cy="59" r="3.2"/>
+        <circle cx="38" cy="59" r="3.2"/>
+        <circle cx="48" cy="59" r="3.2"/>
+        <path d="M59 50H70V53H59ZM59 94H70V97H59Z"/>
+      </g>
+    </g>
+    <path d="M158 166Q190 185 193 157" stroke-width="5"/>
+    <path d="M158 165Q189 183 192 157" stroke="#becdd9" stroke-width="1.5"/>
+  </g>
+</svg>
