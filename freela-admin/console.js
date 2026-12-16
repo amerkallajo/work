@@ -545,6 +545,7 @@
 
   function ready() {
     setLanguage();
+    root.dataset.consoleReady = '';
     let pending = false;
     const observer = new MutationObserver(records => {
       let layout = false;
@@ -598,12 +599,14 @@
     });
     window.addEventListener('popstate', () => requestAnimationFrame(mount));
   }
-  // Wait for the generated client controls. This avoids touching server-rendered
-  // text while React is matching nodes during hydration.
+  // This deferred script has the full DOM. As soon as Next has hydrated the
+  // controls, translate without waiting for unrelated images or fonts to load.
   let attempts = 0;
   function waitForApp() {
-    if (document.querySelector('next-route-announcer') && document.querySelector('.sticky button[aria-haspopup="menu"]') || attempts++ > 100) ready();
+    const hydrated = document.querySelector('next-route-announcer') &&
+      document.querySelector('.sticky button[aria-haspopup="menu"]');
+    if (hydrated || (document.readyState === 'complete' && attempts++ > 100)) ready();
     else setTimeout(waitForApp, 40);
   }
-  window.addEventListener('load', () => setTimeout(waitForApp, 100), { once: true });
+  waitForApp();
 })();

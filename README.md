@@ -2,10 +2,12 @@
 
 [English portfolio](https://amerkallajo.github.io/portfolio/en/) · [Deutsch](https://amerkallajo.github.io/portfolio/de/) · [العربية](https://amerkallajo.github.io/) · [Design gallery](https://amerkallajo.github.io/portfolio/en/product/)
 
-[![Sabone storefront with product photography and a featured soap](https://amerkallajo.github.io/images/work/sabone.webp)](https://amerkallajo.github.io/work/sabone/)
+[![Luma Atelier pendant configurator](https://amerkallajo.github.io/images/work/luma-atelier.webp)](https://amerkallajo.github.io/work/luma-atelier/?lang=en)
 
 | Project | Try it in your browser |
 | --- | --- |
+| [Luma Atelier](https://amerkallajo.github.io/work/luma-atelier/?lang=en) | Choose a pendant, change the finish and brightness in 3D and print a specification. [Source](luma-atelier/) |
+| [DamaBlitz](https://amerkallajo.github.io/work/damablitz/en/) | Explore an industrial automation site with an interactive opening and a narrated film. |
 | [Sabone](https://amerkallajo.github.io/work/sabone/) | Search for a soap, save a favourite and compare the cart total. |
 | [Afandi Group](https://amerkallajo.github.io/work/afandi-group/) | Move through the architectural gallery and switch the reading direction between Arabic and English. |
 | [Riwaq Medical](https://amerkallajo.github.io/work/riwaq-medical/) | Review sample appointments, invoices and inventory in the clinic dashboard. |

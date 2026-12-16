@@ -9,6 +9,23 @@
   --ink: #f5f6ff; --muted: #abb2cc; --action: #ae9bff; --teal: #48dfc1;
   --hover: #272341; --accent: #9781ff; --positive: #6de6ba;
 }
+/* The export initially contains Arabic text. Keep its layout while the
+   language is selected, with a timed release if the enhancement cannot load.
+   The zero-duration steps have no motion, including in reduced-motion mode. */
+@media (scripting: enabled) {
+  html:not([data-console-ready]) body > .min-h-screen {
+    animation: console-wait 0s 8s backwards !important;
+  }
+  html:not([data-console-ready]) body::before {
+    content: 'Freela';
+    display: grid; place-items: center; position: fixed; inset: 0;
+    color: var(--action); font: 700 26px/1.2 system-ui, sans-serif;
+    letter-spacing: -.04em; pointer-events: none;
+    animation: console-release 0s 8s forwards !important;
+  }
+}
+@keyframes console-wait { from { visibility: hidden } to { visibility: visible } }
+@keyframes console-release { to { visibility: hidden } }
 body.font-arabic {
   font-family: var(--font-inter, __Inter_7c1b2a), "Noto Sans Arabic", Tahoma, sans-serif;
   color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased;

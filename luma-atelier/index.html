@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f6ef">
+  <meta name="description" content="Configure a pendant lamp, tune the light and save your design. Luma Atelier is an independent interactive design concept by Amer Kallajo.">
+  <meta property="og:title" content="Luma Atelier · Pendant studio">
+  <meta property="og:description" content="Shape, material and light in a live, shareable product configurator by Amer Kallajo.">
+  <meta property="og:image" content="https://amerkallajo.github.io/images/work/luma-atelier.webp">
+  <title>Luma Atelier · Pendant studio</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <noscript>Please enable JavaScript to customize a lamp. <a href="/portfolio/en/">Back to Amer Kallajo</a></noscript>
+  <svg class="icons" width="0" height="0" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-1 3.5-3.5a4.25 4.25 0 0 1 6 6L17 14m-4 2-3.5 3.5a4.25 4.25 0 0 1-6-6L7 10"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.5 7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14A8.5 8.5 0 0 1 10 4 8.5 8.5 0 1 0 20 14Z"/></symbol>
+    <symbol id="turn" viewBox="0 0 30 24"><path d="M16 17c7-.3 12-2.6 12-5.3C28 8.5 22.2 6 15 6S2 8.5 2 11.7c0 2.2 3.7 4.1 8 4.9m-3.4-4.1L11 17l-5 3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="printer" viewBox="0 0 24 24"><path d="M6 17H2V8h20v9h-4M6 8V3h12v5M6 14h12v7H6zm11-3h1"/></symbol>
+  </svg>
+  <main>
+    <div id="stage" data-shape="dome" data-finish="brass">
+      <div class="brand" dir="ltr"><img src="mark.svg" width="34" height="34" alt=""><span>Luma</span><small>Atelier</small></div>
+      <button id="mode" class="round" type="button" data-label="night"><svg><use href="#moon"/></svg></button>
+      <div class="glow"></div>
+      <div class="drawing" aria-hidden="true"><div class="lamp"><div class="glass"></div><div class="cap"></div></div></div>
+      <canvas tabindex="0" data-label="rotate" hidden></canvas>
+      <div class="stage-footer">
+        <button id="prev" type="button" class="round" data-label="previous"><svg class="back"><use href="#arrow"/></svg></button>
+        <span class="counter" dir="ltr"><b>01</b><i></i>03</span>
+        <button id="next" type="button" class="round" data-label="next"><svg class="forward"><use href="#arrow"/></svg></button>
+        <span class="tip" hidden><svg><use href="#turn"/></svg><span data-t="drag"></span></span>
+      </div>
+    </div>
+    <nav>
+      <a id="back" href="/portfolio/en/#demos"><svg class="back"><use href="#arrow"/></svg><span data-t="portfolio"></span></a>
+      <div class="languages" dir="ltr" role="group" data-label="language">
+        <button type="button" lang="en" aria-label="English">EN</button>
+        <button type="button" lang="de" aria-label="Deutsch">DE</button>
+        <button type="button" lang="ar" aria-label="العربية">عربي</button>
+      </div>
+    </nav>
+    <section class="config">
+      <header>
+        <div class="title-row"><span class="eyebrow" data-t="eyebrow"></span><button id="resetButton" type="button"><svg><use href="#reset"/></svg><span data-t="reset"></span></button></div>
+        <div class="title-row"><h1 dir="ltr">Vela</h1><output class="price" aria-live="polite"></output></div>
+        <p id="description"></p>
+      </header>
+      <fieldset class="shape">
+        <legend data-t="shape"></legend>
+        <div class="row">
+          <label><input type="radio" name="model" value="dome"><span>
+            <svg viewBox="0 0 44 31"><path d="M22 0v7m-3 3V7h6v3M5 23q2-13 17-13t17 13ZM9 23q13 13 26 0"/></svg><span data-t="dome"></span></span></label>
+          <label><input type="radio" name="model" value="globe"><span>
+            <svg viewBox="0 0 44 31"><circle cx="22" cy="19" r="10.6"/><path d="M22 0v5m-4 4V5h8v4M12 16q10 3 20 0"/></svg><span data-t="globe"></span></span></label>
+          <label><input type="radio" name="model" value="disc"><span>
+            <svg viewBox="0 0 44 31"><path d="M22 0v9m-4 4V9h8v4M2 18q20-10 40 0v2H2ZM13 20q9 14 18 0"/></svg><span data-t="disc"></span></span></label>
+        </div>
+      </fieldset>
+      <div class="paired">
+        <fieldset class="finish">
+          <legend><span data-t="finish"></span><span id="material"></span></legend>
+          <div class="row">
+            <label><input type="radio" name="finish" value="brass" data-label="brass"><span></span></label>
+            <label><input type="radio" name="finish" value="black" data-label="black"><span></span></label>
+            <label><input type="radio" name="finish" value="pearl" data-label="pearl"><span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="size">
+          <legend data-t="size"></legend>
+          <div class="row">
+            <label><input type="radio" name="size" value="30"><span>30</span></label>
+            <label><input type="radio" name="size" value="45"><span>45</span></label>
+            <label><input type="radio" name="size" value="60"><span>60</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="light">
+        <label><span><span data-t="warmth"></span><output id="temp" dir="ltr"></output></span>
+          <input type="range" min="2200" max="4000" step="100" name="kelvin" data-label="warmth"></label>
+        <label><span><span data-t="brightness"></span><output id="level" dir="ltr"></output></span>
+          <input type="range" min="0" max="100" step="1" name="brightness" data-label="brightness"></label>
+      </div>
+      <div class="actions">
+        <button id="show" type="button" class="primary"><span data-t="show"></span><svg class="forward"><use href="#arrow"/></svg></button>
+        <button class="share" type="button"><svg><use href="#link"/></svg><span data-t="share"></span></button>
+      </div>
+      <div class="credit"><span data-t="credit"></span> <bdi>Amer Kallajo</bdi></div>
+      <div class="status" role="status"></div>
+    </section>
+  </main>
+  <dialog aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <button id="dismiss" class="round" type="button" data-label="close"><svg><use href="#close"/></svg></button>
+      <div class="eyebrow" dir="ltr">Luma Atelier</div>
+      <h2 id="sheetTitle" data-t="spec"></h2>
+      <div class="print-preview"></div>
+      <dl></dl>
+      <p data-t="note"></p>
+      <div class="address" dir="ltr"></div>
+      <div class="actions">
+        <button id="print" class="primary" type="button"><span data-t="print"></span><svg><use href="#printer"/></svg></button>
+        <button class="share" type="button"><svg><use href="#link"/></svg><span data-t="share"></span></button>
+      </div>
+      <div class="status" role="status"></div>
+    </div>
+  </dialog>
+</body>
+</html>
