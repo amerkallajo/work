@@ -147,6 +147,31 @@ dialog.reel {
 }
 .reel .reel-toggle svg {fill: currentColor; stroke: none}
 .reel-toggle.is-paused path:first-child, .reel-toggle:not(.is-paused) path:last-child {display: none}
+.reel-sound:not(.is-muted, :disabled) path:last-child,
+.reel-sound:is(.is-muted, :disabled) path:nth-child(2) {display: none}
+.reel-sound:disabled {opacity: .5; cursor: default}
+.reel-cc[aria-pressed=true] svg {color: var(--signal)}
+.reel-buffer, .reel-subtitle {
+  position: absolute;
+  inset-inline: 5%;
+  bottom: calc(2% + 50px);
+  margin: auto;
+  width: fit-content;
+  max-width: 90%;
+  padding: .3em .8em;
+  font-size: clamp(14px, 1.65cqw, 20px);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  background: #020711eb;
+  border-radius: 6px;
+}
+.reel-buffer {
+  color: #ffd2ad;
+  animation: reel-buffer-in .18s .18s backwards;
+}
+@keyframes reel-buffer-in {from {opacity: 0}}
+.reel-frame:has(.reel-subtitle:not([hidden])) .reel-chapter {bottom: 10%}
 .reel-close {
   position: absolute;
   inset-inline-end: 2%;
@@ -205,4 +230,19 @@ dialog.reel {
   .reel-end p {font-size: 4.15cqw}
   .reel-controls {bottom: 1%}
   .reel-controls input[type=range] {margin-inline: .5em}
+  .reel-frame:has(.reel-subtitle:not([hidden])) .reel-scene {width: 68%}
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 500px) {
+  .reel-frame:has(.reel-subtitle:not([hidden])) .reel-scene {width: 33%}
+  .reel-frame:has(.reel-subtitle:not([hidden])) .reel-chapter {bottom: 22%; padding-inline-end: 6%}
+}
+@container (max-width: 600px) {
+  .reel-controls {gap: 0}
+  .reel-controls input[type=range] {margin-inline: 5px}
+  .reel-controls span {padding-inline: 3px; font-size: 12px}
+}
+@container (max-width: 390px) {
+  .reel-controls span {font-size: 0}
+  .reel-controls b {font-size: 12px}
+  .reel-frame:has(.reel-subtitle:not([hidden])) .reel-chapter {bottom: 15%}
 }

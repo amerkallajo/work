@@ -3,7 +3,15 @@ const duration = 22;
 const chapterLength = 4.75;
 const copy = {
   en: {
+    narration: [
+      'At DamaBlitz, we bring your production line into sync.',
+      'We build switchboards to power every machine.',
+      'Our controls adjust lighting and ventilation, room by room.',
+      'And our batteries store solar power for the night shift.',
+      'DamaBlitz. Engineered in Damascus.'
+    ],
     controls: ['Damablitz in 22 seconds', 'Close', 'Play', 'Pause', 'Replay', 'Seek'],
+    audio: ['Mute', 'Unmute', 'Captions', 'Loading audio…', 'Audio unavailable'],
     chapters: [
       ['Industrial automation', 'Every machine.', 'One rhythm.'],
       ['Switchgear', 'Power for', 'every line.'],
@@ -13,7 +21,15 @@ const copy = {
     end: 'German standards. Syrian expertise.'
   },
   de: {
+    narration: [
+      'Bei DamaBlitz bringen wir Ihre Maschinen in Einklang.',
+      'Wir bauen Schaltanlagen für jede Produktionslinie.',
+      'Wir steuern Licht und Lüftung in jedem Raum.',
+      'Unsere Speicher liefern Solarstrom für die Nachtschicht.',
+      'DamaBlitz. Technik aus Damaskus.'
+    ],
     controls: ['Damablitz in 22 Sekunden', 'Schließen', 'Abspielen', 'Pause', 'Neu starten', 'Wiedergabeposition'],
+    audio: ['Stummschalten', 'Ton einschalten', 'Untertitel', 'Ton wird geladen…', 'Ton nicht verfügbar'],
     chapters: [
       ['Industrieautomation', 'Eine Linie.', 'Ein Takt.'],
       ['Schaltanlagenbau', 'Strom für', 'jede Linie.'],
@@ -23,7 +39,15 @@ const copy = {
     end: 'Deutsche Normen. Lokales Know-how.'
   },
   ar: {
+    narration: [
+      'بدامابليتز، منخلّي آلات مصنعك تشتغل بإيقاع واحد.',
+      'ومنصنّع لوحات توزيع تناسب كل خط إنتاج.',
+      'ومنتحكّم بالإضاءة والتهوية، غرفة بغرفة.',
+      'ومنخزّن طاقة الشمس، حتى يضلّ الشغل ماشي بالليل.',
+      'دامابليتز. هندسة من دمشق.'
+    ],
     controls: ['دامابليتز في ٢٢ ثانية', 'إغلاق', 'تشغيل', 'إيقاف مؤقت', 'إعادة التشغيل', 'موضع التشغيل'],
+    audio: ['كتم الصوت', 'تشغيل الصوت', 'الترجمة النصية', 'جارٍ تحميل الصوت…', 'الصوت غير متاح'],
     chapters: [
       ['الأتمتة الصناعية', 'آلات متعدّدة', 'بإيقاع واحد'],
       ['لوحات التوزيع', 'الطاقة لكلّ', 'خطّ إنتاج'],
@@ -212,8 +236,10 @@ function solar(svg) {
   };
 }
 
-function makeFilm(dialog, words) {
+function makeFilm(dialog, lang) {
+  const words = copy[lang];
   const [title, closeLabel, playLabel, pauseLabel, replayLabel, seekLabel] = words.controls;
+  const [muteLabel, unmuteLabel, captionsLabel, waitingLabel, silentLabel] = words.audio;
   const brand = `<span class="reel-brand" dir="ltr">
     <svg viewBox="0 0 40 48" aria-hidden="true"><path pathLength="1" d="M23 1h15L24 19h15L7 47l9-21H1Z"/></svg>
     <span>DAMABLITZ</span>
@@ -250,6 +276,8 @@ function makeFilm(dialog, words) {
       </div>
       <div class="reel-end">${brand}<p>${words.end}</p></div>
       <div class="reel-wipe"></div>
+      <div class="reel-subtitle" hidden></div>
+      <div class="reel-buffer" role="status" hidden>${waitingLabel}</div>
       <div class="reel-controls" dir="ltr">
         <button class="reel-toggle" type="button" autofocus>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -261,6 +289,19 @@ function makeFilm(dialog, words) {
         </button>
         <input type="range" min="0" max="${duration}" step=".1" aria-label="${seekLabel}">
         <span><b>0:00</b> / 0:${duration}</span>
+        <button class="reel-cc" type="button" aria-label="${captionsLabel}" aria-pressed="false" ${words.narration ? '' : 'hidden'}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="1" y="4" width="22" height="16" rx="3"/>
+            <path d="M10 10a2.5 2.5 0 0 0-4.5 1.5v1a2.5 2.5 0 0 0 4.5 1.5m8-4a2.5 2.5 0 0 0-4.5 1.5v1a2.5 2.5 0 0 0 4.5 1.5"/>
+          </svg>
+        </button>
+        <button class="reel-sound" type="button" aria-label="${muteLabel}">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 9H6L12 4V20L6 15H2Z"/>
+            <path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/>
+            <path d="M16 9L22 15M22 9L16 15"/>
+          </svg>
+        </button>
       </div>
     </div>`;
   const find = selector => dialog.querySelector(selector);
@@ -277,11 +318,18 @@ function makeFilm(dialog, words) {
   const toggle = find('.reel-toggle');
   const timeline = find('input');
   const clock = find('.reel-controls b');
+  const loading = find('.reel-buffer');
+  const sound = find('.reel-sound');
+  const captions = find('.reel-cc');
+  const subtitle = find('.reel-subtitle');
   let active;
   let animateScene;
   let seconds = 0;
   let started;
   let frame;
+  let playing = false;
+  let pending = 0;
+  let context, output, recording, source;
 
   function render(time) {
     seconds = time;
@@ -290,6 +338,7 @@ function makeFilm(dialog, words) {
     const end = index === scenes.length;
     if (active !== index) {
       active = index;
+      subtitle.textContent = words.narration?.[index] || '';
       top.hidden = chapter.hidden = end;
       finish.hidden = !end;
       if (!end) {
@@ -322,33 +371,104 @@ function makeFilm(dialog, words) {
     timeline.style.setProperty('--played', time / duration * 100 + '%');
   }
 
-  function tick(now) {
-    render(Math.max(0, Math.min(duration, (now - started) / 1000)));
+  // Decode once so playback can seek even on static hosts without byte-range support.
+  async function loadAudio() {
+    if (!context) {
+      context = new AudioContext();
+      output = context.createGain();
+      output.connect(context.destination);
+      recording = fetch(`/work/damablitz/audio/${lang}.mp3`, { signal: AbortSignal.timeout?.(7000) })
+        .then(response => {
+          if (!response.ok) throw new Error(silentLabel);
+          return response.arrayBuffer();
+        })
+        .then(data => context.decodeAudioData(data));
+    }
+    // Audio policy can leave resume() pending even after the MP3 has loaded.
+    let timer;
+    try {
+      const [buffer] = await Promise.race([
+        Promise.all([recording, context.resume()]),
+        new Promise((_, reject) => { timer = setTimeout(reject, 7500); })
+      ]);
+      return buffer;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  function now() {
+    // Audio hardware governs the timeline. Only silent fallback uses a wall clock.
+    return source ? context.currentTime : performance.now() / 1000;
+  }
+  function tick() {
+    render(Math.max(0, Math.min(duration, now() - started)));
     if (seconds >= duration) pause();
     else frame = requestAnimationFrame(tick);
   }
-  function pause() {
+  function stopTrack() {
+    pending++;
     cancelAnimationFrame(frame);
-    frame = null;
+    if (source) {
+      source.stop();
+      source.disconnect();
+      source = null;
+    }
+  }
+  function pause() {
+    stopTrack();
+    playing = false;
+    loading.hidden = true;
+    context?.suspend();
     toggle.setAttribute('aria-label', seconds >= duration ? replayLabel : playLabel);
     toggle.classList.add('is-paused');
   }
-  function play(time) {
-    cancelAnimationFrame(frame);
+  async function play(time) {
+    stopTrack();
+    playing = true;
     render(time);
-    started = performance.now() - time * 1000;
     toggle.setAttribute('aria-label', pauseLabel);
     toggle.classList.remove('is-paused');
+    if (!sound.disabled) {
+      const request = pending;
+      loading.hidden = false;
+      try {
+        const buffer = await loadAudio();
+        // Do not start a stale request after closing, pausing, or seeking.
+        if (request !== pending) return;
+        source = context.createBufferSource();
+        source.buffer = buffer;
+        source.connect(output);
+        source.start(0, time);
+      } catch {
+        if (request !== pending) return;
+        source = null;
+        context?.suspend();
+        sound.disabled = true;
+        sound.setAttribute('aria-label', silentLabel);
+        sound.title = silentLabel;
+      }
+      loading.hidden = true;
+    }
+    started = now() - time;
     frame = requestAnimationFrame(tick);
   }
   function seek(time) {
-    if (frame && time < duration) play(time);
+    if (playing && time < duration) play(time);
     else {
       render(time);
       pause();
     }
   }
-  toggle.onclick = () => frame ? pause() : play(seconds >= duration ? 0 : seconds);
+  sound.onclick = () => {
+    const muted = sound.classList.toggle('is-muted');
+    output.gain.setTargetAtTime(muted ? 0 : 1, context.currentTime, .005);
+    sound.setAttribute('aria-label', muted ? unmuteLabel : muteLabel);
+  };
+  captions.onclick = () => {
+    subtitle.hidden = !subtitle.hidden;
+    captions.setAttribute('aria-pressed', !subtitle.hidden);
+  };
+  toggle.onclick = () => playing ? pause() : play(seconds >= duration ? 0 : seconds);
   find('.reel-restart').onclick = () => play(0);
   find('.reel-close').onclick = () => dialog.close();
   timeline.oninput = () => seek(timeline.valueAsNumber);
@@ -365,12 +485,22 @@ function makeFilm(dialog, words) {
   dialog.onclick = event => {
     if (event.target === dialog) dialog.close();
   };
-  dialog.onclose = pause;
+  dialog.oncancel = dialog.onclose = pause;
+  window.addEventListener('pagehide', pause);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && dialog.open) pause();
   });
   document.body.append(dialog);
   return () => {
+    // Give a failed connection another chance when the visitor reopens the film.
+    if (sound.disabled) {
+      context?.close();
+      context = null;
+      sound.disabled = false;
+      sound.classList.remove('is-muted');
+      sound.setAttribute('aria-label', muteLabel);
+      sound.removeAttribute('title');
+    }
     dialog.showModal();
     play(0);
   };
@@ -380,7 +510,8 @@ export function initFilm() {
   let open;
   for (const button of document.querySelectorAll('[data-film]')) {
     button.addEventListener('click', () => {
-      open ??= makeFilm(document.createElement('dialog'), copy[document.documentElement.lang] || copy.en);
+      const lang = document.documentElement.lang;
+      open ??= makeFilm(document.createElement('dialog'), copy[lang] ? lang : 'en');
       open();
     });
   }
