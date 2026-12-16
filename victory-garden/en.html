@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153e31">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Explore the gardens, fountain and sports courts by day and night in an interactive concept based on real drone footage.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Victory Garden · An interactive 3D tour of Damascus’s Victory Garden">
+<meta property="og:description" content="Explore the gardens, fountain and sports courts by day and night in an interactive concept based on real drone footage.">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://amerkallajo.github.io/work/victory-garden/en.html">
+<meta property="og:image" content="https://amerkallajo.github.io/work/victory-garden/preview.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<title>Victory Garden · An interactive 3D tour of Damascus’s Victory Garden</title>
+<link rel="icon" href="leaf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="viewer">
+  <canvas id="scene" tabindex="0"></canvas>
+  <div id="fallback" hidden></div>
+  <div class="vignette"></div>
+  <div id="pins"></div>
+  <header id="head"></header>
+  <div id="foot"></div>
+  <aside id="panel" hidden></aside>
+  <div role="status" id="status"></div>
+</main>
+<dialog id="modal"></dialog>
+<div id="load"><img src="leaf.svg" alt="" width="68" height="68"><div>Victory Garden</div><small lang="ar">حديقة النصر</small><span></span></div>
+<noscript><p>Enable JavaScript to explore Victory Garden. يرجى تفعيل جافاسكربت لاستكشاف الحديقة.</p></noscript>
+<script>if (!location.search.includes("lang=")) history.replaceState(null,"",location.pathname+(location.search?location.search+"&":"?")+"lang=en"+location.hash)</script>
+<script src="garden.js"></script>
+</body></html>
