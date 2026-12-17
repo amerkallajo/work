@@ -3051,3 +3051,26 @@ html[lang='ar'] #load span {
     bottom: var(--bottom);
   }
 }
+
+/* Keep the browser's native language menu and a compact globe trigger. */
+.toplinks .lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 40px;
+  gap: 5px;
+  border-radius: 8px;
+}
+.lang select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.lang:focus-within {
+  outline: 3px solid #d6a757;
+  outline-offset: 3px;
+}
