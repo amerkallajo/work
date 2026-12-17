@@ -6,6 +6,7 @@
 
 | Project | Try it in your browser |
 | --- | --- |
+| [Rillo](https://amerkallajo.github.io/work/rillo/?lang=en) | Explore a citrus soda identity across three flavours. Export a can mockup, a poster or the vector wordmark. [Source](rillo/) |
 | [Luma Atelier](https://amerkallajo.github.io/work/luma-atelier/?lang=en) | Choose a pendant, change the finish and brightness in 3D and print a specification. [Source](luma-atelier/) |
 | [DamaBlitz](https://amerkallajo.github.io/work/damablitz/en/) | Explore an industrial automation site with an interactive opening and a narrated film. |
 | [Sabone](https://amerkallajo.github.io/work/sabone/?lang=en) | Search for a soap, save a favourite and compare the cart total. |

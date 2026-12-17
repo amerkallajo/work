@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rillo · Beverage identity by Amer Kallajo</title>
+    <meta
+      name="description"
+      content="An independent brand concept for a line of sparkling citrus drinks. Explore the can designs, launch posters and colour palettes."
+    />
+    <link rel="icon" href="icon.svg" />
+    <link rel="preload" href="fonts/body.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a id="back" href="/portfolio/en/#project-rillo"><i aria-hidden="true">←</i> <span>Portfolio</span></a>
+      <b dir="ltr">Amer Kallajo</b>
+      <nav>
+        <a lang="en" href="?lang=en">EN</a><a lang="de" href="?lang=de">DE</a
+        ><a lang="ar" href="?lang=ar">عربي</a>
+      </nav>
+    </header>
+    <main>
+      <section class="scene">
+        <canvas role="img" width="1600" height="1600"></canvas>
+        <noscript
+          >Enable JavaScript to view Rillo.
+          <a href="/portfolio/en/">Back to Amer Kallajo's portfolio</a></noscript
+        >
+      </section>
+      <article>
+        <div class="controls">
+          <p id="tag"></p>
+          <h1><svg aria-hidden="true" viewBox="0 0 310 124"></svg><span class="sr">Rillo</span></h1>
+          <p id="intro"></p>
+          <div class="tabs" role="group">
+            <button data-view="pack"></button><button data-view="poster"></button
+            ><button data-view="kit"></button>
+          </div>
+          <div class="choices" role="group">
+            <button data-fruit="orange"></button><button data-fruit="lime"></button
+            ><button data-fruit="grapefruit"></button>
+          </div>
+          <p id="note"></p>
+          <div class="actions"><button id="save"></button><button id="copy"></button></div>
+          <input id="url" readonly hidden dir="ltr" />
+          <div role="status" class="sr"></div>
+        </div>
+        <footer><span id="credit"></span><a id="email"></a></footer>
+      </article>
+    </main>
+  </body>
+</html>
