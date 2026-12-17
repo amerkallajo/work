@@ -6,6 +6,7 @@
 
 | Project | Try it in your browser |
 | --- | --- |
+| [Vantera Sola GT](https://amerkallajo.github.io/work/vantera/?lang=en) | Configure an electric grand tourer, estimate driving range and compare saved builds. [Deutsch](https://amerkallajo.github.io/work/vantera/?lang=de) · [العربية](https://amerkallajo.github.io/work/vantera/?lang=ar) · [Source](vantera/) |
 | [Kern Sports Medicine](https://amerkallajo.github.io/work/kern/?lang=en) | Study a running stride, compare visits and export a proposed time to your calendar. [Deutsch](https://amerkallajo.github.io/work/kern/?lang=de) · [العربية](https://amerkallajo.github.io/work/kern/?lang=ar) · [Source](kern/) |
 | [Ovela Dental Studio](https://amerkallajo.github.io/work/ovela/?lang=en) | Compare four dental visits, rotate a 3D molar and print a personal question list. [Deutsch](https://amerkallajo.github.io/work/ovela/?lang=de) · [العربية](https://amerkallajo.github.io/work/ovela/?lang=ar) · [Source](ovela/) |
 | [Cima Lèra](https://amerkallajo.github.io/work/cima-lera/?lang=en) | Explore a mountain hotel, compare illustrated suite layouts, follow a walking map and save a priced itinerary. [Deutsch](https://amerkallajo.github.io/work/cima-lera/?lang=de) · [العربية](https://amerkallajo.github.io/work/cima-lera/?lang=ar) · [Source](cima-lera/) |
