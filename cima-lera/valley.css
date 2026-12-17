@@ -1,0 +1,350 @@
+.valley-guide {
+  width: min(calc(100% - 2 * var(--edge)), 1780px);
+  margin-inline: auto;
+  padding-block: clamp(58px, 7.4vw, 138px);
+}
+.valley-intro,
+.valley-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(345px, 1fr);
+  gap: clamp(36px, 5.5vw, 112px);
+}
+.valley-intro {
+  align-items: center;
+  margin-bottom: clamp(32px, 4vw, 80px);
+}
+.valley-intro h2 {
+  text-wrap: balance;
+}
+.valley-intro p,
+.valley-note p {
+  font: 500 clamp(14px, 1.05vw, 18px) / 1.78 var(--sans);
+  text-wrap: pretty;
+}
+.valley-intro p {
+  max-width: 42ch;
+}
+.valley-layout {
+  align-items: start;
+}
+.valley-plate {
+  margin: 0;
+}
+.valley-map {
+  position: relative;
+  isolation: isolate;
+  background: #f0e6ce;
+}
+.valley-map img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+}
+.valley-route {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: clamp(4px, 0.45vw, 8px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.valley-route g path {
+  vector-effect: non-scaling-stroke;
+}
+.valley-route path + path {
+  stroke: #90441e;
+  stroke-width: clamp(2px, 0.25vw, 4px);
+  stroke-dasharray: 3 6;
+}
+.valley-pin {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.valley-pin span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: clamp(32px, 3vw, 46px);
+  aspect-ratio: 1;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 10px #10261354;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  font: 700 clamp(12px, 0.95vw, 16px) / 1 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.valley-pin[aria-pressed='true'] span {
+  background: #964a26;
+  transform: scale(1.12);
+}
+.valley-pin[aria-pressed='true'] span::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: inherit;
+  border: 1px solid var(--paper);
+  box-shadow: 0 0 0 1px #45220f45;
+}
+.valley-pin:focus-visible {
+  outline: 3px solid #102d41;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 5px white;
+}
+.valley-plate figcaption {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #516057;
+  font: 500 clamp(12px, 0.92vw, 15px) / 1.6 var(--sans);
+  margin-top: 16px;
+}
+.valley-plate figcaption svg {
+  flex: none;
+  margin-top: 1px;
+}
+.valley-trails {
+  align-self: center;
+}
+/* Overlapping notes reserve the tallest copy so the list never shifts on selection. */
+.valley-notes {
+  display: grid;
+}
+.valley-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.valley-note {
+  grid-area: 1/1;
+}
+.valley-note[aria-hidden='true'] {
+  visibility: hidden;
+}
+.valley-note h3 {
+  font: 500 clamp(36px, 3.3vw, 62px) / 1.08 var(--serif);
+  letter-spacing: -0.03em;
+}
+.valley-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(14px, 1.6vw, 32px);
+  font: 600 clamp(12px, 0.93vw, 16px) / 1.55 var(--sans);
+  color: var(--accent);
+  margin-block: 15px 20px;
+}
+.valley-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.valley-list {
+  padding: 0;
+  margin: clamp(22px, 2vw, 44px) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.valley-list li {
+  border-bottom: 1px solid var(--line);
+}
+.valley-choice {
+  display: grid;
+  width: 100%;
+  text-align: start;
+  gap: clamp(12px, 1vw, 22px);
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding-block: clamp(11px, 0.96vw, 21px);
+  font: 600 clamp(12px, 0.92vw, 16px) / 1.55 var(--sans);
+}
+.valley-place {
+  font: 500 clamp(24px, 1.83vw, 36px) / 1.17 var(--serif);
+  letter-spacing: -0.02em;
+}
+.valley-num {
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  width: 2.45em;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.valley-choice[aria-pressed='true'] {
+  color: var(--accent);
+}
+.valley-choice[aria-pressed='true'] .valley-num {
+  background: #964a26;
+  color: var(--paper);
+  border-color: #964a26;
+}
+.valley-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 12px;
+  text-decoration: none;
+  font: 650 clamp(13px, 0.95vw, 16px) / 1.5 var(--sans);
+  color: var(--ink);
+  margin-top: clamp(14px, 1.4vw, 28px);
+}
+.valley-home svg {
+  width: 23px;
+  height: 23px;
+}
+[dir='rtl'] .valley-home svg {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .valley-intro em {
+  font-style: normal;
+}
+[dir='rtl'] .valley-note h3,
+[dir='rtl'] .valley-place {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+[dir='rtl'] .valley-intro p,
+[dir='rtl'] .valley-note p {
+  line-height: 1.95;
+}
+
+@media (hover: hover) {
+  .valley-choice:hover,
+  .valley-home:hover {
+    color: var(--accent);
+  }
+  .valley-choice:hover .valley-num {
+    border-color: var(--accent);
+  }
+  .valley-pin:hover span {
+    transform: scale(1.15);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .valley-route mask path {
+    stroke-dasharray: 1;
+    animation: valley-draw 0.9s ease-in-out;
+  }
+  .valley-pin span,
+  .valley-choice,
+  .valley-num,
+  .valley-home {
+    transition:
+      color 0.25s ease,
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .valley-pin[aria-pressed='true'] span::after {
+    animation: valley-pulse 1.6s ease-in-out 2;
+  }
+  .valley-note[aria-hidden='false'] {
+    animation: valley-reveal 0.38s ease-out;
+  }
+}
+@keyframes valley-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes valley-pulse {
+  50% {
+    transform: scale(1.28);
+    opacity: 0.25;
+  }
+}
+@keyframes valley-reveal {
+  from {
+    transform: translateY(6px);
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1240px) {
+  .valley-layout {
+    align-items: center;
+  }
+  .valley-intro,
+  .valley-layout {
+    gap: 4vw;
+  }
+}
+@media (max-width: 960px) {
+  .valley-layout,
+  .valley-intro {
+    display: block;
+  }
+  .valley-intro p {
+    margin-top: 16px;
+    max-width: 54ch;
+  }
+  .valley-trails {
+    margin-top: 34px;
+  }
+}
+@media (min-width: 760px) and (max-width: 960px) {
+  .valley-trails {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 30px;
+    align-items: start;
+  }
+  .valley-list {
+    grid-row: 1/3;
+    grid-column: 2;
+    margin: 0;
+  }
+  .valley-home {
+    justify-self: start;
+  }
+}
+@media (max-width: 759px) {
+  .valley-guide {
+    max-width: 580px;
+  }
+  .valley-trails {
+    margin-top: 26px;
+  }
+  .valley-plate figcaption {
+    margin-top: 12px;
+  }
+  .valley-facts {
+    margin-block: 12px 14px;
+  }
+}
+@media (max-width: 420px) {
+  .valley-map {
+    margin-inline: calc(-1 * var(--edge));
+  }
+  .valley-place {
+    font-size: 22px;
+  }
+  .valley-facts {
+    gap: 8px 12px;
+  }
+  .valley-facts svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .valley-choice {
+    gap: 8px;
+  }
+  .valley-place {
+    font-size: 20px;
+  }
+}

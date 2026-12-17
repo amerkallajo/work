@@ -31,15 +31,17 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF;
 }
 :root {
-  --ink: #21392e;
+  --ink: #1c3029;
+  --paper: #f7f5ee;
+  --accent: #825332;
   --forest: #224337;
   --cream: #f9f6ef;
-  --line: #d6d5c7;
+  --line: #1c302936;
   --muted: #55645b;
   --clay: #925232;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Manrope', Arial, sans-serif;
-  --edge: clamp(24px, 5.75vw, 126px);
+  --edge: clamp(20px, 5vw, 112px);
 }
 :root[dir='rtl'] {
   --serif: Amiri, 'Cormorant Garamond', serif;

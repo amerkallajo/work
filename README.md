@@ -6,7 +6,7 @@
 
 | Project | Try it in your browser |
 | --- | --- |
-| [Cima Lèra](https://amerkallajo.github.io/work/cima-lera/?lang=en) | Compare three Alpine suites, change travel dates, add a transfer and print a simulated stay. [Deutsch](https://amerkallajo.github.io/work/cima-lera/?lang=de) · [العربية](https://amerkallajo.github.io/work/cima-lera/?lang=ar) · [Source](cima-lera/) |
+| [Cima Lèra](https://amerkallajo.github.io/work/cima-lera/?lang=en) | Explore a mountain hotel, compare illustrated suite layouts, follow a walking map and save a priced itinerary. [Deutsch](https://amerkallajo.github.io/work/cima-lera/?lang=de) · [العربية](https://amerkallajo.github.io/work/cima-lera/?lang=ar) · [Source](cima-lera/) |
 | [Rillo](https://amerkallajo.github.io/work/rillo/?lang=en) | Explore a citrus soda identity across three flavours. Export a can mockup, a poster or the vector wordmark. [Source](rillo/) |
 | [Luma Atelier](https://amerkallajo.github.io/work/luma-atelier/?lang=en) | Choose a pendant, change the finish and brightness in 3D and print a specification. [Source](luma-atelier/) |
 | [DamaBlitz](https://amerkallajo.github.io/work/damablitz/en/) | Explore an industrial automation site with an interactive opening and a narrated film. |

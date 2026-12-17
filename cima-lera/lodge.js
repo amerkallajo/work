@@ -1,427 +1,501 @@
-import { icon } from './icons.js';
-import {
-  dateAt,
-  iso,
-  today,
-  availability,
-  defaultStay,
-  maxNights,
-  horizon,
-  rooms,
-  supplements,
-  quote,
-} from './stay.mjs';
+import { setupPlanner } from './planner.js';
+import { valley, initValley } from './valley.js';
+import { rooms } from './stay.mjs';
 import { en } from './copy.js';
-import { de } from './de.js';
-import { ar } from './ar.js';
-const languages = { en, de, ar };
-const url = new URL(location.href);
-let t, lang, locale;
-const $ = (selector) => document.querySelector(selector);
-const actions = (id, content, cls = '', attrs = '') =>
-  `<button type="button" class="${cls}" data-act="${id}" ${attrs}>${content}</button>`;
-const brand = `<a class="brand" href="#lodge" dir="ltr"><img src="media/crest.svg" width="52" height="39" alt="">Cima Lèra</a>`;
-const language = () =>
-  `<label class="language">${icon('globe')}<bdi>${lang.toUpperCase()}</bdi>${icon('down')}<select aria-label="${t.lang}"><option value="en">English</option><option value="de">Deutsch</option><option value="ar">العربية</option></select></label>`;
-const nav = () =>
-  t.nav.map((label, i) => `<a href="#${['lodge', 'suites', 'experiences'][i]}">${label}</a>`).join('');
-const field = (id, label, value, shape) =>
-  actions(
-    id,
-    `${icon(shape)}<span><small>${label}</small><strong>${value}</strong></span>${icon('down')}`,
-    'field',
-  );
-const photo = ['lodge', 'pine', 'ridge', 'loft'];
-const now = today();
-let stay = defaultStay(now);
-let slide = 0;
+import { icon } from './icons.js';
+import { setupSound } from './air.js';
 
-const format = (d, options) => dateAt(d).toLocaleDateString(locale, { timeZone: 'UTC', ...options });
-const dateText = (d) => format(d, { day: 'numeric', month: 'short', year: 'numeric' });
-const compact = (d) => format(d, { day: 'numeric', month: 'short' });
-const amount = (value) =>
-  new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(
-    value,
-  );
-const price = (value) => '<bdi>' + amount(value) + '</bdi>';
-const panel = $('dialog');
-let screen = '',
-  month,
-  draft,
-  editing = 'arrival',
-  back = '';
-let opener;
-panel.addEventListener('close', () => {
-  // Language changes replace the original controls while the sheet is open.
-  if (opener && !opener.node.isConnected) $(opener.selector)?.focus({ preventScroll: true });
-  opener = null;
+const param = new URL(location.href).searchParams.get('lang');
+const lang = ['en', 'de', 'ar'].includes(param) ? param : 'en';
+const t = lang === 'en' ? en : (await import(`./${lang}.js`))[lang];
+const rtl = lang === 'ar';
+document.documentElement.lang = lang;
+document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+const $ = (s, p = document) => p.querySelector(s);
+const all = (s, p = document) => [...p.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const frame = $('#content'),
+  mast = $('#mast'),
+  foot = $('#foot'),
+  menu = $('#directory'),
+  album = $('#album');
+const routeKeys = Object.keys(t.nav);
+const roomsKeys = ['pine', 'ridge', 'loft'];
+const paths = {
+  home: 'dawn',
+  suites: 'loft',
+  spa: 'pool',
+  dining: 'table',
+  valley: 'forest',
+  arrival: 'lodge',
+  pine: 'pine',
+  ridge: 'ridge',
+  loft: 'loft',
+};
+const photos = Object.keys(t.captions);
+const link = (route, label = t.nav[route], cls = '') =>
+  `<a href="#${route}" class="${cls}">${label}</a>`;
+const src = (name) => `media/${[...roomsKeys, 'lodge'].includes(name) ? '' : 'journal/'}${name}.webp`;
+const pictureContent = (name, high = false, alt = t.captions[name]) =>
+  `${name === 'dawn' || name === 'lodge' ? `<source media="(max-aspect-ratio:4/5)" srcset="${name === 'dawn' ? 'media/journal/dawn-phone.webp' : 'media/lodge-small.webp'}">` : ''}<img src="${src(name)}" ${high ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${alt}">`;
+const photo = (name, high, alt) =>
+  `<picture data-photo="${name}">${pictureContent(name, high, alt)}</picture>`;
+const num = (i) => String(i + 1).padStart(2, '0');
+const crest = `<img class="crest" alt="" src="media/crest.svg" width="68" height="52">`;
+const word = `<bdi class="word" dir="ltr">Cima <em>Lèra</em></bdi>`;
+const xButton = `<button class="disc" data-dismiss aria-label="${t.close}">${icon('close')}</button>`;
+const controls = (i, size) => `<div class="controls">
+  <div class="count" dir="ltr"><span>${num(i)}</span><i style="--amount:${(100 * (i + 1)) / size}%"></i>${num(size - 1)}</div>
+  ${t.arrows.map((a, j) => `<button class="disc" data-step="${j ? 1 : -1}" aria-label="${a}">${icon('arrow')}</button>`).join('')}</div>`;
+const mosaic = `<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>`;
+const dial = `<svg class="sun" width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M1 21h30M5 24h22M11 27h10M8 21a8 8 0 1 1 16 0M16 2v7M9 6l2 4m-9 0 5 4m-5 2 3 1M23 6l-2 4m9 0-5 4m5 2-3 1"/></svg>`;
+const langs = { en: 'English', de: 'Deutsch', ar: 'العربية' };
+const explore = `<button class="dive eyebrow" data-scroll>${t.scroll}<svg width="20" height="39" viewBox="0 0 20 39" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 1v36m-7-8 7 8 7-8"/></svg></button>`;
+const caseURL = `https://amerkallajo.github.io/portfolio/${rtl ? '' : lang + '/'}case-studies/cima-lera/`;
+const plan = (label = t.plan, attrs = '') =>
+  `<button class="action" data-plan ${attrs}>${label} ${icon('arrow')}</button>`;
+const go = (route, label, cls = 'line-link') => link(route, `${label} ${icon('arrow')}`, cls);
+let route, openPlan;
+const now = new Intl.DateTimeFormat('it-IT', {
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'Europe/Rome',
 });
-const lastDay = now + horizon;
-const monthStart = (d, offset = 0) =>
-  Date.UTC(dateAt(d).getUTCFullYear(), dateAt(d).getUTCMonth() + offset, 1) / 86400000;
-
-function renderHome() {
-  $('#home').innerHTML = `
-   <header>${brand}<nav>${nav()}</nav>
-   <div class="tools">${language()}${actions('book', t.book, 'outline')}${actions('menu', icon('menu'), 'menu', `aria-label="${t.menu}"`)}</div></header>
-   <div class="center">
-     <div class="intro">
-       <p class="eyebrow">${t.place}</p>
-       <h1>${t.headline[0]}<br><i>${t.headline[1]}</i></h1>
-       <p class="subline">${t.intro}</p>
-       <a class="discover" href="#suites">${t.explore}${icon('arrow', 'forward')}</a>
-     </div>
-     <div class="pager" dir="ltr">
-       <span class="counter" aria-live="polite">01</span><span class="rule"></span>04
-       ${actions('prev', icon('arrow', 'reverse'), 'round', `aria-label="${t.prev}"`)}
-       ${actions('next', icon('arrow'), 'round', `aria-label="${t.next}"`)}
-     </div>
-   </div>
-   <div id="availability" class="bar">
-     ${field('arrival', t.checkIn, compact(stay.arrival), 'calendar')}${field('departure', t.checkOut, compact(stay.departure), 'calendar')}
-     ${field('guests', t.guests, stay.guests, 'guest')}
-     ${actions('search', t.check + icon('arrow', 'forward'), 'primary')}
-   </div>
-   <div class="disclaimer">${t.notice}</div>`;
+function tick() {
+  for (const el of all('[data-time]')) el.textContent = now.format(new Date());
 }
-
-function renderStory() {
-  $('#story').innerHTML = `
-  <section id="suites" aria-labelledby="suites-title">
-    <div class="section-head"><div><p class="eyebrow">${t.section}</p><h2 id="suites-title">${t.rooms}</h2></div><p>${t.stay}</p></div>
-    <div class="collection">${t.names
-      .map(
-        (name, i) => `<article>
-      <div class="frame"><img loading="lazy" src="media/${photo[i + 1]}.webp" alt="${t.photos[i + 1]}" width="1536" height="1024"></div>
-      <div class="spec">${rooms[i].size} <span class="unit">${t.size}</span> · ${t.capacity} ${t.party(rooms[i].capacity)}</div>
-      <h3>${name}</h3><p>${t.descriptions[i]}</p>
-      <p class="price">${t.rate} ${price(rooms[i].rate)} ${t.per}</p>
-      ${actions('suite-' + i, t.select + icon('arrow', 'forward'), 'discover')}
-    </article>`,
-      )
-      .join('')}</div>
-  </section>
-  <section id="experiences" aria-labelledby="experiences-title">
-    <div><p class="eyebrow">${t.details}</p><h2 id="experiences-title">${t.extraTitle}</h2>${actions('book', t.plan + icon('arrow', 'forward'), 'primary')}</div>
-    <div>${t.extras.map((name, i) => `<article>${icon(i ? 'car' : 'spa')}<div><h3>${name}</h3><p>${t.about[i]}</p></div><strong>${price(supplements[i])}<small>${t.label}</small></strong></article>`).join('')}</div>
-  </section>
-  <footer>${brand}<span>${t.notice}</span><a href="${lang === 'ar' ? '/' : '/portfolio/' + lang + '/'}#project-cima-lera">${t.portfolio}</a><a href="#lodge">${t.top} ↑</a></footer>`;
-}
-function localize(code) {
-  lang = Object.hasOwn(languages, code) ? code : 'en';
-  t = languages[lang];
-  locale = { en: 'en-GB', de: 'de-DE', ar: 'ar-EG-u-nu-latn' }[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = 'Cima Lèra | ' + t.title;
-  $('meta[name=description]').content = t.intro + ' ' + t.notice;
-  renderHome();
-  renderStory();
-  $('.view img').alt = t.photos[slide];
-  $('.counter').textContent = '0' + (slide + 1);
-  if (panel.open) show(screen, 'language');
-  document.querySelectorAll('select').forEach((select) => (select.value = lang));
-}
-localize(url.searchParams.get('lang'));
-document.addEventListener('change', (e) => {
-  if (e.target.matches('.language select')) {
-    const updated = new URL(location.href);
-    updated.searchParams.set('lang', e.target.value);
-    history.replaceState(null, '', updated);
-    localize(e.target.value);
-    $(panel.open ? 'dialog select' : 'header select').focus({ preventScroll: true });
-  }
-});
-
-const arrow = icon('arrow', 'forward');
-const actionButton = (id, label) => actions(id, label + arrow, 'primary full');
-const iconButton = (id, glyph, text, extra = '') =>
-  actions(id, glyph, 'round', `aria-label="${text}" ${extra}`);
-const linkButton = (id, label) => actions(id, label, 'text-link');
-const active = (value) => `aria-pressed="${value}"`;
-const block = (condition) => (condition ? 'disabled' : '');
-
-function dateSelector() {
-  const first = editing === 'arrival' ? now : draft.arrival + 1;
-  const last = editing === 'arrival' ? lastDay - 1 : Math.min(lastDay, draft.arrival + maxNights);
-  const offset = (dateAt(month).getUTCDay() + 6) % 7;
-  const following = monthStart(month, 1);
-  const focusedDay =
-    draft[editing] >= month && draft[editing] < following ? draft[editing] : Math.max(month, first);
-  let grid = '<div class="days">';
-  for (let i = 0; i < 7; i++) grid += `<small>${format(month - offset + i, { weekday: 'short' })}</small>`;
-  for (let i = 0; i < offset; i++) grid += '<span></span>';
-  for (let d = month; d < following; d++) {
-    const limit = d < first || d > last;
-    const end = d === draft.arrival || d === draft.departure;
-    const between = d > draft.arrival && d < draft.departure;
-    grid += actions(
-      'date-' + d,
-      dateAt(d).getUTCDate(),
-      end ? 'bound' : between ? 'between' : '',
-      `aria-label="${dateText(d)}" ${active(end)} ${block(limit)} tabindex="${d === focusedDay ? 0 : -1}" data-date="${iso(d)}"`,
-    );
-  }
-  grid += '</div>';
-  return `<p class="hint">${t.datesHint}</p>
-    <div class="pick">
-      ${['arrival', 'departure'].map((id, i) => actions('set-' + id, `<small>${i ? t.checkOut : t.checkIn}</small>${dateText(draft[id])}`, '', active(editing === id))).join('')}
-    </div>
-    <div class="switch-month">
-      ${iconButton('previous', icon('arrow', 'reverse'), t.previous, block(month <= monthStart(first)))}
-      <strong aria-live="polite">${format(month, { month: 'long', year: 'numeric' })}</strong>
-      ${iconButton('following', icon('arrow'), t.following, block(following > last))}
-    </div>
-    ${grid}
-    <div class="stepper">
-      <div><strong>${t.guests}</strong><small>${t.nightCount(draft.departure - draft.arrival)}</small></div>
-      ${iconButton('minus', icon('minus'), t.guests + ' −', block(draft.guests === 1))}
-      <b aria-live="polite">${draft.guests}</b>
-      ${iconButton('plus', icon('plus'), t.guests + ' +', block(draft.guests === 4))}
-    </div>
-    ${actionButton('apply', back === 'home' ? t.done : t.check)}`;
-}
-
-function roomList() {
-  const results = rooms.map((room, i) => {
-    const reason = availability(i, stay, now);
-    const description = reason === 'capacity' ? t.capacityError : t.sold;
-    const total = price((stay.departure - stay.arrival) * room.rate);
-    return actions(
-      'room-' + i,
-      `<img src="media/${room.key}.webp" alt=""><span><strong>${t.names[i]}</strong>
-      <small>${room.size} <span class="unit">${t.size}</span> · ${t.capacity} ${t.party(room.capacity)}</small>
-      ${reason === 'open' ? total : description}</span>${reason === 'open' ? arrow : ''}`,
-      'result',
-      block(reason !== 'open'),
-    );
-  });
-  return `${staySummary()}${results.join('')}
-    ${rooms.every((_, i) => availability(i, stay, now) !== 'open') ? '<p role="status">' + t.unavailable + '</p>' : ''}
-    <p class="hint">${t.demo}</p>`;
-}
-
-function staySummary(finished = false) {
-  return `<div class="summary">
-    <strong><bdi>${dateText(stay.arrival)}</bdi> – <bdi>${dateText(stay.departure)}</bdi></strong>
-    <p>${t.nightCount(stay.departure - stay.arrival)} · ${t.party(stay.guests)}</p>
-    ${finished ? '' : linkButton('edit', t.edit)}
-  </div>`;
-}
-
-function totalLines() {
-  const q = quote(stay, now);
-  const lines = [[`${t.nightCount(q.nights)} × ${price(rooms[stay.room].rate)}`, q.lodging]];
-  q.added.forEach((value, i) => {
-    if (value) lines.push([t.extras[i], value]);
-  });
-  return `<dl>${lines.map(([name, value]) => `<div><dt>${name}</dt><dd>${price(value)}</dd></div>`).join('')}
-    <div class="total"><dt>${t.total}</dt><dd>${price(q.total)}</dd></div></dl>`;
-}
-
-function review(finished) {
-  return `${finished ? `<p class="hint">${t.message}</p>` : ''}
-    <div class="result booked"><img alt="" src="media/${rooms[stay.room].key}.webp"><strong>${t.names[stay.room]}</strong></div>
-    ${staySummary(finished)}
-    ${
-      finished
-        ? ''
-        : `<fieldset><legend>${t.extraPrompt}</legend>
-    ${t.extras
-      .map(
-        (
-          name,
-          i,
-        ) => `<label class="extra"><input type="checkbox" data-extra="${i}" ${stay.extras[i] ? 'checked' : ''}>
-    <span>${name}<small>${t.about[i]}</small></span>${price(supplements[i])}</label>`,
-      )
-      .join('')}</fieldset>`
+function nav() {
+  $('#skip').textContent = t.skip;
+  mast.innerHTML = `<nav>
+  <button class="opener" aria-label="${t.menu}" aria-haspopup="dialog"><i></i><span>${t.menu}</span></button>
+  <div class="shortcuts">${['suites', 'dining', 'spa'].map((k) => link(k)).join('')}</div>
+ </nav>
+ <a href="#home" class="logo" aria-label="Cima Lèra">${crest}${word}</a>
+ <div class="options">
+  <button class="sound">${[8, 14, 21, 11, 17, 7].map((v, i) => `<i style="--h:${v}px;--d:-${i * 0.26}s"></i>`).join('')}</button>
+  <details class="lang"><summary aria-label="${t.lang} · ${langs[lang]}">${lang.toUpperCase()} ${icon('down')}</summary>
+   <div>${Object.entries(langs)
+     .map(
+       ([k, v]) =>
+         `<a lang="${k}" href="?lang=${k}" data-lang="${k}" ${k === lang ? 'aria-current="true"' : ''}>${v} ${k === lang ? icon('check') : ''}</a>`,
+     )
+     .join('')}</div>
+  </details>
+  <button class="reserve" data-plan>${icon('calendar')}${t.plan}</button>
+ </div>`;
+  menu.setAttribute('aria-label', t.menu);
+  album.setAttribute('aria-label', t.gallery);
+  menu.innerHTML = `<div class="door"><div class="door-view"></div>
+ <div class="door-list"><div class="spread">${word}${xButton}</div><nav>${routeKeys.map((k, i) => link(k, `<small>${num(i)}</small>${t.nav[k]}`)).join('')}</nav>
+ <div class="spread"><button class="gallery-btn" data-gallery>${mosaic} ${t.gallery}</button>${plan()}</div></div></div>`;
+  const door = $('.door-view');
+  const swap = (k) => {
+    if (door.dataset.view !== k) {
+      door.dataset.view = k;
+      door.innerHTML = photo(k, true);
     }
-    <div id="total" aria-live="polite">${totalLines()}</div>
-    ${
-      finished
-        ? actionButton('print', t.print) + linkButton('restart', t.restart)
-        : `<p class="hint">${t.demo}</p>${actionButton('confirm', t.confirm)}`
-    }`;
-}
-
-function show(view, refocus = '') {
-  const screens = {
-    dates: [t.chooseDates, dateSelector],
-    guests: [
-      t.chooseGuests,
-      () => `
-      <p class="hint">${t.guestsHint}</p><div class="count">${[1, 2, 3, 4].map((n) => actions('count-' + n, n, '', active(stay.guests === n))).join('')}</div>`,
-    ],
-    menu: [t.menu, () => `<nav>${nav()}</nav>${actionButton('book', t.book)}`],
-    results: [t.choose, roomList],
-    review: [t.review, () => review(false)],
-    finished: [t.success, () => review(true)],
   };
-  const [title, content] = screens[view];
-  const position = panel.scrollTop;
-  screen = view;
-  panel.innerHTML = `<div class="panel-head"><span dir="ltr">Cima Lèra</span>
-     ${view === 'review' ? linkButton('results', t.back) : ''}${language()}
-     ${iconButton('close', icon('close'), t.close)}</div>
-    <div class="panel-body"><h2 id="panel-title" tabindex="-1">${title}</h2>${content()}</div>`;
-  panel.querySelector('select').value = lang;
-  if (!panel.open) panel.showModal();
-  const target = refocus && panel.querySelector(`[data-act="${refocus}"]:not(:disabled)`);
-  panel.scrollTop = refocus ? position : 0;
-  (target || $('#panel-title')).focus({ preventScroll: true });
-  if (target) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  for (const a of all('a', menu))
+    for (const e of ['mouseenter', 'focus']) a.addEventListener(e, () => swap(paths[a.hash.slice(1)]));
+  $('.opener').onclick = () => {
+    swap(paths[route]);
+    menu.showModal();
+  };
+  const audio = $('.sound'),
+    selector = $('.lang'),
+    compact = matchMedia('(max-width:540px)'),
+    tablet = matchMedia('(max-width:840px)');
+  setupSound(audio, ...t.sound);
+  const placeTools = () => {
+    const left = $('nav', mast),
+      right = $('.options');
+    if (compact.matches) {
+      $('.door-list .spread').insertBefore(audio, $('[data-dismiss]', menu));
+      left.append(selector);
+    } else {
+      right.prepend(selector);
+      if (tablet.matches) left.append(audio);
+      else right.prepend(audio);
+    }
+  };
+  for (const test of [compact, tablet]) test.addEventListener('change', placeTools);
+  placeTools();
+  foot.innerHTML = `<div class="closing"><a class="sign" href="#home">${crest}${word}</a>
+ <nav>${routeKeys.map((k) => link(k)).join('')}</nav>
+ <div>${plan()}<button class="gallery-btn" data-gallery>${mosaic} ${t.gallery}</button></div></div>
+ <div class="byline"><span>${t.credit} <a href="${caseURL}">${t.author}</a></span><button data-top>${t.top} ${icon('arrow')}</button></div>`;
+  tick();
+  setInterval(tick, 20000);
 }
-function updateFields() {
-  for (const key of ['arrival', 'departure', 'guests']) {
-    $(`.bar [data-act="${key}"] strong`).textContent = key === 'guests' ? stay[key] : compact(stay[key]);
-  }
+function hero() {
+  return `<section class="hero" data-gallery-view aria-label="Cima Lèra">
+ <div class="scenes">${photo('dawn', true, '')}</div>
+ <div class="seal"><span class="eyebrow">${t.tagline}</span>
+ <h1>${word}</h1><span class="eyebrow">${t.region}</span></div>
+ <div class="base"><div class="local">${dial}<span>${t.location}</span><time dir="ltr" data-time></time></div>${explore}${controls(0, 4)}</div>
+ <span class="sr caption" aria-live="polite"></span></section>`;
 }
-function changePhoto(step) {
-  const old = $('.view img');
-  const fade = !matchMedia('(prefers-reduced-motion: reduce)').matches && old.complete && old.naturalWidth;
-  // Keep the current frame while a new photograph downloads and decodes.
-  let cover;
-  if (fade) {
-    cover = old.cloneNode(false);
-    cover.src = old.currentSrc;
-    cover.alt = '';
-    cover.className = 'cover';
-    $('.view').append(cover);
+function bindSlides(el, list, i, zoom = false) {
+  const bg = $('.scenes', el);
+  let seq = 0;
+  function advance(step) {
+    const job = ++seq;
+    i = (i + step + list.length) % list.length;
+    const name = list[i],
+      count = $('.count', el);
+    $('span', count).textContent = num(i);
+    $('i', count).style.setProperty('--amount', ((i + 1) * 100) / list.length + '%');
+    $('.caption', el).textContent = t.captions[name];
+    const insert = document.createElement('picture');
+    insert.dataset.photo = name;
+    insert.innerHTML = zoom
+      ? `<img src="${src(name)}" alt="${t.captions[name]}">`
+      : pictureContent(name, true, '');
+    const finish = () => {
+      if (job !== seq || !el.isConnected) return;
+      const last = bg.lastElementChild;
+      bg.replaceChildren(...(last ? [last] : []), insert);
+      if (last) {
+        insert.classList.add(step > 0 ? 'enter' : 'return');
+        setTimeout(() => last.remove(), 1200);
+      }
+    };
+    $('img', insert).decode().then(finish, finish);
   }
-  slide = (slide + step + photo.length) % photo.length;
-  const picture = $('.view'),
-    img = picture.querySelector('img');
-  picture.querySelector('source').srcset = slide
-    ? 'media/' + photo[slide] + '.webp'
-    : 'media/lodge-small.webp';
-  img.src = 'media/' + photo[slide] + '.webp';
-  img.alt = t.photos[slide];
-  $('.counter').textContent = '0' + (slide + 1);
-  if (cover)
-    img
-      .decode()
-      .then(() => {
-        const reveal = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 560, easing: 'ease-out' });
-        return reveal.finished;
-      })
-      .catch(() => {})
-      .finally(() => cover.remove());
+  for (const b of all('[data-step]', el)) b.onclick = () => advance(+b.dataset.step);
+  let x, y;
+  el.ontouchstart = (e) => {
+    x = e.touches[0].clientX;
+    y = e.touches[0].clientY;
+  };
+  el.ontouchend = (e) => {
+    const dx = x - e.changedTouches[0].clientX,
+      dy = y - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) advance(Math.sign(dx) * (rtl ? -1 : 1));
+  };
+  el.onkeydown = (e) => {
+    if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
+      e.preventDefault();
+      advance((e.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1));
+    }
+  };
 }
-
-panel.addEventListener('keydown', (event) => {
-  if (!event.target.dataset.date) return;
-  const direction = lang === 'ar' ? -1 : 1;
-  const steps = { ArrowLeft: -direction, ArrowRight: direction, ArrowDown: 7, ArrowUp: -7 };
-  if (!(event.key in steps)) return;
-  event.preventDefault();
-  const next = Number(event.target.dataset.act.slice(5)) + steps[event.key];
-  const first = editing === 'arrival' ? now : draft.arrival + 1;
-  const last = editing === 'arrival' ? lastDay - 1 : Math.min(lastDay, draft.arrival + maxNights);
-  if (next < first || next > last) return;
-  if (monthStart(next) !== month) {
-    month = monthStart(next);
-    show('dates', 'date-' + next);
+function gallery(name) {
+  const i = Math.max(0, photos.indexOf(name));
+  album.innerHTML = `<div class="spread">${word}${xButton}</div><div class="scenes"><picture><img src="${src(photos[i])}" alt="${t.captions[photos[i]]}"></picture></div>
+ <div class="spread"><span class="caption" aria-live="polite">${t.captions[photos[i]]}</span>${controls(i, photos.length)}</div>`;
+  album.showModal();
+  bindSlides(album, photos, i, true);
+}
+album.onclose = () => album.replaceChildren();
+// Keep selections scoped to the history entry. This lets a guest compare rooms
+// and go back without persisting browsing history to disk.
+const trail = new Map();
+const historyKey = () => crypto.randomUUID?.() ?? String(Math.random());
+let entry = history.state?.chapter ?? historyKey();
+history.replaceState({ chapter: entry }, '');
+function remember() {
+  const active = (k) => $('[data-' + k + '][aria-pressed="true"]', frame)?.dataset[k];
+  trail.set(entry, {
+    y: scrollY,
+    suite: active('suite'),
+    meal: active('meal'),
+    walk: active('walk'),
+    question: all('.questions details').findIndex((q) => q.open),
+  });
+}
+function page() {
+  const key = location.hash.slice(1);
+  route = Object.hasOwn(paths, key) ? key : 'home';
+  const title = t.nav[route] ?? t.names[roomsKeys.indexOf(route)];
+  document.title = `${route === 'home' ? t.title : title} · Cima Lèra`;
+  for (const a of all('[data-lang]'))
+    a.href = '?lang=' + a.dataset.lang + (key === route ? '#' + route : '');
+  for (const a of all('header nav a,#directory nav a,footer nav a')) {
+    if (a.hash === '#' + route) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
   }
-  panel.querySelectorAll('[data-date]').forEach((btn) => (btn.tabIndex = -1));
-  const button = panel.querySelector('[data-date="' + iso(next) + '"]');
-  button.tabIndex = 0;
-  button.focus();
+  frame.innerHTML = render(route, title);
+  if (route === 'home') bindSlides($('.hero'), photos.slice(0, 4), 0);
+  tick();
+  initSections();
+  const restore = trail.get(entry);
+  if (restore) {
+    for (const key of ['suite', 'meal', 'walk']) {
+      if (restore[key] != null) $('[data-' + key + '="' + restore[key] + '"]', frame)?.click();
+    }
+    const question = all('.questions details')[restore.question];
+    if (question) question.open = true;
+  }
+  window.scrollTo({ top: restore?.y ?? 0, behavior: 'instant' });
+  scrollEffects();
+}
+function change() {
+  for (const modal of all('dialog[open]')) modal.close();
+  const visit = () => {
+    page();
+    frame.focus({ preventScroll: true });
+  };
+  if (document.startViewTransition && !reduced.matches) document.startViewTransition(visit);
+  else visit();
+}
+history.scrollRestoration = 'manual';
+window.addEventListener('popstate', (e) => {
+  remember();
+  entry = e.state?.chapter ?? historyKey();
+  if (!e.state?.chapter) history.replaceState({ chapter: entry }, '');
+  change();
 });
-
-document.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-act]');
-  if (!button) {
-    if (
-      event.target.closest('dialog nav a') ||
-      (event.target === panel &&
-        (event.clientX < panel.getBoundingClientRect().left ||
-          event.clientX > panel.getBoundingClientRect().right))
-    )
-      panel.close();
+const smooth = () => (reduced.matches ? 'instant' : 'smooth');
+document.addEventListener('click', (e) => {
+  const target = e.target.closest('a, button');
+  if (!e.target.closest('.lang')) $('.lang').open = false;
+  if (!target || target.closest('#stay-planner')) return;
+  if (target.hasAttribute('data-dismiss')) target.closest('dialog').close();
+  if (menu.open && target.closest('dialog') === menu) menu.close();
+  if (target.matches('[data-gallery]')) gallery(target.dataset.gallery || paths[route]);
+  if (target.hasAttribute('data-plan'))
+    openPlan({
+      fallbackRoom: roomsKeys.indexOf(route),
+      room: target.dataset.room == null ? undefined : +target.dataset.room,
+      extra: target.dataset.extra == null ? undefined : +target.dataset.extra,
+    });
+  if (target.matches('[data-top]')) window.scrollTo({ top: 0, behavior: smooth() });
+  if (target.matches('[data-scroll]')) frame.children[1]?.scrollIntoView({ behavior: smooth() });
+  if (target.matches('#skip')) {
+    e.preventDefault();
+    frame.focus();
     return;
   }
-  const id = button.dataset.act;
-  if (!panel.open) {
-    const region = button.closest('#story') ? '#story' : '#home';
-    opener = { node: button, selector: region + ' [data-act="' + id + '"]' };
-  }
-  const [name, param] = id.split('-');
-  switch (name) {
-    case 'next':
-    case 'prev':
-      return changePhoto(name === 'next' ? 1 : -1);
-    case 'menu':
-    case 'guests':
-    case 'results':
-      return show(name);
-    case 'close':
-      return panel.close();
-    case 'arrival':
-    case 'departure':
-    case 'book':
-    case 'edit':
-      back = ['book', 'edit'].includes(name) ? 'results' : 'home';
-      draft = { ...stay };
-      editing = name === 'departure' ? 'departure' : 'arrival';
-      month = monthStart(draft[editing]);
-      return show('dates');
-    case 'set':
-      editing = param;
-      month = monthStart(draft[editing]);
-      return show('dates', id);
-    case 'previous':
-    case 'following':
-      month = monthStart(month, name === 'previous' ? -1 : 1);
-      return show('dates', id);
-    case 'date': {
-      const d = Number(param);
-      if (editing === 'arrival') {
-        const nights = draft.departure - draft.arrival;
-        draft.arrival = d;
-        draft.departure = Math.min(lastDay, d + nights);
-        editing = 'departure';
-        month = monthStart(d + 1);
-        return show('dates', 'date-' + (month === monthStart(draft.departure) ? draft.departure : d + 1));
-      }
-      draft.departure = d;
-      return show('dates', id);
+  if (target.matches('a[href^="#"]') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    if (target.hash === '#' + route) {
+      window.scrollTo({ top: 0, behavior: smooth() });
+      return;
     }
-    case 'plus':
-    case 'minus':
-      draft.guests += name === 'plus' ? 1 : -1;
-      return show('dates', draft.guests === 1 ? 'plus' : draft.guests === 4 ? 'minus' : id);
-    case 'count':
-      stay.guests = Number(param);
-      updateFields();
-      return panel.close();
-    case 'apply':
-      stay = draft;
-      updateFields();
-      return back === 'home' ? panel.close() : show('results');
-    case 'search':
-      return show('results');
-    case 'room':
-    case 'suite':
-      stay.room = Number(param);
-      return show(quote(stay, now) ? 'review' : 'results');
-    case 'confirm':
-      if (quote(stay, now)) show('finished');
-      return;
-    case 'print':
-      return window.print();
-    case 'restart':
-      stay = defaultStay(now);
-      updateFields();
-      panel.close();
-      $('#lodge').scrollIntoView();
-      return;
+    remember();
+    entry = historyKey();
+    history.pushState({ chapter: entry }, '', target.hash);
+    change();
   }
 });
-panel.addEventListener('change', (e) => {
-  const index = e.target.dataset.extra;
-  if (index !== undefined) {
-    stay.extras[Number(index)] = e.target.checked;
-    $('#total').innerHTML = totalLines();
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('.lang').open) {
+    $('.lang').open = false;
+    $('.lang summary').focus();
   }
 });
+function scrollEffects() {
+  mast.classList.toggle('raised', scrollY > 60);
+  if (!reduced.matches && scrollY < innerHeight * 1.3)
+    frame.style.setProperty('--travel', Math.round(scrollY * 0.21) + 'px');
+}
+window.addEventListener('scroll', scrollEffects, { passive: true });
+
+// Chapters share one type scale and one source of prices and names with the planner.
+const flourish = (s) => s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const eyebrow = (s) => `<p class="eyebrow">${s}</p>`;
+const stack = (tag, title, body, actions = '') =>
+  `<div class="prose" data-rise>${eyebrow(tag)}<h2>${flourish(title)}</h2><p class="story">${body}</p>${actions}</div>`;
+const pane = (name, klass = '') =>
+  `<button class="pane ${klass}" data-gallery="${name}" aria-label="${t.galleryOpen} · ${t.captions[name]}">${photo(name)}<span>${icon('plus')}</span></button>`;
+const money = (v) =>
+  new Intl.NumberFormat(rtl ? 'ar-EG-u-nu-latn' : lang === 'de' ? 'de-DE' : 'en-IE', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  }).format(v);
+const facts = (i) => [
+  rooms[i].size + ' ' + t.units,
+  i === 2 ? t.four : t.two,
+  t.beds[i],
+  t.views[i],
+  money(rooms[i].rate),
+];
+const rate = (i) => `<span class="rate">${t.rate} <bdi>${money(rooms[i].rate)}</bdi> ${t.night}</span>`;
+const switcher = (items, attr) =>
+  `<div class="switch">${items.map((n, i) => `<button ${attr}="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>`;
+const textLink = (k, v) => `<button class="line-link" data-gallery="${k}">${mosaic}${v}</button>`;
+function cinema(k, tag, title, body, cta, flip = false) {
+  return `<section class="cinema ${flip ? 'reverse' : ''}">
+ <div class="duo" data-rise>${pane(k[0])}${pane(k[1])}</div>
+ ${stack(tag, title, body, cta)}</section>`;
+}
+function marquee(k, tag, title, copy, action) {
+  return `<section class="marquee">${photo(k)}${stack(tag, title, copy, action)}</section>`;
+}
+function suite(i) {
+  return `<div class="showcase" data-room-panel="${i}">
+ ${pane(roomsKeys[i])}
+ <div class="blurb">
+ <span class="micro">${facts(i).slice(0, 2).join(' &nbsp; · &nbsp; ')}</span>
+ <h3>${t.names[i]}</h3><p class="story">${t.summaries[i]}</p>${rate(i)}
+ ${go(roomsKeys[i], t.view)}</div></div>`;
+}
+function roomsViewer() {
+  return `<section class="viewer" data-rise>
+ <div class="spread"><h2>${flourish(t.roomsTitle)}</h2>${go('suites', t.compare)}</div>
+ ${switcher(t.names, 'data-suite')}
+ <div id="room-display" aria-live="polite">${suite(0)}</div></section>`;
+}
+function welcome() {
+  return (
+    hero() +
+    cinema(['lounge', 'close'], t.about, ...t.intro, textLink('lodge', t.galleryOpen)) +
+    roomsViewer() +
+    marquee('pool', t.spaTag, t.spaTitle, t.spaIntro, go('spa', t.spaLink)) +
+    cinema(['table', 'pasta'], t.foodTag, t.foodTitle, t.foodIntro, go('dining', t.foodLink), true) +
+    `<section class="guide-link">${stack(t.nav.valley, t.valleyTitle, t.valleyText, go('valley', t.valleyLink, 'action'))}
+ <a href="#valley" aria-label="${t.valleyLink}"><img loading="lazy" src="media/journal/map.webp" alt="" width="1536" height="1024"><span class="pin-dot" aria-hidden="true">${crest}</span></a></section>`
+  );
+}
+function chapter(title, tag = t.location, body = '', cta = explore) {
+  return `<section class="chapter chapter-${route}">${photo(paths[route], true, '')}
+ <div class="chapter-name">${eyebrow(tag)}<h1>${flourish(title)}</h1>${body ? `<p class="story">${body}</p>` : ''}</div>${cta}</section>`;
+}
+function compare() {
+  return `<section class="compare">
+ <div class="spread"><h2>${t.compare}</h2>${plan()}</div>
+ <div class="quick-list">
+ ${roomsKeys.map((key, i) => link(key, `<span>${t.names[i]}</span><span>${facts(i)[1]}</span><bdi>${money(rooms[i].rate)}</bdi>${icon('arrow')}`)).join('')}
+ <p>${t.parts[4]}</p></div>
+ <div class="comparisons">${roomsKeys
+   .map(
+     (key, i) => `<article data-rise>
+ <a href="#${key}">${photo(key)}<h3>${t.names[i]}</h3></a>
+ <p class="story">${t.summaries[i]}</p>${stats(i)}
+ <div>${go(key, t.view)}</div></article>`,
+   )
+   .join('')}</div></section>`;
+}
+function stats(i) {
+  const values = facts(i);
+  return `<dl class="spec">${t.parts.map((label, k) => `<div><dt>${label}</dt><dd><bdi>${values[k]}</bdi></dd></div>`).join('')}</dl>`;
+}
+function included() {
+  return `<div class="included"><h3>${t.included}</h3>
+ <ul>${t.amenities.map((a) => `<li>${icon('check')} ${a}</li>`).join('')}</ul></div>`;
+}
+function roomPage(i) {
+  const key = roomsKeys[i],
+    j = (i + 1) % 3;
+  return (
+    chapter(t.names[i], t.nav.suites, t.summaries[i]) +
+    `<section class="layout">
+ <div class="prose" data-rise>${go('suites', t.all)}<h2>${t.names[i]}</h2>
+ <p class="story">${t.details[i]}</p>${stats(i)}${plan(t.select, `data-room="${i}"`)}</div>
+ <figure data-rise><img src="media/${key}-plan.svg" width="720" height="480" loading="lazy" alt="${t.floor} · ${t.names[i]}">
+ <figcaption class="eyebrow">${t.floor} &nbsp; · &nbsp; ${rooms[i].size} ${t.units}</figcaption></figure></section>` +
+    included() +
+    nextChapter(roomsKeys[j], t.names[j], t.nextRoom)
+  );
+}
+const nextChapter = (k, title = t.nav[k], tag = t.more) =>
+  `<a class="continue" href="#${k}">${photo(paths[k], '', '')}<div>${eyebrow(tag)}<span>${title} ${icon('arrow')}</span></div></a>`;
+const timeRange = (s) => `<bdi dir="ltr">${s}</bdi>`;
+const details = (rows, meta = []) =>
+  `<dl class="items">${rows.map(([name, desc], i) => `<div><dt>${name}</dt><dd>${desc}</dd>${meta[i] ? `<dd class="item-aside">${meta[i]}</dd>` : ''}</div>`).join('')}</dl>`;
+function dishes(i) {
+  return `<div class="dish"><div class="spread">${eyebrow(t.price[i])}${timeRange(i === 0 ? '07:00 – 10:30' : '18:30 – 21:30')}</div>
+ ${details(t.foodMenus[i], i === 0 ? [] : [14, 21, 33, 12].map(money))}</div>`;
+}
+function dining() {
+  return (
+    chapter(t.foodTitle, t.foodTag, t.foodIntro) +
+    `<section class="split" data-rise>${pane('pasta')}
+ <div class="prose">${eyebrow(t.nav.dining)}<h2>${t.menuTitle}</h2>
+ ${switcher(t.meals, 'data-meal')}<div id="menu-display" aria-live="polite">${dishes(0)}</div><p class="fine">${t.diet}</p></div></section>` +
+    marquee('craft', t.foodTag, ...t.foodStory, plan()) +
+    nextChapter('spa')
+  );
+}
+function spa() {
+  return (
+    chapter(t.spaTitle, t.spaTag, t.spaIntro) +
+    `<section class="split reverse" data-rise>${pane('sauna')}
+ <div class="prose">${eyebrow(t.day)}<h2>${t.spaDetails}</h2>
+ ${details(t.spaList, ['07:00 – 21:00', '14:00 – 19:00', '10:00 – 19:00'].map(timeRange))}</div></section>` +
+    marquee('still', t.spaHour, ...t.spaStory, plan(t.spaExtra, 'data-extra="0"')) +
+    nextChapter('valley')
+  );
+}
+function questions() {
+  return `<section class="questions" data-rise>
+ <div>${eyebrow(t.info)}<h2>${t.faqTitle}</h2></div>
+ <div>${t.faq
+   .map(
+     ([q, a]) => `<details name="practical"><summary>${q}${icon('plus')}</summary>
+ <p class="story">${a}</p></details>`,
+   )
+   .join('')}</div></section>`;
+}
+function arrival() {
+  return (
+    chapter(t.arrivalTitle, t.nav.arrival) +
+    cinema(
+      ['lodge', 'forest'],
+      t.transferRate,
+      t.nav.arrival,
+      t.arrivalIntro,
+      `<div class="journey">${plan(t.transfer, 'data-extra="1"')}</div>`,
+    ) +
+    questions() +
+    nextChapter('suites')
+  );
+}
+function render(k, title) {
+  switch (k) {
+    case 'home':
+      return welcome();
+    case 'suites':
+      return chapter(title, t.sleep) + compare() + included() + nextChapter('dining');
+    case 'dining':
+      return dining();
+    case 'spa':
+      return spa();
+    case 'arrival':
+      return arrival();
+    case 'valley':
+      return (
+        chapter(t.valleyTitle, title, t.valleyText) +
+        valley(lang) +
+        questions() +
+        nextChapter('arrival')
+      );
+    default:
+      return roomPage(roomsKeys.indexOf(k));
+  }
+}
+let observer;
+function initSections() {
+  if (route === 'valley') initValley(lang);
+  for (const [name, id, renderItem] of [
+    ['suite', '#room-display', suite],
+    ['meal', '#menu-display', dishes],
+  ]) {
+    const buttons = all('[data-' + name + ']');
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          buttons.forEach((el) => el.setAttribute('aria-pressed', el === b));
+          $(id).innerHTML = renderItem(i);
+        }),
+    );
+  }
+  observer?.disconnect();
+  if (!('IntersectionObserver' in window) || reduced.matches) return;
+  observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add('revealed');
+        observer.unobserve(target);
+      }),
+    { rootMargin: '0px 0px 4% 0px' },
+  );
+  for (const el of all('[data-rise]')) observer.observe(el);
+}
+
+nav();
+page();
+openPlan = setupPlanner({ lang, roomNames: t.names });

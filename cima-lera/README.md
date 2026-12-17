@@ -1,21 +1,30 @@
 # Cima Lèra
 
-An independent concept for a fictional mountain lodge in South Tyrol. Every room, date, inventory decision and price is illustrative. There is no payment processing, reservation service or submission of personal details.
+An independent hotel website designed by Amer Kallajo. This fictional Alpine retreat has three suites, an illustrated walking guide and a working itinerary planner. The rates and room inventory illustrate how direct stay planning could work for a hotel. No hotel is represented and no reservation or payment is processed.
 
 [English](https://amerkallajo.github.io/work/cima-lera/?lang=en) · [Deutsch](https://amerkallajo.github.io/work/cima-lera/?lang=de) · [العربية](https://amerkallajo.github.io/work/cima-lera/?lang=ar)
 
-## Art direction
+## Explore the lodge
 
-The ridge and sun emblem, line icons, typography and interface form a custom identity. The exterior and all three interiors are original AI-generated illustrations of the fictional lodge. No hotel or guest endorsement is implied.
+- [Compare suites](https://amerkallajo.github.io/work/cima-lera/?lang=en#suites) by price, size, bed type, capacity and outlook. Each room has a separate page with an illustrated floor plan.
+- Switch from breakfast to dinner in [the kitchen](https://amerkallajo.github.io/work/cima-lera/?lang=en#dining). Take a look at [the spa](https://amerkallajo.github.io/work/cima-lera/?lang=en#spa) or [plan an arrival](https://amerkallajo.github.io/work/cima-lera/?lang=en#arrival) with a transfer from Bolzano.
+- Follow one of four paths on [the valley map](https://amerkallajo.github.io/work/cima-lera/?lang=en#valley). This illustration cannot be used for navigation.
+- Turn on the optional forest soundscape. The browser generates the sound locally using Web Audio. Playback pauses when the tab is hidden.
 
-Cormorant Garamond and Amiri are used for display text. Manrope and Noto Sans Arabic are used for controls and reading text. WOFF2 subsets are hosted locally from Fontsource under the SIL Open Font License 1.1. See [font credits and licences](media/FONT-LICENSES.txt).
+## Plan a stay
 
-## Local verification
+The calendar uses dates in Europe/Rome and whole calendar nights. Choose one suite for 1–4 guests and 1–14 nights over the next year. In the illustrative inventory Pine, Ridge and Summit are unavailable on the 8th, 17th and 26th of each month respectively. The departure night does not count. Breakfast is included. Each optional extra is charged once per group.
 
-From this directory, run `python3 -m http.server 4211 --bind 127.0.0.1` and visit `http://127.0.0.1:4211/?lang=de`. Use `node --test stay.test.mjs` for the booking model. No build or application dependency is required.
+The planner needs no names or contact details. Save one plan in browser storage, edit or delete it, or export a printable itinerary or tentative calendar event. Only the guest can choose to send a plan link. The link contains the dates, guest count, room and extras. Anyone with the link can read those details. The site has no third-party trackers or application server.
 
-The model uses dates in Europe/Rome and whole calendar nights. The demo offers one suite for 1–4 guests and a 1–14 night stay over the next year. In this fictional inventory Pine, Ridge and Summit are unavailable on the 8th, 17th and 26th of each month respectively. The checkout night does not count. Prices include breakfast. Spa and transfer are optional and charged once per stay.
+## Design and credits
 
-To exercise a sold-out state, try the 25th to the 27th for four guests. Then change to two guests, select Pine and check that the total is €560 before extras. Change languages while reviewing and verify that the same details are shown in the printable itinerary. No sample reservation is sent or stored.
+The custom crest, illustrated layouts, cut paths on the walking map and line icons are SVG. The lodge, food, rooms, landscapes and underlying map illustration use original AI-generated imagery. The rooms and floor plans are illustrative. Cormorant Garamond, Amiri, Manrope and Noto Sans Arabic are hosted locally from Fontsource under the SIL Open Font License 1.1. See [credits and licences](media/FONT-LICENSES.txt).
 
-For the optional browser regression test, make Playwright and Chromium available in the test environment, start the server above, then run `node --test journey.test.cjs`. Set `CHROMIUM_PATH` for a system browser or `DEMO_URL` to test a different base URL ending in a slash.
+## Verification
+
+Serve this folder with `python3 -m http.server 4211 --bind 127.0.0.1` and visit `http://127.0.0.1:4211/?lang=de`. No build is required. Run `node --test stay.test.mjs planner-data.test.mjs` for the inventory, date arithmetic, link validation and calendar tests.
+
+To exercise the alternative dates flow, try the 25th to the 27th for four guests. Then reduce to two guests and select Pine. The estimate should be €560 before extras.
+
+With Playwright and Chromium available and the server running, use `node --test journey.test.cjs`. Set `CHROMIUM_PATH` for a system browser or `DEMO_URL` for another base URL ending in a slash.

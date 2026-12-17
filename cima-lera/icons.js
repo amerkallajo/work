@@ -9,7 +9,8 @@ const shapes = {
   close: '<path d="M5 5l14 14M5 19 19 5"/>',
   menu: '<path d="M2 9h20M2 15h20"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
-  globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/>',
+  globe:
+    '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/>',
   plus: '<path d="M4 12h16M12 4v16"/>',
   minus: '<path d="M4 12h16"/>',
   spa: '<path d="M12 20C5 20 2.5 16 2 10c6 0 10 4 10 10Zm0 0c7 0 9.5-4 10-10-6 0-10 4-10 10ZM7 11q0-4 5-9 5 5 5 9"/>',

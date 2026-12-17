@@ -7,38 +7,38 @@
     <title>Cima Lèra | Alpine lodge in South Tyrol</title>
     <meta
       name="description"
-      content="A boutique hotel concept in the Dolomites. Explore three suites and plan a simulated stay in English, German or Arabic."
+      content="Discover the suites, mountain kitchen and forest spa at Cima Lèra. Plan a stay in the Italian Dolomites."
     />
-    <meta property="og:image" content="https://amerkallajo.github.io/work/cima-lera/media/lodge.webp" />
+    <meta
+      property="og:image"
+      content="https://amerkallajo.github.io/work/cima-lera/media/journal/dawn.webp"
+    />
     <link rel="alternate" hreflang="en" href="https://amerkallajo.github.io/work/cima-lera/?lang=en" />
     <link rel="alternate" hreflang="de" href="https://amerkallajo.github.io/work/cima-lera/?lang=de" />
     <link rel="alternate" hreflang="ar" href="https://amerkallajo.github.io/work/cima-lera/?lang=ar" />
     <link rel="icon" href="media/crest.svg" />
     <link rel="preload" href="media/display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="modulepreload" href="lodge.js" />
     <link rel="stylesheet" href="type.css" />
     <link rel="stylesheet" href="lodge.css" />
+    <link rel="stylesheet" href="chapters.css" />
+    <link rel="stylesheet" href="valley.css" />
+    <link rel="stylesheet" href="planner.css" />
   </head>
   <body>
-    <main>
-      <div id="lodge">
-        <div class="view">
-          <picture>
-            <source media="(max-aspect-ratio: 4/5)" srcset="media/lodge-small.webp" />
-            <img src="media/lodge.webp" width="1672" height="941" fetchpriority="high" alt="" />
-          </picture>
-        </div>
-        <div id="home"></div>
-      </div>
-      <div id="story"></div>
-    </main>
-    <dialog aria-labelledby="panel-title"></dialog>
+    <a id="skip" href="#content"></a>
+    <header id="mast"></header>
+    <main id="content" tabindex="-1"></main>
+    <footer id="foot"></footer>
+    <dialog id="directory"></dialog>
+    <dialog id="album"></dialog>
     <noscript>
-      <div class="noscript">
-        <h1>Cima Lèra</h1>
-        <p>Enable JavaScript to try a simulated booking.</p>
-        <p lang="de">Bitte aktivieren Sie JavaScript für die Buchungsdemo.</p>
-        <p lang="ar" dir="rtl">فعّل جافاسكربت لتجربة الحجز التجريبي.</p>
-      </div>
+      <h1>Cima Lèra</h1>
+      <p>Enable JavaScript to explore the lodge.</p>
+      <p lang="de">Bitte aktivieren Sie JavaScript, um die Lodge zu entdecken.</p>
+      <p lang="ar" dir="rtl">فعّل جافاسكربت لاستكشاف النُّزُل.</p>
+      <img width="100%" src="media/journal/dawn.webp" alt="" />
     </noscript>
     <script src="lodge.js" type="module"></script>
   </body>
