@@ -51,7 +51,7 @@ const mosaic = `<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stro
 const dial = `<svg class="sun" width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M1 21h30M5 24h22M11 27h10M8 21a8 8 0 1 1 16 0M16 2v7M9 6l2 4m-9 0 5 4m-5 2 3 1M23 6l-2 4m9 0-5 4m5 2-3 1"/></svg>`;
 const langs = { en: 'English', de: 'Deutsch', ar: 'العربية' };
 const explore = `<button class="dive eyebrow" data-scroll>${t.scroll}<svg width="20" height="39" viewBox="0 0 20 39" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 1v36m-7-8 7 8 7-8"/></svg></button>`;
-const caseURL = `https://amerkallajo.github.io/portfolio/${rtl ? '' : lang + '/'}case-studies/cima-lera/`;
+const caseURL = `https://amerkallajo.github.io/${rtl ? '' : 'portfolio/' + lang + '/'}case-studies/cima-lera/`;
 const plan = (label = t.plan, attrs = '') =>
   `<button class="action" data-plan ${attrs}>${label} ${icon('arrow')}</button>`;
 const go = (route, label, cls = 'line-link') => link(route, `${label} ${icon('arrow')}`, cls);

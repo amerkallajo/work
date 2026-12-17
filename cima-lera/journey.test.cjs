@@ -34,6 +34,11 @@ test('a multilingual visit from the gallery to a saved itinerary and back', asyn
       await q('.hero').waitFor();
       assert.equal(await q('html').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr');
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+      const prefix = lang === 'ar' ? '/' : '/portfolio/' + lang + '/';
+      assert.equal(
+        await q('#foot .byline a').getAttribute('href'),
+        'https://amerkallajo.github.io' + prefix + 'case-studies/cima-lera/',
+      );
       await q('.hero [data-step="1"]').click();
       await q('.hero [data-photo="pine"]').waitFor();
       await q('.hero [data-scroll]').click();
