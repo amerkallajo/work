@@ -6,6 +6,7 @@
 
 | Project | Try it in your browser |
 | --- | --- |
+| [Ovela Dental Studio](https://amerkallajo.github.io/work/ovela/?lang=en) | Compare four dental visits, rotate a 3D molar and print a personal question list. [Deutsch](https://amerkallajo.github.io/work/ovela/?lang=de) · [العربية](https://amerkallajo.github.io/work/ovela/?lang=ar) · [Source](ovela/) |
 | [Cima Lèra](https://amerkallajo.github.io/work/cima-lera/?lang=en) | Explore a mountain hotel, compare illustrated suite layouts, follow a walking map and save a priced itinerary. [Deutsch](https://amerkallajo.github.io/work/cima-lera/?lang=de) · [العربية](https://amerkallajo.github.io/work/cima-lera/?lang=ar) · [Source](cima-lera/) |
 | [Rillo](https://amerkallajo.github.io/work/rillo/?lang=en) | Explore a citrus soda identity across three flavours. Export a can mockup, a poster or the vector wordmark. [Source](rillo/) |
 | [Luma Atelier](https://amerkallajo.github.io/work/luma-atelier/?lang=en) | Choose a pendant, change the finish and brightness in 3D and print a specification. [Source](luma-atelier/) |

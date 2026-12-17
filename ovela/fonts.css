@@ -1,0 +1,43 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url(fonts/dm.woff2) format('woff2');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument';
+  src: url(fonts/instrument.woff2) format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Alexandria';
+  src: url(fonts/alexandria.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+:root {
+  --ink: #102947;
+  --blue: #1748d8;
+  --ice: #e3effd;
+  --sans: 'DM Sans', Arial, sans-serif;
+  --muted: #455f76;
+  --line: #cddae8;
+  --sky: #b5d6ef;
+  --ease: cubic-bezier(0.2, 0.72, 0.24, 1);
+  --side: max(5.5vw, (100vw - 1580px) / 2);
+  --gap: clamp(72px, 8vw, 156px);
+  --nav: clamp(82px, 6.6vw, 114px);
+}
+:root[dir='rtl'] {
+  --sans: 'Alexandria', 'DM Sans', sans-serif;
+}
+@media (max-width: 800px) {
+  :root {
+    --side: 5.5vw;
+    --nav: 72px;
+  }
+}
