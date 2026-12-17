@@ -1,10 +1,47 @@
-@font-face{font-family:Cormorant Garamond;src:url(media/display.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Cormorant Garamond;src:url(media/italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:Manrope;src:url(media/text.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Amiri;src:url(media/display-ar.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF}
-@font-face{font-family:Noto;src:url(media/text-ar.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF}
-:root{
-  --ink:#21392e;--forest:#224337;--cream:#f9f6ef;--line:#d6d5c7;--muted:#55645b;--clay:#925232;
-  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",Arial,sans-serif;--edge:clamp(24px,5.75vw,126px);
+@font-face {
+  font-family: Cormorant Garamond;
+  src: url(media/display.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
 }
-:root[dir=rtl]{--serif:Amiri,"Cormorant Garamond",serif;--sans:Noto,"Manrope",sans-serif}
+@font-face {
+  font-family: Cormorant Garamond;
+  src: url(media/italic.woff2) format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(media/text.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Amiri;
+  src: url(media/display-ar.woff2) format('woff2');
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF;
+}
+@font-face {
+  font-family: Noto;
+  src: url(media/text-ar.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF;
+}
+:root {
+  --ink: #21392e;
+  --forest: #224337;
+  --cream: #f9f6ef;
+  --line: #d6d5c7;
+  --muted: #55645b;
+  --clay: #925232;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Manrope', Arial, sans-serif;
+  --edge: clamp(24px, 5.75vw, 126px);
+}
+:root[dir='rtl'] {
+  --serif: Amiri, 'Cormorant Garamond', serif;
+  --sans: Noto, 'Manrope', sans-serif;
+}
