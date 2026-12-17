@@ -143,3 +143,77 @@ footer{justify-content:space-between;gap:22px;background:var(--ink);color:var(--
  .language{gap:3px}
  .tools{gap:3px}
 }
+
+/* The same panel holds date, inventory and review steps. */
+html:has(dialog[open]){overflow:hidden}
+dialog{background:var(--cream);color:var(--ink);border:0;margin:0;margin-inline-start:auto;max-height:none;height:100dvh;width:545px;max-width:100%;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#09171199}
+.panel-body,.panel-head{padding:24px clamp(22px,3.1vw,42px)}
+.panel-body{padding-bottom:44px}
+.panel-body h2{font-size:clamp(37px,5vw,50px);margin-block:8px 20px}
+.panel-body h2:focus{outline:none}
+.panel-head,.switch-month,.stepper,dl div,.extra,.result,.count{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head{border-bottom:1px solid var(--line);padding-block:16px}
+.panel-head span{font:500 23px var(--serif);text-transform:uppercase;letter-spacing:.07em;margin-inline-end:auto}
+.panel-head button{margin-block:0}
+dialog .round{border-color:var(--line);background:none;width:44px;height:44px}
+dialog .round:enabled:hover,.count button:hover{background:#e5e8dd}
+dialog nav a{display:block;border-top:1px solid var(--line);padding:18px 0}
+.hint,.extra small{font-size:14px;line-height:1.6;color:var(--muted);margin-bottom:18px}
+.pick,.days{display:grid;grid-template-columns:repeat(2,1fr)}
+.pick{gap:8px}
+.pick button,.count button{border:1px solid var(--line);display:block;padding:12px 4px;font-size:15px;font-weight:700}
+.pick button[aria-pressed=true],.count button[aria-pressed=true]{border-color:var(--forest);background:#e8eadf}
+.pick small{margin-bottom:4px}
+.count button{width:25%;min-height:60px}
+.switch-month{margin-block:18px 10px}
+.days{grid-template-columns:repeat(7,1fr);row-gap:2px;font-variant-numeric:tabular-nums}
+.days small{text-align:center;margin-block:6px;letter-spacing:0}
+.days button{height:clamp(38px,5.7vh,50px);font-size:15px}
+.days button.between{background:#e2e7dd}
+.days button.bound,.days button:enabled:hover{background:var(--forest);color:white;opacity:1}
+.days button:focus-visible{outline-color:var(--clay);outline-offset:-3px}
+.stepper{padding-block:16px;border-top:1px solid var(--line);margin-block:18px 4px}
+.stepper div{margin-inline-end:auto}
+.stepper b{width:25px;text-align:center}
+.full{width:100%;min-height:56px;line-height:1.35}
+.summary{background:#e8ebe1;padding:16px 20px;margin-block:0 14px}
+.text-link{text-decoration:underline;text-underline-offset:4px;margin-top:8px;font-size:14px;font-weight:650}
+.result{width:100%;text-align:start;justify-content:start;gap:18px;padding-block:19px;border-bottom:1px solid var(--line);font-size:14px;font-weight:650}
+.result img{width:clamp(82px,23vw,126px);height:104px;object-fit:cover}
+.result strong{font:500 clamp(24px,5vw,31px)/1.17 var(--serif)}
+.result small{margin-block:5px;font-size:10px;letter-spacing:.08em}
+.result svg{margin-inline-start:auto}
+.result:disabled{opacity:1;color:var(--muted)}
+.result:disabled img{opacity:.55}
+.result:enabled:hover{color:var(--clay)}
+.result+.hint,.result+p{margin-top:18px}
+.booked{border:0;padding-top:0}
+.booked img{height:76px}
+fieldset{border:none;margin:22px 0 0;padding:0;min-inline-size:0}
+legend{padding:0;font-weight:700}
+.extra{padding:12px 0;cursor:pointer;line-height:1.4}
+.extra input{accent-color:var(--forest);width:21px;height:21px;flex-shrink:0;margin:0}
+.extra small{font-weight:500;letter-spacing:0;text-transform:none;margin:3px 0 0;font-size:13px}
+.extra bdi{margin-inline-start:auto}
+dl{border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+dl div{padding-block:4px}
+dd{margin:0}
+.total{font-size:19px;font-weight:750}
+@media(max-width:420px){
+ .panel-head span{font-size:19px}
+ .panel-body,.panel-head{padding-inline:17px}
+ .result{gap:10px}
+ .pick button,.extra{font-size:14px}
+ .days button{height:41px}
+ .extra small{font-size:12px}
+}
+@media print{
+ html:has(dialog[open]){overflow:visible}
+ #lodge,#story,dialog button,dialog .text-link,dialog .round,dialog .full{display:none}
+ dialog[open]{display:block;position:static;height:auto;width:100%;overflow:visible;color:#161f1c;background:white}
+ dialog::backdrop{background:none}
+ .panel-body,.panel-head{padding:12px}
+ .panel-body h2{font-size:32px}
+ .summary{padding:0}
+}

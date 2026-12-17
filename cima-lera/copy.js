@@ -16,5 +16,13 @@ export const en = {
   about:['An hour in the cedar sauna and private relaxation room. One session for your party.',
     'Meet your driver at Bolzano station on arrival. One car for your party and luggage.'],
   label:'Per stay', plan:'Plan your stay', top:'Back to top', 
+  chooseDates:'Choose your dates', datesHint:'Choose 1 to 14 nights within the next year.', chooseGuests:'How many guests?',
+  guestsHint:'Up to four guests in one suite. The rate is for the whole suite.', previous:'Previous month', following:'Next month',
+  done:'Apply', close:'Close', back:'Back', edit:'Change dates or guests', choose:'Choose a suite', review:'Your stay', 
+  extraPrompt:'Add to your stay', total:'Total for your stay', confirm:'Confirm sample stay', success:'Your itinerary is ready.',
+  message:'This is a simulation. No reservation was placed and no payment was taken.', print:'Print itinerary', restart:'Start over',
+  sold:'Unavailable for these dates', capacityError:'Too many guests', unavailable:'No suites fit this stay. Try other dates or fewer guests.',
+  demo:'Sample availability and prices. No real booking or payment.', lodging:'Accommodation', stayDetails:'Stay details',
+  nightCount:n=>n===1?'1 night':n+' nights', party:n=>n===1?'1 guest':n+' guests',
   photos:['The lodge beneath sunset peaks','Morning light in the Pine Suite','A stone bath overlooking the mountains','The loft and its mezzanine'],
 };

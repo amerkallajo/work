@@ -1,4 +1,5 @@
 import {icon} from './icons.js';
+import {dateAt, iso, today, availability, defaultStay, maxNights, horizon, rooms, supplements, quote} from './stay.mjs';
 import {en} from './copy.js';
 const t = en;
 const lang = 'en';
@@ -11,8 +12,19 @@ const nav = t.nav.map((label,i)=>`<a href="#${['lodge','suites','experiences'][i
 const field = (id, label, value, shape)=>actions(id,
   `${icon(shape)}<span><small>${label}</small><strong>${value}</strong></span>${icon('down')}`, 'field');
 const photo = ['lodge','pine','ridge','loft'];
-const rates = [280,390,540];
-const sizes = [34,48,82], caps=[2,2,4];
+const now=today();
+let stay=defaultStay(now);
+let slide=0;
+const locale = {en:'en-GB',de:'de-DE',ar:'ar-EG-u-nu-latn'}[lang];
+const format = (d,options) => dateAt(d).toLocaleDateString(locale,{timeZone:'UTC',...options});
+const dateText = d => format(d,{day:'numeric',month:'short',year:'numeric'});
+const amount = value => new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
+const price = value => '<bdi>'+amount(value)+'</bdi>';
+const panel=$('dialog');
+let screen='', month, draft, editing='arrival', back='';
+const lastDay=now+horizon;
+const monthStart = (d,offset=0) => Date.UTC(dateAt(d).getUTCFullYear(),dateAt(d).getUTCMonth()+offset,1)/86400000;
+
 
 function renderHome(){
   $('#home').innerHTML = `
@@ -32,8 +44,8 @@ function renderHome(){
      </div>
    </div>
    <div id="availability" class="bar">
-     ${field('arrival',t.checkIn,'24 Dec 2026','calendar')}${field('departure',t.checkOut,'27 Dec 2026','calendar')}
-     ${field('guests',t.guests,'2','guest')}
+     ${field('arrival',t.checkIn,dateText(stay.arrival),'calendar')}${field('departure',t.checkOut,dateText(stay.departure),'calendar')}
+     ${field('guests',t.guests,stay.guests,'guest')}
      ${actions('search',t.check+icon('arrow','forward'),'primary')}
    </div>
    <div class="disclaimer">${t.notice}</div>`;
@@ -45,17 +57,205 @@ function renderStory(){
     <div class="section-head"><div><p class="eyebrow">${t.section}</p><h2>${t.rooms}</h2></div><p>${t.stay}</p></div>
     <div class="collection">${t.names.map((name,i)=>`<article>
       <div class="frame"><img loading="lazy" src="media/${photo[i+1]}.webp" alt="${t.photos[i+1]}" width="1536" height="1024"></div>
-      <div class="spec">${sizes[i]} ${t.size} · ${t.capacity} ${caps[i]} ${t.guests.toLowerCase()}</div>
+      <div class="spec">${rooms[i].size} ${t.size} · ${t.capacity} ${t.party(rooms[i].capacity)}</div>
       <h3>${name}</h3><p>${t.descriptions[i]}</p>
-      <p class="price">${t.rate} €${rates[i]} ${t.per}</p>
+      <p class="price">${t.rate} ${price(rooms[i].rate)} ${t.per}</p>
       ${actions('suite-'+i,t.select+icon('arrow','forward'),'discover')}
     </article>`).join('')}</div>
   </section>
   <section id="experiences">
     <div><p class="eyebrow">${t.details}</p><h2>${t.extraTitle}</h2>${actions('book',t.plan+icon('arrow','forward'),'primary')}</div>
-    <div>${t.extras.map((name,i)=>`<article>${icon(i?'car':'spa')}<div><h3>${name}</h3><p>${t.about[i]}</p></div><strong>€${i?85:120}<small>${t.label}</small></strong></article>`).join('')}</div>
+    <div>${t.extras.map((name,i)=>`<article>${icon(i?'car':'spa')}<div><h3>${name}</h3><p>${t.about[i]}</p></div><strong>${price(supplements[i])}<small>${t.label}</small></strong></article>`).join('')}</div>
   </section>
-  <footer>${brand}<span>${t.notice}</span><a href="/portfolio/en/#project-cima-lera">${t.portfolio}</a><a href="#lodge">${t.top} ↑</a></footer>`;
+  <footer>${brand}<span>${t.notice}</span><a href="${lang==='ar'?'/':'/portfolio/'+lang+'/'}#project-cima-lera">${t.portfolio}</a><a href="#lodge">${t.top} ↑</a></footer>`;
 }
 renderHome();
 renderStory();
+
+const arrow = icon('arrow','forward');
+const actionButton = (id,label)=>actions(id,label+arrow,'primary full');
+const iconButton = (id,glyph,text,extra='')=>actions(id,glyph,'round',`aria-label="${text}" ${extra}`);
+const linkButton = (id,label)=>actions(id,label,'text-link');
+const active = value=>`aria-pressed="${value}"`;
+const block = condition=>condition?'disabled':'';
+
+function dateSelector(){
+  const first=editing==='arrival'?now:draft.arrival+1;
+  const last=editing==='arrival'?lastDay-1:Math.min(lastDay,draft.arrival+maxNights);
+  const offset=(dateAt(month).getUTCDay()+6)%7;
+  const following=monthStart(month,1);
+  let grid='<div class="days">';
+  for(let i=0;i<7;i++) grid+=`<small>${format(month-offset+i,{weekday:'short'})}</small>`;
+  for(let i=0;i<offset;i++) grid+='<span></span>';
+  for(let d=month;d<following;d++){
+    const limit=d<first||d>last;
+    const end=d===draft.arrival || d===draft.departure;
+    const between=d>draft.arrival && d<draft.departure;
+    grid+=actions('date-'+d,dateAt(d).getUTCDate(),end?'bound':between?'between':'',
+      `aria-label="${dateText(d)}" ${active(end)} ${block(limit)} data-date="${iso(d)}"`);
+  }
+  grid+='</div>';
+  return `<p class="hint">${t.datesHint}</p>
+    <div class="pick">
+      ${['arrival','departure'].map((id,i)=>actions('set-'+id,`<small>${i?t.checkOut:t.checkIn}</small>${dateText(draft[id])}`,'',active(editing===id))).join('')}
+    </div>
+    <div class="switch-month">
+      ${iconButton('previous',icon('arrow','reverse'),t.previous,block(month<=monthStart(first)))}
+      <strong aria-live="polite">${format(month,{month:'long',year:'numeric'})}</strong>
+      ${iconButton('following',icon('arrow'),t.following,block(following>last))}
+    </div>
+    ${grid}
+    <div class="stepper">
+      <div><strong>${t.guests}</strong><small>${t.nightCount(draft.departure-draft.arrival)}</small></div>
+      ${iconButton('minus',icon('minus'),t.guests+' −',block(draft.guests===1))}
+      <b aria-live="polite">${draft.guests}</b>
+      ${iconButton('plus',icon('plus'),t.guests+' +',block(draft.guests===4))}
+    </div>
+    ${actionButton('apply',back==='home'?t.done:t.check)}`;
+}
+
+function roomList(){
+  const results=rooms.map((room,i)=>{
+    const reason=availability(i,stay,now);
+    const description=reason==='capacity'?t.capacityError:t.sold;
+    const total=price((stay.departure-stay.arrival)*room.rate);
+    return actions('room-'+i,`<img src="media/${room.key}.webp" alt=""><span><strong>${t.names[i]}</strong>
+      <small>${room.size} ${t.size} · ${t.capacity} ${t.party(room.capacity)}</small>
+      ${reason==='open'?total:description}</span>${reason==='open'?arrow:''}`,'result',block(reason!=='open'));
+  });
+  return `${staySummary()}${results.join('')}
+    ${rooms.every((_,i)=>availability(i,stay,now)!=='open')?'<p role="status">'+t.unavailable+'</p>':''}
+    <p class="hint">${t.demo}</p>`;
+}
+
+function staySummary(finished=false){
+  return `<div class="summary">
+    <strong>${dateText(stay.arrival)} – ${dateText(stay.departure)}</strong>
+    <p>${t.nightCount(stay.departure-stay.arrival)} · ${t.party(stay.guests)}</p>
+    ${finished?'':linkButton('edit',t.edit)}
+  </div>`;
+}
+
+function totalLines(){
+  const q=quote(stay,now);
+  const lines=[[`${t.nightCount(q.nights)} × ${price(rooms[stay.room].rate)}`,q.lodging]];
+  q.added.forEach((value,i)=>{if(value) lines.push([t.extras[i],value])});
+  return `<dl>${lines.map(([name,value])=>`<div><dt>${name}</dt><dd>${price(value)}</dd></div>`).join('')}
+    <div class="total"><dt>${t.total}</dt><dd>${price(q.total)}</dd></div></dl>`;
+}
+
+function review(finished){
+  return `${finished?`<p class="hint">${t.message}</p>`:''}
+    <div class="result booked"><img alt="" src="media/${rooms[stay.room].key}.webp"><strong>${t.names[stay.room]}</strong></div>
+    ${staySummary(finished)}
+    ${finished?'':`<fieldset><legend>${t.extraPrompt}</legend>
+    ${t.extras.map((name,i)=>`<label class="extra"><input type="checkbox" data-extra="${i}" ${stay.extras[i]?'checked':''}>
+    <span>${name}<small>${t.about[i]}</small></span>${price(supplements[i])}</label>`).join('')}</fieldset>`}
+    <div id="total" aria-live="polite">${totalLines()}</div>
+    ${finished?actionButton('print',t.print)+linkButton('restart',t.restart):
+     `<p class="hint">${t.demo}</p>${actionButton('confirm',t.confirm)}`}`;
+}
+
+function show(view,refocus=''){
+  const screens={
+    dates: [t.chooseDates,dateSelector], guests:[t.chooseGuests,()=>`
+      <p class="hint">${t.guestsHint}</p><div class="count">${[1,2,3,4].map(n=>actions('count-'+n,n,'',active(stay.guests===n))).join('')}</div>`],
+    menu: [t.menu,()=>`<nav>${nav}</nav>${actionButton('book',t.book)}`],
+    results: [t.choose,roomList], review:[t.review,()=>review(false)], finished:[t.success,()=>review(true)]
+  };
+  const [title,content]=screens[view];
+  const position=panel.scrollTop;
+  screen=view;
+  panel.innerHTML=`<div class="panel-head"><span dir="ltr">Cima Lèra</span>
+     ${view==='review'?linkButton('results',t.back):''}
+     ${iconButton('close',icon('close'),t.close)}</div>
+    <div class="panel-body"><h2 id="panel-title" tabindex="-1">${title}</h2>${content()}</div>`;
+  if(!panel.open) panel.showModal();
+  const target=refocus && panel.querySelector(`[data-act="${refocus}"]:not(:disabled)`);
+  panel.scrollTop=refocus?position:0;
+  (target||$('#panel-title')).focus({preventScroll:true});
+}
+function updateFields(){
+  for(const key of ['arrival','departure','guests']){
+    $(`.bar [data-act="${key}"] strong`).textContent=key==='guests'?stay[key]:dateText(stay[key]);
+  }
+}
+function changePhoto(step){
+  slide=(slide+step+photo.length)%photo.length;
+  const picture=$('.view'), img=picture.querySelector('img');
+  picture.querySelector('source').srcset=slide?'media/'+photo[slide]+'.webp':'media/lodge-small.webp';
+  img.src='media/'+photo[slide]+'.webp';
+  img.alt=t.photos[slide];
+  $('.counter').textContent='0'+(slide+1);
+}
+
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-act]');
+  if(!button){
+    if(event.target.closest('dialog nav a')||event.target===panel && event.clientX<panel.getBoundingClientRect().left) panel.close();
+    return;
+  }
+  const id=button.dataset.act;
+  const [name,param]=id.split('-');
+  switch(name){
+    case 'next': case 'prev': return changePhoto(name==='next'?1:-1);
+    case 'menu': case 'guests': case 'results': return show(name);
+    case 'close': return panel.close();
+    case 'arrival': case 'departure': case 'book': case 'edit':
+      back=['book','edit'].includes(name)?'results':'home';
+      draft={...stay};
+      editing=name==='departure'?'departure':'arrival';
+      month=monthStart(draft[editing]);
+      return show('dates');
+    case 'set':
+      editing=param;
+      month=monthStart(draft[editing]);
+      return show('dates',id);
+    case 'previous': case 'following':
+      month=monthStart(month,name==='previous'?-1:1);
+      return show('dates',id);
+    case 'date': {
+      const d=Number(param);
+      if(editing==='arrival'){
+        const nights=draft.departure-draft.arrival;
+        draft.arrival=d;
+        draft.departure=Math.min(lastDay,d+nights);
+        editing='departure';
+        month=monthStart(d+1);
+        return show('dates','set-departure');
+      }
+      draft.departure=d;
+      return show('dates',id);
+    }
+    case 'plus': case 'minus':
+      draft.guests+=name==='plus'?1:-1;
+      return show('dates',draft.guests===1?'plus':draft.guests===4?'minus':id);
+    case 'count':
+      stay.guests=Number(param);
+      updateFields();
+      return panel.close();
+    case 'apply':
+      stay=draft;
+      updateFields();
+      return back==='home'?panel.close():show('results');
+    case 'search': return show('results');
+    case 'room': case 'suite':
+      stay.room=Number(param);
+      return show(quote(stay,now)?'review':'results');
+    case 'confirm': if(quote(stay,now)) show('finished');return;
+    case 'print': return window.print();
+    case 'restart':
+      stay=defaultStay(now);
+      updateFields();
+      panel.close();
+      $('#lodge').scrollIntoView();
+      return;
+  }
+});
+panel.addEventListener('change',e=>{
+  const index=e.target.dataset.extra;
+  if(index!==undefined){
+    stay.extras[Number(index)]=e.target.checked;
+    $('#total').innerHTML=totalLines();
+  }
+});
