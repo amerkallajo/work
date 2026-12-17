@@ -1,0 +1,396 @@
+.klab {
+  --k-paper: #f8f6ef;
+  --k-ink: #171815;
+  --k-lime: #e1fb57;
+  --k-line: #f8f6ef36;
+  --k-muted: #b8b9b1;
+  width: 100%;
+  color: var(--k-paper);
+  background: var(--k-ink);
+  font: 400 16px/1.4 var(--sans, sans-serif);
+  container: lab / inline-size;
+}
+.klab * {
+  box-sizing: border-box;
+}
+.klab button {
+  appearance: none;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.klab button:focus-visible,
+.klab input:focus-visible {
+  outline: 2px solid var(--k-lime);
+  outline-offset: 2px;
+}
+.klab .klab-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
+  gap: clamp(36px, 6cqi, 104px);
+  align-items: center;
+}
+.klab .klab-panel {
+  min-width: 0;
+}
+.klab .klab-view {
+  position: relative;
+}
+.klab .klab-view :is(canvas, img) {
+  display: block;
+  aspect-ratio: 1.28;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.klab .klab-angle,
+.klab .klab-paths,
+.klab .klab-index,
+.klab .klab-options p {
+  font: 500 12px/1.6 var(--mono, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--k-muted);
+}
+.klab .klab-angle,
+.klab .klab-paths {
+  position: absolute;
+  inset-block-start: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.klab .klab-angle {
+  inset-inline-start: 0;
+}
+.klab .klab-angle:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--k-lime);
+  box-shadow: 0 0 10px #e1fb5766;
+}
+.klab .klab-paths {
+  inset-inline-end: 0;
+  min-width: 44px;
+  justify-content: center;
+}
+.klab .klab-paths[aria-pressed='true'] {
+  color: var(--k-lime);
+}
+.klab .klab-paths[aria-pressed='false'] span {
+  text-decoration: line-through;
+}
+.klab .klab-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.65cqi, 30px);
+  padding-top: 10px;
+  font: 500 14px/1.3 var(--mono, monospace);
+}
+.klab .klab-play {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--k-lime);
+  color: var(--k-ink);
+  flex: none;
+}
+.klab .klab-track {
+  position: relative;
+  flex: auto;
+  min-width: 0;
+}
+.klab .klab-rule {
+  position: absolute;
+  inset-inline: 9px;
+  height: 2px;
+  top: calc(50% - 1px);
+  background: linear-gradient(to right, var(--k-lime) var(--pct), #65655e var(--pct));
+  pointer-events: none;
+}
+.klab .klab-rule i {
+  position: absolute;
+  top: -4px;
+  display: block;
+  background: #cccdc0;
+  width: 1px;
+  height: 10px;
+}
+.klab .klab-seek {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.klab .klab-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--k-lime);
+  border: 3px solid var(--k-ink);
+}
+.klab .klab-seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--k-lime);
+  border: 3px solid var(--k-ink);
+}
+.klab .klab-time {
+  width: 4ch;
+  text-align: end;
+  color: var(--k-lime);
+}
+.klab .klab-speeds {
+  display: flex;
+  align-items: center;
+}
+.klab .klab-speeds button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.52em;
+  color: var(--k-muted);
+  text-align: center;
+  position: relative;
+}
+.klab .klab-speeds button[aria-pressed='true'] {
+  color: var(--k-lime);
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
+}
+.klab .klab-options p {
+  margin: 0 0 21px;
+}
+.klab .klab-step {
+  width: 100%;
+  border-top: 1px solid var(--k-line);
+  display: flex;
+  align-items: baseline;
+  gap: clamp(18px, 2cqi, 35px);
+  padding-block: clamp(15px, 1.7cqi, 34px);
+}
+.klab .klab-step:last-of-type {
+  border-bottom: 1px solid var(--k-line);
+}
+.klab .klab-step strong {
+  font-size: clamp(21px, 1.95cqi, 33px);
+  line-height: 1.14;
+  font-weight: 560;
+  letter-spacing: -0.032em;
+}
+.klab .klab-desc {
+  display: block;
+  font-size: clamp(15px, 1.26cqi, 19px);
+  color: var(--k-muted);
+  margin-top: 0.38em;
+  line-height: 1.44;
+}
+.klab .klab-step[aria-pressed='true'] :is(strong, .klab-index) {
+  color: var(--k-lime);
+}
+.klab .klab-step[aria-pressed='true'] {
+  border-top-color: var(--k-lime);
+}
+.klab[dir='rtl'] :is(strong, .klab-index, .klab-angle, .klab-paths, .klab-options p) {
+  letter-spacing: normal;
+}
+.klab[dir='rtl'] .klab-desc {
+  line-height: 1.68;
+  font-size: clamp(14px, 1.14cqi, 17px);
+}
+.klab[dir='rtl'] .klab-step strong {
+  line-height: 1.44;
+}
+.klab[dir='rtl'] .klab-controls {
+  direction: ltr;
+}
+.klab.klab-compact .klab-body {
+  display: block;
+}
+.klab.klab-compact .klab-play {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  background: var(--k-ink);
+  color: var(--k-lime);
+  border: 1px solid currentColor;
+}
+.klab.klab-still :is(.klab-paths, .klab-play, .klab-controls) {
+  display: none;
+}
+@media (hover: hover) {
+  .klab .klab-play:hover {
+    background: var(--k-paper);
+    color: var(--k-ink);
+  }
+  .klab .klab-step:hover .klab-desc,
+  .klab .klab-speeds button:hover,
+  .klab .klab-paths:hover {
+    color: white;
+  }
+}
+@container lab (max-width:950px) {
+  .klab .klab-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .klab .klab-panel {
+    width: 100%;
+    max-width: 730px;
+    margin-inline: auto;
+  }
+  .klab .klab-step:last-of-type {
+    border-bottom: 0;
+  }
+}
+@container lab (max-width:560px) {
+  .klab .klab-view canvas {
+    aspect-ratio: 1/1.07;
+  }
+  .klab.klab-compact .klab-view canvas {
+    aspect-ratio: 1.23;
+  }
+  .klab .klab-angle,
+  .klab .klab-paths {
+    font-size: 10px;
+    letter-spacing: 0.01em;
+    gap: 6px;
+  }
+  .klab .klab-paths span {
+    display: none;
+  }
+  .klab .klab-play {
+    width: 44px;
+    height: 44px;
+  }
+  .klab .klab-controls {
+    gap: 8px;
+    font-size: 12px;
+    padding-top: 0;
+  }
+  .klab .klab-speeds button {
+    padding-inline: 0.3em;
+    min-width: 36px;
+  }
+}
+@container lab (max-width:370px) {
+  .klab .klab-controls {
+    display: grid;
+    grid-template-columns: 44px 1fr 4ch;
+    gap: 4px 11px;
+  }
+  .klab .klab-speeds {
+    grid-column: 1/-1;
+    justify-self: center;
+    gap: 8px;
+  }
+  .klab .klab-speeds button {
+    min-width: 48px;
+  }
+}
+@media (forced-colors: active) {
+  .klab button[aria-pressed='true'] {
+    outline: 1px solid Highlight;
+  }
+  .klab input.klab-seek {
+    appearance: auto;
+  }
+  .klab .klab-rule {
+    display: none;
+  }
+}
+.klab .klab-notes {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .klab .klab-step,
+  .klab .klab-step :is(strong, .klab-index) {
+    transition:
+      border-color 0.16s,
+      color 0.16s;
+  }
+}
+@container lab (max-width:950px) {
+  .klab:not(.klab-compact) .klab-panel {
+    max-width: min(670px, max(410px, 67svh));
+  }
+  .klab .klab-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(12px, 4cqi, 28px);
+    max-width: 670px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .klab .klab-options p,
+  .klab .klab-desc {
+    display: none;
+  }
+  .klab .klab-step {
+    padding-block: 13px;
+    gap: 10px;
+  }
+  .klab .klab-step strong {
+    font-size: clamp(16px, 4.75cqi, 22px);
+    display: block;
+  }
+  @media (hover: hover) {
+    .klab .klab-step:hover strong {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+  .klab .klab-index {
+    font-size: 11px;
+  }
+  .klab .klab-notes {
+    display: grid;
+    grid-column: 1/-1;
+    border-top: 1px solid var(--k-line);
+    padding-top: 13px;
+    line-height: 1.44;
+    color: var(--k-muted);
+  }
+  .klab .klab-notes span {
+    grid-area: 1/1;
+    visibility: hidden;
+  }
+  .klab:not(.klab-playing) .klab-current,
+  .klab.klab-playing .klab-notes span:first-child {
+    visibility: visible;
+  }
+  .klab[dir='rtl'] .klab-notes {
+    line-height: 1.72;
+    font-size: 15px;
+  }
+}
+@container lab (max-width:339px) {
+  .klab .klab-index {
+    display: none;
+  }
+  .klab .klab-notes {
+    font-size: 15px;
+  }
+}

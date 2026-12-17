@@ -1,0 +1,36 @@
+@font-face {
+  font-family: Archivo;
+  src: url(fonts/archivo.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: Hanken;
+  src: url(fonts/hanken-grotesk.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url(fonts/ibm-plex-mono.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Alexandria;
+  src: url(fonts/alexandria.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+:root {
+  --display: Archivo, Arial, sans-serif;
+  --sans: Hanken, Arial, sans-serif;
+  --mono: Plex, monospace;
+}
+:root[dir='rtl'] {
+  --display: Alexandria, Archivo, sans-serif;
+  --sans: Alexandria, Hanken, sans-serif;
+  --mono: Alexandria, Plex, monospace;
+}
