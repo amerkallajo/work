@@ -236,8 +236,13 @@ function change() {
     page();
     frame.focus({ preventScroll: true });
   };
-  if (document.startViewTransition && !reduced.matches) document.startViewTransition(visit);
-  else visit();
+  if (!document.startViewTransition || reduced.matches) return visit();
+  const transition = document.startViewTransition(visit);
+  // A second navigation can cancel the animation before the first frame.
+  // The browser still applies the route update in that case.
+  transition.ready.catch((error) => {
+    if (error.name !== 'AbortError') throw error;
+  });
 }
 history.scrollRestoration = 'manual';
 window.addEventListener('popstate', (e) => {
