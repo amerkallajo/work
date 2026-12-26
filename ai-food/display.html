@@ -1,1 +1,52 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>AI FOOD | شاشة العرض</title><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="display.css"><script defer src="data.js"></script><script defer src="boards.js"></script></head><body class="display"><button id="show" aria-label="تبديل ملء الشاشة"></button></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#103c32">
+  <meta name="robots" content="noindex">
+  <title>سُمّاقو · شاشة الشباك</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="display.css">
+  <script defer src="menu-data.js"></script>
+  <script defer src="menu.js"></script>
+  <script defer src="boards.js"></script>
+</head>
+<body class="display">
+  <main id="stage">
+    <button type="button" id="show" aria-label="تبديل ملء الشاشة" aria-describedby="poster-content keys">
+      <span class="fallback"><img alt="سُمّاقو" src="assets/logo.svg">مطبخ شامي · دمشق</span>
+    </button>
+  </main>
+  <button id="settings" type="button" aria-haspopup="dialog" aria-label="خيارات الشاشات">خيارات <bdi>O</bdi> · تثبيت <bdi>P</bdi></button>
+  <div id="info" role="status"></div>
+  <dialog id="control" aria-labelledby="panelTitle">
+    <form id="choose">
+      <h1 id="panelTitle">خيارات الشاشتين</h1>
+      <p id="keys">انقر العرض لملء الشاشة. يثبّت P اللقطة ويعيدها للدوران. يفتح O الخيارات ويغلقها Esc.</p>
+      <p id="context"></p>
+      <label>فترة العرض
+        <select name="mode">
+          <option value="auto">تلقائي بتوقيت دمشق</option>
+          <option value="breakfast">الفطور</option>
+          <option value="lunch">الغداء</option>
+          <option value="evening">المساء</option>
+          <option value="brand">حملة سُمّاقو فقط</option>
+        </select>
+      </label>
+      <label>رسالة الحملة
+        <select name="copy">
+          <option value="auto">رسائل متناوبة</option>
+          <option value="flavor">من قلب الشام</option>
+          <option value="weekly">نكهة كل أسبوع</option>
+          <option value="vote">اختار نكهتك</option>
+          <option value="story">حكاية الشباك</option>
+        </select>
+      </label>
+      <p>يحفظ الاختيار في متصفّح هذا الجهاز ويشمل تبويبي العرض. على جهازين اختَر الإعدادات نفسها واضبط الساعتين تلقائيًا. لا تتيح هذه الخيارات اعتماد وجبة أو تغيير توافرها.</p>
+      <div class="actions"><button type="submit" class="action">تطبيق ومتابعة</button><button type="button" class="outline" id="reset">عودة للتلقائي</button><button type="button" class="outline" id="close">إغلاق</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
