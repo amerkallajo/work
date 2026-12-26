@@ -2,7 +2,7 @@
 (function worker(files,version){
   'use strict'
   const scope=self.registration.scope
-  const prefix='sumaqo:ai-food:'+scope+':'
+  const prefix='ai-food-lab-'+scope+':'
   const current=prefix+version
   const paths=new Set(files.map(file=>new URL(file,scope).href))
   const menuURL=new URL('menu-data.js',scope).href
@@ -18,7 +18,7 @@
   self.addEventListener('activate',event=>{
     event.waitUntil((async()=>{
       const names=await caches.keys()
-      await Promise.all(names.filter(k=>k.startsWith(prefix)&&k!==current).map(k=>caches.delete(k)))
+      await Promise.all(names.filter(k=>(k.startsWith(prefix)||k.startsWith('sumaqo:ai-food:'+scope+':'))&&k!==current).map(k=>caches.delete(k)))
       await self.clients.claim()
     })())
   })
@@ -42,7 +42,7 @@
       // Never present a stale approved item or a cached price as currently on sale.
       const script=await stored.text()
       const mask='\n;globalThis.MenuData.offline=true;for(const row of globalThis.MenuData.items){row.available=false;row.price=null;}'
-      return new Response(script+mask,{headers:{'Content-Type':'application/javascript;charset=utf-8','Cache-Control':'no-store','X-Sumaqo-Cached':'1'}})
+      return new Response(script+mask,{headers:{'Content-Type':'application/javascript;charset=utf-8','Cache-Control':'no-store','X-AI-Food-Lab-Cached':'1'}})
     }finally{clearTimeout(timeout)}
   }
   self.addEventListener('fetch',event=>{
@@ -55,4 +55,4 @@
     const key=url.href===scope?rootURL:url.href
     if(paths.has(key))event.respondWith(serve(request,key))
   })
-})(["assets/cairo-arabic-wght-normal.woff2","assets/icon.svg","assets/kit.webp","assets/logo.svg","assets/night.webp","assets/r10.webp","assets/r2.webp","assets/r3.webp","assets/r4.webp","assets/r5.webp","assets/r6.webp","assets/r7.webp","assets/r8.webp","assets/r9.webp","assets/saj.webp","assets/shop.webp","boards.js","display.css","display.html","index.html","main.js","menu-data.js","menu.js","style.css"],"8a7c26d6bc8dea7a");
+})(["assets/cairo-arabic-wght-normal.woff2","assets/icon.svg","assets/kit.webp","assets/logo.svg","assets/night.webp","assets/r10.webp","assets/r2.webp","assets/r3.webp","assets/r4.webp","assets/r5.webp","assets/r6.webp","assets/r7.webp","assets/r8.webp","assets/r9.webp","assets/saj.webp","assets/shop.webp","boards.js","display.css","display.html","index.html","main.js","menu-data.js","menu.js","style.css"],"7a718b0eb0c9f002");

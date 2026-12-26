@@ -13,7 +13,7 @@ function menu(s,board=false){
  const delta=(date(s)-date(d.opening))/86400000
  const week=Math.floor(delta/7),m=+s.slice(5,7),ids=[...d.schedule[m+'-'+((week%20+20)%20)]]
  const manual=d.adjustments[s]?.feature
- if(manual&&!ids.includes(manual)){if(ids.length>=10)ids.pop();ids.push(manual)}
+ if(manual&&!ids.includes(manual)){if(ids.filter(id=>!d.core.includes(id)).length>=2)ids.pop();ids.push(manual)}
  const items=open(s)?ids.map(id=>map.get(id)).filter(x=>x&&(!x.season.length||x.season.includes(m))&&((!board&&d.preview)||(x.approved&&x.available))):[]
  const base=items.filter(x=>d.core.includes(x.id)),rotation=items.filter(x=>!d.core.includes(x.id))
  const dishes=[...rotation,...base].filter(r=>!['drink','side','sweet'].includes(r.cat))

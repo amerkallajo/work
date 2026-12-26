@@ -4,13 +4,13 @@
 const el=id=>document.getElementById(id);
 const show=el('show'),settings=el('settings'),panel=el('control'),form=el('choose');
 const side=new URLSearchParams(location.search).get('screen')==='right'?'right':'left';
-const isRight=side==='right', key='sumaqo-displays-1';
-const labels={breakfast:'فطور',lunch:'غداء',evening:'مساء',brand:'سُمّاقو'};
+const isRight=side==='right', key='ai-food-lab-displays-1', legacy='sumaqo-displays-1';
+const labels={breakfast:'فطور',lunch:'غداء',evening:'مساء',brand:'آي فود لاب'};
 const lines={
- flavor:['من قلب<br>الشام','سمّاق فيه حموضة، ونعنع بيفتح النفس.','نكهة من الشام'],
- weekly:['كل أسبوع<br>إله طعمة','منيو بيتغيّر، وطعم الشام بيضلّ.','فكرة جديدة كل أسبوع'],
- vote:['شو عبالك<br>اليوم؟','اكتشف النكهات وجرّب اختياراتك ع موقعنا.','اكتشف النكهات ع موقعنا'],
- story:['شباك صغير<br>وطعم كبير','عم نجمع نكهات من بيوت الشام بلقمة عالماشي.','أكل شامي عالماشي']
+ flavor:['الذكاء الاصطناعي<br><em>صار إلو طعمة.</em>','الفكرة من المساعد، واللمسة الأخيرة من الشيف.','أفكار جديدة بإيد الشيف'],
+ weekly:['تجربتين<br><em>كل أسبوع.</em>','أربع وصفات ثابتة، وتجربتين بيتغيّروا مع الأسبوع.','تجربتين كل أسبوع'],
+ vote:['شو منرجّع<br><em>عالمنيو؟</em>','استكشف التجارب ع موقعنا واختار نكهتك المفضّلة.','شو منرجّع عالمنيو؟'],
+ story:['من شباك<br><em>بالشام.</em>','وصفة من الشيف، ونكهة من الحارة، ولقمة عالماشي.','من شباك بالشام']
 };
 const defaults={mode:'auto',copy:'auto',hold:0};
 const todayLabel=new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',weekday:'long',day:'numeric',month:'long'});
@@ -20,7 +20,7 @@ show.classList.add(side);
 document.title+=' · '+(isRight?'اليمين':'اليسار');
 function read(){
   try{
-    const a=JSON.parse(localStorage.getItem(key));
+    const a=JSON.parse(localStorage.getItem(key)??localStorage.getItem(legacy));
     if(!a)return {...defaults};
     return {mode:['auto',...Object.keys(labels)].includes(a.mode)?a.mode:'auto',
       copy:['auto',...Object.keys(lines)].includes(a.copy)?a.copy:'auto',
@@ -53,34 +53,34 @@ function paint(){
   const special=item&&chosen.weekly?.includes(item.id);
   const campaign=config.copy==='auto'?Object.keys(lines)[(Math.floor(stamp/16000)+(isRight?2:0))%4]:config.copy;
   const [title,desc,motto]=lines[campaign];
-  const identity=[date,period,campaign,offline,item?.id,item?.price,item?.calories,item?.kcal].join('|');
+  const identity=[date,period,campaign,offline,item?.id,item?.price,item?.calories,item?.kcal,item?.ar,item?.desc,special,MenuData.preview].join('|');
   if(identity===last)return;
   last=identity;
   const esc=Menu.esc;
   const dishPhoto=item&&Menu.photo(item);
-  const src=dishPhoto||(isRight?'assets/kit.webp':'assets/shop.webp');
-  const kicker=item?labels[period]+(special?' · جديد الأسبوع':' · من المنيو'):offline?'دمشق · عرض تعريفي':MenuData.preview?'دمشق · قبل الافتتاح':'سُمّاقو · دمشق';
-  const photoLabel=dishPhoto?'تصوّر للتقديم':isRight?'تصوّر للتغليف':'تصوّر للواجهة';
-  const badge=item?(special?'اختيار<br>الأسبوع':labels[period]+'<br>سُمّاقو'):(isRight?'أكل<br>شامي':'من<br>دمشق');
+  const src=dishPhoto||(isRight?'assets/kit.webp':'assets/saj.webp');
+  const kicker=item?labels[period]+(special?' · جديد الأسبوع':' · من المنيو'):offline?'دمشق · عرض تعريفي':MenuData.preview?'دمشق · قبل الافتتاح':'آي فود لاب · دمشق';
+  const photoLabel=dishPhoto?'تصوّر للتقديم':isRight?'تصوّر للتغليف':'صورة توضيحية';
+  const badge=item?'LAB '+item.id.slice(1):isRight?'CHEF-MADE':'AI IDEAS';
   const amount=item?.price?'<bdi>'+esc(item.price)+'</bdi>':'';
   const calories=item?.calories===true&&Number.isFinite(item.kcal)?'<span>'+esc(item.kcal)+' سعرة حرارية</span>':'';
   show.dataset.period=period;
   show.dataset.product=item?.id||'';
   show.innerHTML=`<span class="poster ${item?'meal-type':'campaign'}">
     <span class="copy">
-      <span class="mast"><img class="brand-mark" src="assets/logo.svg" alt="سُمّاقو"><time datetime="${date}">${esc(label(now))}</time></span>
+      <span class="mast"><img class="brand-mark" src="assets/logo.svg" alt="آي فود لاب • AI FOOD LAB"><time datetime="${date}">${esc(label(now))}</time></span>
       <span id="poster-content" class="verse">
         <small>${esc(kicker)}</small>
         <strong class="headline">${item?esc(item.ar):title}</strong>
         <span class="subline">${item?esc(item.desc):esc(desc)}</span>
         ${amount||calories?'<span class="figures">'+amount+calories+'</span>':''}
       </span>
-      <span class="ribbon"><span>${offline?'عرض دون اتصال':item?esc(motto):'SUMAQO · سُمّاقو'}</span><span class="berries" aria-hidden="true"><i></i><i></i><i></i></span></span>
+      <span class="ribbon"><span>${offline?'عرض دون اتصال':item?esc(motto):'<bdi>AI ideas. Chef-made food.</bdi>'}</span><span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </span>
     <span class="visual">
       <span class="arch"><img class="${!dishPhoto&&!isRight?'store':''}" src="${esc(src)}" alt="${esc(dishPhoto?item.ar:photoLabel)}"></span>
       <span class="label">${photoLabel}</span>
-      <span class="medallion" aria-hidden="true">${badge}</span>
+      <span class="lab-code" dir="ltr">${esc(badge)}</span>
     </span>
   </span>`;
   const pic=show.querySelector('.arch img');
@@ -114,14 +114,14 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();update({...config,hold:config.hold?0:Date.now()},config.hold?'استؤنف العرض':'ثُبّتت اللقطة حتى تغيّر الفترة');
   }
 });
-window.addEventListener('storage',e=>{if(e.key===key||!e.key){config=read();paint();}});
+window.addEventListener('storage',e=>{if(e.key===key||e.key===legacy||!e.key){config=read();paint();}});
 window.addEventListener('pageshow',paint);
 // An offline session must receive fresh approvals before it can show prices again.
 async function reconnect(){
   if(!navigator.onLine||!MenuData.offline||location.protocol==='file:')return;
   try{
     const r=await fetch('./menu-data.js',{cache:'no-store'});
-    if(r.ok&&!r.headers.has('X-Sumaqo-Cached')&&/javascript|ecmascript/i.test(r.headers.get('content-type')||''))location.reload();
+    if(r.ok&&!r.headers.has('X-Sumaqo-Cached')&&!r.headers.has('X-AI-Food-Lab-Cached')&&/javascript|ecmascript/i.test(r.headers.get('content-type')||''))location.reload();
   }catch{/* Keep showing the campaign until the connection is usable. */}
 }
 window.addEventListener('online',reconnect);
@@ -131,5 +131,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint();})
 settings.classList.add('hint');
 setTimeout(()=>settings.classList.remove('hint'),5200);
 paint();setInterval(paint,500);
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  const worker=navigator.serviceWorker;
+  if(worker.controller)worker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+  worker.register('./sw.js').catch(()=>{});
+}
 })();
