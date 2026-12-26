@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 339 69" role="img" aria-label="AI FOOD">
+<g fill="none" stroke="#CDFF16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33l1-11C8 21 13 2 26 8 33-1 46 3 48 11 60 8 64 26 51 26l-1 9"/><rect x="7" y="32" width="48" height="32" rx="11"/><path d="M2.5 44v8M59.5 44v8M22 45v6m18-6v6" stroke-width="5"/></g><g transform="translate(87 17) skewX(-15)" fill-rule="evenodd">
+<path fill="#CDFF16" d="M-6 40 9 2Q10 0 13 0H34Q37 0 37 3L44 40H28L27 34H13L11 40ZM16 25H26L24 11H21ZM49 0H64V40H49Z"/>
+<g fill="#fffdf5"><path d="M78 0H116V11H92V16H113V26H92V40H78Z"/><path id="o" d="M132 0H148Q161 0 161 13V27Q161 40 148 40H132Q119 40 119 27V13Q119 0 132 0M136 11Q133 11 133 15V25Q133 29 136 29H144Q147 29 147 25V15Q147 11 144 11Z"/><use href="#o" x="46"/><path d="M211 0H238Q254 0 254 15V25Q254 40 238 40H211ZM225 11V29H234Q240 29 240 24V16Q240 11 234 11Z"/></g></g></svg>

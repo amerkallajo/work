@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b0c0b"><title>AI FOOD | أكل شامي بفكرة ذكية</title>
+<meta name="description" content="من دمشق، ستّ وصفات تاخدها معك. اكتشف منيو AI FOOD، اختار النكهة اللي بتحبها وشوف تصوّر محلنا."><link rel="icon" href="assets/icon.svg"><link rel="preload" href="assets/noto.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/burger.webp" as="image"><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="main.js"></script></head>
+<body><a class="skip" href="#main">تخطّ إلى المحتوى</a>
+<header><div class="wrap bar"><a class="logo" href="#home"><img src="assets/logo.svg" alt="AI FOOD"></a>
+<nav id="nav"><a href="#home" class="on">الرئيسية</a><a href="#menu">المنيو</a><a href="#lab">مختبر النكهة</a><a href="#shop">المحل</a><a href="#questions">أسئلة شائعة</a></nav>
+<div class="headerActions"><button class="icon only" data-faves aria-label="المفضلة"><i data-icon="heart"></i><b id="faveCount" hidden></b></button><button class="button lime sm" data-quiz><i data-icon="stars"></i>اختارلي وجبة</button><button id="navToggle" class="icon only" aria-label="القائمة" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button></div></div></header>
+<main id="main">
+<section id="home" class="hero">
+<div class="wrap heroCore">
+<div class="lead">
+<div class="eyebrow"><i data-icon="pin"></i> دمشق <em></em> قريباً</div>
+<h1>طعم شامي<br><span>بفكرة ذكيّة</span></h1>
+<p>من دبس الرمّان للسماق، عم نجرّب وصفات بيقترحها الذكاء الاصطناعي وبيضبطها الشيف بإيديه.</p>
+<div class="actions"><a class="button lime" href="#menu"><i data-icon="utensils"></i>اكتشف المنيو</a><a class="button outline" href="#shop"><i data-icon="shop"></i>شوف المحل</a></div>
+</div>
+<div class="feature"><div class="feast"><img alt="برغر الدبس مع الشيدر والرمّان" id="heroPic" src="assets/burger.webp" width="1536" height="1024" fetchpriority="high"></div>
+<div class="switcher" dir="ltr"><div class="wheel"><button class="icon" data-slide="-1" aria-label="الصورة السابقة"><i data-icon="left"></i></button><button class="icon" data-slide="1" aria-label="الصورة التالية"><i data-icon="right"></i></button></div><div id="slideMarks"></div><button dir="rtl" id="heroDish" aria-live="polite">برغر الدبس</button></div>
+</div></div>
+</section>
+<section id="menu" class="section wrap"><div class="sectionHead"><div><div class="kicker">المنيو التجريبي</div><h2>شو عبالك اليوم؟</h2></div>
+<div class="tabs" id="filters"></div></div><div class="meals" id="meals"></div>
+<p class="fine">الصور تصوّرات للوصفات قبل الافتتاح. المكوّنات والأسعار النهائية بعد التجربة والتذوّق.</p></section>
+<section id="lab" class="strip"><div class="wrap split"><div><div class="kicker">مختبر النكهة</div><h2>حار، حامض،<br>ولا شي بيقرمش؟</h2><p>جاوبنا عن تفضيلاتك ومنرشّحلك أقرب وجبة من أصنافنا الستة. فيك تحفظها وترجع إلها على نفس الجهاز.</p><button class="button dark" data-quiz><i data-icon="stars"></i>جرّب الاختبار</button></div><img src="assets/pack.webp" loading="lazy" width="1536" height="1024" alt="تصوّر أكياس وعلب AI FOOD مع بطاطا السماق"></div></section>
+<section id="shop" class="section wrap split"><button class="storePic" data-photo><img src="assets/shop.webp" width="1536" height="1024" loading="lazy" alt="تصوّر واجهة مطعم AI FOOD بدمشق مع شاشتين خارجيتين"><span class="icon"><i data-icon="expand"></i></span></button><div><div class="kicker">من قلب دمشق</div><h2>شبّاك صغير،<br>ونكهات كبيرة.</h2><p>بمساحة حوالي ١٤ متر مربّع، صمّمنا محل للطلبات السريعة. فوق شبّاك الاستلام شاشتين بيعرضوا الوجبات، وورا الشبّاك بتشوف شغل المطبخ.</p><button class="button outline" data-photo><i data-icon="expand"></i>كبّر صورة الواجهة</button></div></section>
+<section id="questions" class="section wrap faq"><div class="kicker">قبل ما تجرّب</div><h2>أسئلة عن المطبخ</h2>
+<details><summary>مين بيطوّر الوصفات؟</summary><p>منحدّد مكوّنات محلية وطعم بدنا نوصله. الذكاء الاصطناعي بيقترح توليفات، والشيف بيجرّبها وبيعدّل النسب. ما منعتمد وصفة قبل اختبار الطعم وسهولة التحضير والتكلفة.</p></details>
+<details><summary>فيني أطلب هلأ؟</summary><p>لسّا بمرحلة التحضير. المنيو هون للتجربة وحفظ الأصناف المفضلة، ومنعلن مكان الاستلام وساعات العمل والأسعار بعد اعتمادها.</p></details>
+<details><summary>عندي حساسية، كيف بعرف شو في بالوجبة؟</summary><p>افتح بطاقة الصنف لتشوف المكوّنات المتوقعة. إذا عندك حساسية، تأكّد من الشيف مباشرةً قبل الطلب، لأن المكوّنات وأدوات التحضير المشتركة ممكن تتغيّر.</p></details></section>
+</main>
+<footer><div class="wrap bar"><a href="#home" class="logo"><img src="assets/logo.svg" alt="AI FOOD"></a><span>دمشق · تصميم مبدئي قبل الافتتاح</span><a href="#questions">أسئلة شائعة</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog><div role="status" class="toast" hidden></div>
+</body></html>
