@@ -9,19 +9,33 @@ function calendar(month){
  const length=new Date(Date.UTC(+month.slice(0,4),+month.slice(5),0)).getUTCDate()
  return Array.from({length},(_,i)=>add(first,i))
 }
+function servingIndex(s){
+ const a=s<d.opening?s:d.opening, b=s<d.opening?d.opening:s
+ const days=Math.round((date(b)-date(a))/86400000)
+ let n=Math.floor(days/7)*d.days.length
+ for(let k=0;k<days%7;k++)if(d.days.includes(day(add(a,k))))n++
+ for(const [stamp,rule] of Object.entries(d.adjustments)){
+  if(rule.closed&&stamp>=a&&stamp<b&&d.days.includes(day(stamp)))n--
+ }
+ return s<d.opening?-n:n
+}
 function menu(s,board=false){
- const delta=(date(s)-date(d.opening))/86400000
- const week=Math.floor(delta/7),m=+s.slice(5,7),ids=[...d.schedule[m+'-'+((week%20+20)%20)]]
+ const cycle=d.rotationDays||6,index=servingIndex(s),m=+s.slice(5,7)
+ const ids=[...(d.schedule[m+'-'+((index%cycle+cycle)%cycle)]||[])]
  const manual=d.adjustments[s]?.feature
  if(manual&&!ids.includes(manual)){if(ids.filter(id=>!d.core.includes(id)).length>=2)ids.pop();ids.push(manual)}
  const items=open(s)?ids.map(id=>map.get(id)).filter(x=>x&&(!x.season.length||x.season.includes(m))&&((!board&&d.preview)||(x.approved&&x.available))):[]
  const base=items.filter(x=>d.core.includes(x.id)),rotation=items.filter(x=>!d.core.includes(x.id))
- const dishes=[...rotation,...base].filter(r=>!['drink','side','sweet'].includes(r.cat))
- const count=Array.from({length:delta-week*7},(_,i)=>add(s,i-delta+week*7)).filter(open).length
- return {items,base,rotation,featured:items.find(x=>x.id===manual)||dishes[count%dishes.length]||items[0],open:open(s)}
+ return {items,base,rotation,featured:items.find(x=>x.id===manual)||rotation[0]||base.find(isMeal)||items[0],open:open(s)}
 }
-const photos={R01:'saj',R02:'r2',R03:'r3',R04:'r4',R05:'r5',R06:'r6',R07:'r7',R08:'r8',R09:'r9',R10:'r10'}
-const photo=r=>photos[r.id]?'assets/'+photos[r.id]+'.webp':''
+const isMeal=r=>!['drink','side','sweet','sauce'].includes(r.cat)
+const photos={R66:'lab-egg',R67:'lab-labneh',R68:'lab-halloumi',R69:'saj',R72:'r8',R100:'lab-cookie',R101:'lab-brownie',R102:'lab-balls',R103:'lab-bar',R104:'lab-104',R75:'lab-salad',R105:'lab-hibiscus',R106:'lab-apple'}
+const families={sandwich:'sandwich',breakfast:'breakfast',salad:'salad',grains:'grains',sauce:'sauces',sweet:'sweets',drink:'drinks',special:'daily'}
+function photo(r){
+ const n=Number(r.id.slice(1))
+ const f=photos[r.id]||(n>=66&&n<=118?'lab-'+n:'')||(families[r.family]?'lab-'+families[r.family]:'')
+ return f?'assets/'+f+'.webp':''
+}
 function slot(now){
  const hour=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Damascus',hour:'2-digit',hourCycle:'h23'}).format(now)
  return hour<11?'breakfast':hour>=18&&d.evening?'evening':'lunch'
@@ -29,10 +43,10 @@ function slot(now){
 function display(now,side,override='auto'){
  const data=menu(today(now),true),period=override==='auto'?slot(now):override
  if(period==='brand')return {period}
- const items=[...data.rotation,...data.base].filter(x=>period==='breakfast'?['breakfast','drink'].includes(x.cat):x.cat!=='breakfast')
+ const items=[...data.rotation,...data.base].filter(x=>period==='breakfast'?['breakfast','drink','sweet'].includes(x.cat):x.cat!=='breakfast')
  const tick=Math.floor(+now/8000)
  return {period,item:items.length?items[(tick*2+Number(side==='right'))%items.length]:null,weekly:data.rotation.map(x=>x.id),tick}
 }
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-globalThis.Menu={map,today,add,date,day,calendar,menu,display,photo,esc}
+globalThis.Menu={servingIndex,isMeal,map,today,add,date,day,calendar,menu,display,photo,esc}
 })()

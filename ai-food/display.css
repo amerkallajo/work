@@ -21,13 +21,15 @@ html:has(.display){background:#10110f;scroll-behavior:auto}
 .verse small:before{content:"";width:1.6cqw;height:1.6cqw;border:.35cqw solid currentColor;border-radius:50%;box-sizing:border-box}
 .headline{display:block;font-size:4.87cqw;line-height:1.45;font-weight:900;text-wrap:balance}
 .headline em{font-style:normal;color:var(--lime)}
-.meal-type .headline{font-size:4.75cqw}
+.meal-type .headline{font-size:4.25cqw;line-height:1.35}
+.meal-type .headline.compact{font-size:3.72cqw}
+.meal-type .subline{font-size:1.96cqw;line-height:1.52}
 .subline{display:block;max-width:100%;font-weight:630;font-size:2.18cqw;line-height:1.68;color:var(--ivory);text-wrap:pretty}
 .figures{justify-content:start;gap:1.8cqw;font-size:1.66cqw;font-weight:800}
 .figures bdi{font-size:3.3cqw;font-weight:930;line-height:1.4;color:var(--lime)}
 .ribbon{border-top:.11cqw solid #acb5aa66;padding-top:1.65cqw;color:var(--steel);font-size:1.62cqw;font-weight:700}
 .ribbon bdi{font:700 1.8cqw/1.4 Arial,sans-serif;letter-spacing:-.02em}
-.ribbon .pulse{display:flex;align-items:center;gap:.5cqw;transform:skewX(-18deg)}
+.ribbon .pulse{display:flex;align-items:center;gap:.5cqw;margin-inline-end:.4cqw;transform:skewX(-18deg)}
 .pulse i{display:block;width:.78cqw;height:1.75cqw;background:var(--lime)}
 .pulse i:nth-child(2){opacity:.66}
 .pulse i:nth-child(3){opacity:.32}
@@ -36,6 +38,7 @@ html:has(.display){background:#10110f;scroll-behavior:auto}
 .arch{position:relative;width:100%;overflow:hidden;background:#232620;border-radius:1.8cqw;isolation:isolate}
 .arch:before{position:absolute;content:"";inset:0;background:center / 32% auto no-repeat url(assets/icon.svg);opacity:.82}
 .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0e130d38,transparent 23% 78%,#0e130d4f);box-shadow:inset 0 0 0 .11cqw #f6f6ee24;border-radius:inherit}
 .visual .label,.lab-code{position:absolute;display:inline-flex;align-items:center;line-height:1.5;font-weight:750}
 .visual .label{bottom:3.2cqw;inset-inline-end:3.2cqw;background:#141613ed;color:var(--ivory);padding:.47cqw 1.12cqw;font-size:1.3cqw;border-radius:.6cqw}
 .right .label{inset-inline:auto 2.2cqw}
